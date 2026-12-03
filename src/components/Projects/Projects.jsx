@@ -1,12 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import ProjectCard from '../ProjectCard/ProjectCard';
+import ProjectFilters, { PROJECT_FILTERS } from './ProjectFilters';
+import ProjectDetailsModal from './ProjectDetailsModal';
+import TextReveal from '../animations/TextReveal';
+import AnimatedContent from '../reactbits/AnimatedContent';
+import FadeContent from '../reactbits/FadeContent';
 import { portfolioService } from '../../services/portfolioService';
 import initialProjects from '../../data/projects';
 import './Projects.css';
 
 export default function Projects() {
   const [projectsList, setProjectsList] = useState(initialProjects);
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -20,29 +27,65 @@ export default function Projects() {
     };
   }, []);
 
+  const filterCounts = useMemo(() => {
+    const counts = { All: projectsList.length };
+    for (const f of PROJECT_FILTERS) {
+      if (f === 'All') continue;
+      counts[f] = projectsList.filter((p) =>
+        p.filterCategories?.includes(f)
+      ).length;
+    }
+    return counts;
+  }, [projectsList]);
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'All') return projectsList;
+    return projectsList.filter((p) =>
+      p.filterCategories?.includes(activeFilter)
+    );
+  }, [projectsList, activeFilter]);
+
   return (
     <section id="projects" className="section">
       <div className="container-custom">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="section-label">Projects</div>
-          <h2 className="section-title">What I've Built</h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Real projects solving real problems — from hospital systems to travel platforms.
-          </p>
-        </motion.div>
+        <FadeContent effect="fade" duration={0.5} blur={4}>
+          <div className="section-header">
+            <div className="section-label">Selected Engineering Work</div>
+            <TextReveal variant="blur" as="h2" className="section-title">
+              Featured Projects
+            </TextReveal>
+            <p className="section-subtitle" style={{ margin: '0 auto' }}>
+              Eight verified builds spanning AI/ML document intelligence, distributed networking, enterprise finance, geospatial travel, civic tech, and low-level systems.
+            </p>
+          </div>
+        </FadeContent>
 
-        <div className="projects-grid">
-          {projectsList.map((project, index) => (
-            <ProjectCard key={project._id || project.id || project.slug} project={project} index={index} />
-          ))}
-        </div>
+        <FadeContent effect="fade" duration={0.45} delay={0.05}>
+          <ProjectFilters
+            activeFilter={activeFilter}
+            onSelectFilter={setActiveFilter}
+            counts={filterCounts}
+          />
+        </FadeContent>
+
+        <AnimatedContent distance={40} direction="vertical" duration={0.5} blur={0} threshold={0.08}>
+          <motion.div className="projects-grid" layout>
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={project.slug || project.id}
+                project={project}
+                index={index}
+                onOpenDetails={setSelectedProject}
+              />
+            ))}
+          </motion.div>
+        </AnimatedContent>
       </div>
+
+      <ProjectDetailsModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }

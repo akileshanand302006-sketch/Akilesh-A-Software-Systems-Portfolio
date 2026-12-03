@@ -71,25 +71,25 @@ export default function LoadingScene({
         >
           <Suspense fallback={null}>
             <ambientLight
-              intensity={isLight ? 0.9 : 0.45}
-              color={isLight ? '#f0f9ff' : '#0a192f'}
+              intensity={isLight ? 0.95 : 0.45}
+              color={isLight ? '#FAF8F4' : '#12151A'}
             />
             <directionalLight
               position={[4, 5, 5]}
-              intensity={isLight ? 1.6 : 1.2}
-              color={isLight ? '#38bdf8' : '#38bdf8'}
+              intensity={isLight ? 1.5 : 1.25}
+              color={isLight ? '#D6B779' : '#E9D3A3'}
             />
             <pointLight
               position={[0, 0, 0]}
-              intensity={isLight ? 1.8 : 2.5}
+              intensity={isLight ? 1.6 : 2.2}
               distance={8}
-              color={isLight ? '#0284c7' : '#22d3ee'}
+              color={isLight ? '#9E7840' : '#D6B779'}
             />
             <pointLight
               position={[-4, -3, -2]}
-              intensity={isLight ? 1.0 : 1.5}
+              intensity={isLight ? 0.9 : 1.3}
               distance={10}
-              color={isLight ? '#818cf8' : '#a78bfa'}
+              color={isLight ? '#4B7A63' : '#6C9B83'}
             />
 
             <LoadingCameraRig prefersReducedMotion={prefersReducedMotion || isMobile} />

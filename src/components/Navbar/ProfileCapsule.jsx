@@ -219,7 +219,7 @@ export default function ProfileCapsule({ theme = 'dark', isMobile = false }) {
                   <h4 className="dropdown-fullname">{profile.name || 'Akilesh A'}</h4>
                   <span className="dropdown-college-tag">CIT</span>
                 </div>
-                <p className="dropdown-degree-text">M.Sc Software Systems</p>
+                <p className="dropdown-degree-text">3rd Year M.Sc. Software Systems Student</p>
                 <div className="dropdown-status-pill">
                   <Sparkles size={11} className="badge-sparkle-glyph" />
                   <span>Open to Opportunities</span>

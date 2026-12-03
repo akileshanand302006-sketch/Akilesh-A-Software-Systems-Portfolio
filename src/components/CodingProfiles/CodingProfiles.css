@@ -1,3 +1,12 @@
+.profiles-glass-dock {
+  max-width: 580px;
+  margin: 0 auto 36px;
+  padding: 20px 24px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .profiles-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -36,15 +45,24 @@
   transition: all var(--transition-base);
 }
 
+[data-theme="light"] .profile-icon-wrap {
+  background: rgba(158, 120, 64, 0.10) !important;
+  border-color: rgba(158, 120, 64, 0.24) !important;
+}
+
+[data-theme="light"] .profile-icon-wrap svg {
+  color: var(--accent-dark) !important;
+}
+
 .profile-card:hover .profile-icon-wrap {
-  transform: scale(1.1);
-  box-shadow: 0 0 20px var(--profile-color, var(--accent-glow));
+  transform: scale(1.08);
+  box-shadow: 0 0 20px var(--accent-glow);
 }
 
 .profile-platform {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: var(--font-eng);
+  font-size: 1.08rem;
+  font-weight: 700;
 }
 
 .profile-username {
@@ -64,7 +82,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--accent);
   margin-top: 8px;
   transition: gap var(--transition-base);
@@ -72,44 +90,4 @@
 
 .profile-card:hover .profile-visit {
   gap: 10px;
-}
-
-/* ============================================================
-   LIGHT THEME ADAPTATION ── CODING PROFILES
-   ============================================================ */
-
-[data-theme="light"] .profile-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(240, 248, 255, 0.32));
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: 0 16px 40px rgba(35, 90, 160, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-[data-theme="light"] .profile-card:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(240, 248, 255, 0.48));
-  border-color: rgba(0, 200, 255, 0.55);
-  box-shadow: 0 24px 60px rgba(35, 90, 160, 0.14), 0 0 24px rgba(22, 119, 255, 0.18), inset 0 1px 0 #ffffff;
-  transform: translateY(-4px);
-}
-
-[data-theme="light"] .profile-icon-wrap {
-  box-shadow: 0 4px 14px rgba(35, 90, 160, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-[data-theme="light"] .profile-platform {
-  color: #0b1736;
-}
-
-[data-theme="light"] .profile-username {
-  color: #71809a;
-}
-
-[data-theme="light"] .profile-desc {
-  color: #40516f;
-}
-
-[data-theme="light"] .profile-visit {
-  color: #1677ff;
-  font-weight: 600;
 }

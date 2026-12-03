@@ -12,6 +12,6 @@
   height: 100%;
   background: var(--accent-gradient);
   border-radius: 0 3px 3px 0;
-  box-shadow: 0 0 10px var(--accent-glow), 0 0 20px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 10px var(--accent-glow), 0 0 20px rgba(214, 183, 121, 0.14);
   transition: width 0.1s linear;
 }

@@ -1,3 +1,19 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Proxy same-origin /api/* calls to Render backend as a seamless fallback alongside VITE_API_BASE_URL
+[[redirects]]
+  from = "/api/*"
+  to = "https://akilesh-portfolio-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# SPA client-side fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

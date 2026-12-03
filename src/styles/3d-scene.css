@@ -53,7 +53,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(214, 183, 121, 0.12) 0%, transparent 70%);
   animation: pulse-glow 2.5s infinite ease-in-out;
 }
 

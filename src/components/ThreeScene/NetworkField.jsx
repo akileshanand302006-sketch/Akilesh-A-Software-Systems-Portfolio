@@ -2,12 +2,12 @@ import React, { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-export function NetworkField({ theme = 'dark', isMobile = false }) {
+export function NetworkField({ theme = 'dark', isMobile = false, isTablet = false }) {
   const pointsRef = useRef();
   const linesRef = useRef();
   const isLight = theme === 'light';
 
-  const count = isMobile ? 28 : 55;
+  const count = isMobile ? 22 : isTablet ? 36 : 52;
   const maxDistance = 3.8;
 
   const [pointsGeo, linesGeo] = useMemo(() => {
@@ -47,28 +47,28 @@ export function NetworkField({ theme = 'dark', isMobile = false }) {
   }, [count]);
 
   useFrame((state) => {
-    const t = state.clock.elapsedTime * 0.04;
+    const t = state.clock.elapsedTime * 0.035;
     if (pointsRef.current) {
       pointsRef.current.rotation.y = t * 0.5;
-      pointsRef.current.rotation.x = Math.sin(t) * 0.08;
+      pointsRef.current.rotation.x = Math.sin(t) * 0.07;
     }
     if (linesRef.current) {
       linesRef.current.rotation.y = t * 0.5;
-      linesRef.current.rotation.x = Math.sin(t) * 0.08;
+      linesRef.current.rotation.x = Math.sin(t) * 0.07;
     }
   });
 
-  const nodeColor = isLight ? '#1677ff' : '#38bdf8';
-  const lineColor = isLight ? '#00c8ff' : '#0369a1';
+  const nodeColor = isLight ? '#9E7840' : '#D6B779';
+  const lineColor = isLight ? '#A98555' : '#A98555';
 
   return (
     <group name="NetworkField">
       <points ref={pointsRef} geometry={pointsGeo}>
         <pointsMaterial
-          size={isMobile ? 0.05 : 0.075}
+          size={isMobile ? 0.048 : 0.072}
           color={nodeColor}
           transparent
-          opacity={isLight ? 0.38 : 0.55}
+          opacity={isLight ? 0.34 : 0.52}
           sizeAttenuation
         />
       </points>
@@ -77,7 +77,7 @@ export function NetworkField({ theme = 'dark', isMobile = false }) {
         <lineBasicMaterial
           color={lineColor}
           transparent
-          opacity={isLight ? 0.10 : 0.16}
+          opacity={isLight ? 0.09 : 0.14}
           depthWrite={false}
         />
       </lineSegments>

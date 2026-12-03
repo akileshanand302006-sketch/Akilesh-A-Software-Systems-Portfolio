@@ -22,10 +22,13 @@ dotenv.config(); // fallback
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Required behind Render / Netlify reverse proxies so express-rate-limit reads real client IPs cleanly
+app.set('trust proxy', 1);
+
 // Connect Database
 connectDB();
 
-// Verify Gmail SMTP Configuration on startup
+// Verify Email Configuration on startup (Resend + optional SMTP fallback)
 verifyEmailConfiguration();
 
 // Security Headers
@@ -43,6 +46,7 @@ const ALLOWED_ORIGINS = [
   'http://127.0.0.1:5173',
   'http://127.0.0.1:5174',
   'http://127.0.0.1:3000',
+  'https://akilesha-portfolio.netlify.app',
   'https://akileshanand302006-sketch.github.io',
   'https://akileshanand302006.github.io',
   process.env.CLIENT_URL,
@@ -57,7 +61,8 @@ app.use(
         ALLOWED_ORIGINS.includes(origin) ||
         origin.startsWith('http://localhost:') ||
         origin.startsWith('http://127.0.0.1:') ||
-        origin.endsWith('.netlify.app')
+        origin.endsWith('.netlify.app') ||
+        origin.endsWith('.onrender.com')
       ) {
         callback(null, true);
       } else {

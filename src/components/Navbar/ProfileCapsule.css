@@ -1,5 +1,6 @@
 /* ============================================================
-   PREMIUM LIQUID GLASS PROFILE CAPSULE & TOGGLE SYSTEM
+   PREMIUM LIQUID GLASS PROFILE CAPSULE & DROPDOWN
+   Obsidian & Champagne Gold Refinement
    ============================================================ */
 
 .profile-capsule-wrapper {
@@ -11,7 +12,6 @@
   user-select: none;
 }
 
-/* ── Main Liquid Glass Trigger Capsule ── */
 .profile-capsule-trigger {
   position: relative;
   display: inline-flex;
@@ -20,31 +20,25 @@
   height: 38px;
   padding: 3px 10px 3px 4px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: rgba(27, 32, 39, 0.65);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(200, 205, 212, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(241, 238, 231, 0.16);
   cursor: pointer;
   outline: none;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   transform: translateZ(0);
 }
 
-/* Moving Light Reflection / Specular Sweep */
 .capsule-shimmer-sweep {
   position: absolute;
   top: 0;
   left: -100%;
   width: 70%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 0%, rgba(241, 238, 231, 0.10) 50%, transparent 100%);
   transform: skewX(-20deg);
   pointer-events: none;
   transition: left 0.65s ease;
@@ -54,39 +48,34 @@
   left: 140%;
 }
 
-/* Hover & Active Micro-Interactions */
 .profile-capsule-trigger:hover,
 .profile-capsule-trigger.capsule-active {
-  background: rgba(15, 23, 42, 0.75);
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35),
-              0 0 18px rgba(56, 189, 248, 0.25),
-              inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: rgba(35, 41, 50, 0.82);
+  border-color: rgba(214, 183, 121, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38),
+              0 0 18px rgba(214, 183, 121, 0.22),
+              inset 0 1px 0 rgba(241, 238, 231, 0.28);
   transform: translateY(-1px) scale(1.02);
 }
 
 .profile-capsule-trigger:focus-visible {
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4);
+  border-color: #D6B779;
+  box-shadow: 0 0 0 2px rgba(214, 183, 121, 0.4);
 }
 
-/* ── Light Theme Capsule Appearance ── */
 [data-theme="light"] .profile-capsule-trigger {
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(22, 119, 255, 0.22);
-  box-shadow: 0 4px 16px rgba(35, 90, 160, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: rgba(255, 253, 249, 0.80);
+  border: 1px solid rgba(158, 120, 64, 0.24);
+  box-shadow: 0 4px 16px rgba(18, 21, 26, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 [data-theme="light"] .profile-capsule-trigger:hover,
 [data-theme="light"] .profile-capsule-trigger.capsule-active {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: #1677ff;
-  box-shadow: 0 6px 20px rgba(22, 119, 255, 0.20),
-              0 0 16px rgba(0, 200, 255, 0.16),
-              inset 0 1px 0 #ffffff;
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #9E7840;
+  box-shadow: 0 6px 20px rgba(158, 120, 64, 0.18), inset 0 1px 0 #ffffff;
 }
 
-/* ── 1. Profile Avatar Frame & Multi-Layer System ── */
 .capsule-avatar-frame {
   position: relative;
   width: 30px;
@@ -102,16 +91,14 @@
   position: absolute;
   inset: -2px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(214, 183, 121, 0.38) 0%, transparent 70%);
   filter: blur(4px);
   opacity: 0.6;
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
-.profile-capsule-trigger:hover .avatar-ambient-glow {
-  opacity: 1;
-}
+.profile-capsule-trigger:hover .avatar-ambient-glow { opacity: 1; }
 
 .avatar-glass-ring {
   position: relative;
@@ -119,8 +106,8 @@
   height: 100%;
   border-radius: 50%;
   padding: 1.5px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.9), rgba(99, 102, 241, 0.6));
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, #D6B779, #A98555);
+  box-shadow: 0 0 10px rgba(214, 183, 121, 0.32);
   overflow: hidden;
 }
 
@@ -129,15 +116,13 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center 12%; /* Perfect 9:16 portrait framing for head & upper body */
+  object-position: center 12%;
   display: block;
-  background: #0f172a;
+  background: #12151A;
   transition: transform 0.35s ease;
 }
 
-.profile-capsule-trigger:hover .avatar-core-image {
-  transform: scale(1.04);
-}
+.profile-capsule-trigger:hover .avatar-core-image { transform: scale(1.04); }
 
 .avatar-specular-highlight {
   position: absolute;
@@ -147,33 +132,30 @@
   height: 45%;
   border-top-left-radius: 999px;
   border-top-right-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(241, 238, 231, 0.28) 0%, transparent 100%);
   pointer-events: none;
 }
 
-/* Pulsing Status Dot on Avatar */
 .avatar-status-dot {
   position: absolute;
   bottom: -1px;
   right: -1px;
   width: 9px;
   height: 9px;
-  background: #10b981;
-  border: 1.5px solid #0f172a;
+  background: #6C9B83;
+  border: 1.5px solid #12151A;
   border-radius: 50%;
-  box-shadow: 0 0 6px #10b981;
+  box-shadow: 0 0 6px #6C9B83;
 }
 
-[data-theme="light"] .avatar-status-dot {
-  border-color: #ffffff;
-}
+[data-theme="light"] .avatar-status-dot { border-color: #ffffff; }
 
 .status-pulse-ring {
   position: absolute;
   inset: -2px;
   border-radius: 50%;
-  border: 1.5px solid #10b981;
-  opacity: 0.6;
+  border: 1.5px solid #6C9B83;
+  opacity: 0.65;
   animation: pulse-beacon 2.4s infinite ease-out;
 }
 
@@ -183,7 +165,6 @@
   100% { transform: scale(1.6); opacity: 0; }
 }
 
-/* ── 2. Identity Information (Akilesh A + Status) ── */
 .capsule-identity-block {
   display: flex;
   flex-direction: column;
@@ -196,12 +177,12 @@
 .capsule-name-text {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
 [data-theme="light"] .capsule-name-text {
-  color: #0f172a;
+  color: #12151A;
   font-weight: 700;
 }
 
@@ -211,19 +192,18 @@
   gap: 4px;
   font-size: 0.64rem;
   font-weight: 500;
-  color: #10b981;
+  color: var(--accent-emerald);
   letter-spacing: 0.02em;
 }
 
 .status-live-beacon {
   width: 4.5px;
   height: 4.5px;
-  background: #10b981;
+  background: var(--accent-emerald);
   border-radius: 50%;
-  box-shadow: 0 0 5px #10b981;
+  box-shadow: 0 0 5px var(--accent-emerald);
 }
 
-/* ── 3. Dropdown Chevron Action Area ── */
 .capsule-chevron-container {
   display: inline-flex;
   align-items: center;
@@ -231,25 +211,25 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-secondary, #94a3b8);
+  background: rgba(241, 238, 231, 0.06);
+  color: var(--text-secondary);
   flex-shrink: 0;
   transition: all 0.25s ease;
 }
 
 .profile-capsule-trigger:hover .capsule-chevron-container {
-  background: rgba(56, 189, 248, 0.18);
-  color: #38bdf8;
+  background: rgba(214, 183, 121, 0.18);
+  color: #D6B779;
 }
 
 [data-theme="light"] .capsule-chevron-container {
-  background: rgba(37, 99, 235, 0.06);
-  color: #475569;
+  background: rgba(158, 120, 64, 0.08);
+  color: #3E4552;
 }
 
 [data-theme="light"] .profile-capsule-trigger:hover .capsule-chevron-container {
-  background: rgba(37, 99, 235, 0.14);
-  color: #2563eb;
+  background: rgba(158, 120, 64, 0.16);
+  color: #7B5B2C;
 }
 
 .capsule-chevron-icon {
@@ -258,7 +238,6 @@
   justify-content: center;
 }
 
-/* ── 4. Floating Liquid Glass Dropdown Panel ── */
 .profile-dropdown-panel {
   position: absolute !important;
   top: calc(100% + 10px);
@@ -266,15 +245,15 @@
   width: 280px;
   max-width: min(360px, calc(100vw - 24px));
   box-sizing: border-box;
-  background: rgba(15, 23, 42, 0.92);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(18, 21, 26, 0.94);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(214, 183, 121, 0.26);
   border-radius: 18px;
   padding: 14px;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55),
-              0 0 25px rgba(56, 189, 248, 0.16),
-              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.60),
+              0 0 24px rgba(214, 183, 121, 0.14),
+              inset 0 1px 0 rgba(241, 238, 231, 0.16);
   z-index: var(--z-dropdown-panel, 1100);
   transform-origin: top right;
   overflow: hidden;
@@ -282,43 +261,22 @@
 }
 
 [data-theme="light"] .profile-dropdown-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(240, 248, 255, 0.75));
-  backdrop-filter: blur(28px) saturate(175%);
-  -webkit-backdrop-filter: blur(28px) saturate(175%);
-  border: 1px solid rgba(22, 119, 255, 0.22);
-  box-shadow: 0 20px 48px rgba(35, 90, 160, 0.12),
-              0 0 20px rgba(0, 200, 255, 0.10),
+  background: linear-gradient(135deg, rgba(255, 254, 250, 0.94), rgba(242, 238, 229, 0.86));
+  border: 1px solid rgba(158, 120, 64, 0.24);
+  box-shadow: 0 20px 48px rgba(18, 21, 26, 0.14),
               inset 0 1px 0 #ffffff;
 }
 
-/* Ambient subtle background glow inside dropdown */
-.dropdown-ambient-light {
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
-  filter: blur(20px);
-  pointer-events: none;
-}
-
-[data-theme="light"] .dropdown-ambient-light {
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
-}
-
-/* Header Identity Card */
 .dropdown-header-card {
   display: flex;
   align-items: center;
   gap: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(200, 205, 212, 0.10);
 }
 
 [data-theme="light"] .dropdown-header-card {
-  border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+  border-bottom: 1px solid rgba(27, 32, 39, 0.10);
 }
 
 .dropdown-avatar-wrap {
@@ -327,9 +285,9 @@
   height: 44px;
   border-radius: 50%;
   padding: 1.5px;
-  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  background: linear-gradient(135deg, #D6B779, #6C9B83);
   flex-shrink: 0;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 12px rgba(214, 183, 121, 0.28);
 }
 
 .dropdown-avatar-photo {
@@ -347,15 +305,13 @@
   right: 0;
   width: 11px;
   height: 11px;
-  background: #10b981;
-  border: 2px solid #0f172a;
+  background: #6C9B83;
+  border: 2px solid #12151A;
   border-radius: 50%;
-  box-shadow: 0 0 6px #10b981;
+  box-shadow: 0 0 6px #6C9B83;
 }
 
-[data-theme="light"] .dropdown-online-indicator {
-  border-color: #ffffff;
-}
+[data-theme="light"] .dropdown-online-indicator { border-color: #ffffff; }
 
 .dropdown-identity-meta {
   display: flex;
@@ -372,39 +328,31 @@
 .dropdown-fullname {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   margin: 0;
   line-height: 1.2;
-}
-
-[data-theme="light"] .dropdown-fullname {
-  color: #0f172a;
 }
 
 .dropdown-college-tag {
   font-size: 0.62rem;
   font-weight: 700;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.15);
+  color: #D6B779;
+  background: rgba(214, 183, 121, 0.14);
   padding: 1px 6px;
   border-radius: 4px;
   letter-spacing: 0.04em;
 }
 
 [data-theme="light"] .dropdown-college-tag {
-  color: #1d4ed8;
-  background: rgba(37, 99, 235, 0.1);
+  color: #7B5B2C;
+  background: rgba(158, 120, 64, 0.12);
 }
 
 .dropdown-degree-text {
   font-size: 0.72rem;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
   margin: 2px 0 6px 0;
   line-height: 1.2;
-}
-
-[data-theme="light"] .dropdown-degree-text {
-  color: #475569;
 }
 
 .dropdown-status-pill {
@@ -413,29 +361,17 @@
   gap: 4px;
   font-size: 0.65rem;
   font-weight: 600;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
+  color: #6C9B83;
+  background: rgba(108, 155, 131, 0.12);
   padding: 2px 8px;
   border-radius: 999px;
   width: fit-content;
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  border: 1px solid rgba(108, 155, 131, 0.28);
 }
 
-[data-theme="light"] .dropdown-status-pill {
-  color: #1d4ed8;
-  background: rgba(37, 99, 235, 0.08);
-  border-color: rgba(37, 99, 235, 0.2);
-}
+.badge-sparkle-glyph { color: #D6B779; }
+[data-theme="light"] .badge-sparkle-glyph { color: #9E7840; }
 
-.badge-sparkle-glyph {
-  color: #38bdf8;
-}
-
-[data-theme="light"] .badge-sparkle-glyph {
-  color: #2563eb;
-}
-
-/* Menu Items in Dropdown */
 .dropdown-menu-list {
   display: flex;
   flex-direction: column;
@@ -452,51 +388,47 @@
   border-radius: 10px;
   background: transparent;
   border: none;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   text-align: left;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dropdown-action-item:hover {
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(214, 183, 121, 0.12);
   transform: translateX(3px);
 }
 
-[data-theme="light"] .dropdown-action-item {
-  color: #0f172a;
-}
-
 [data-theme="light"] .dropdown-action-item:hover {
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(158, 120, 64, 0.10);
 }
 
 .action-icon-box {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(241, 238, 231, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
   flex-shrink: 0;
   transition: all 0.2s ease;
 }
 
 .dropdown-action-item:hover .action-icon-box {
-  background: rgba(56, 189, 248, 0.2);
-  color: #38bdf8;
+  background: rgba(214, 183, 121, 0.20);
+  color: #D6B779;
 }
 
 [data-theme="light"] .action-icon-box {
-  background: rgba(37, 99, 235, 0.06);
-  color: #475569;
+  background: rgba(158, 120, 64, 0.08);
+  color: #3E4552;
 }
 
 [data-theme="light"] .dropdown-action-item:hover .action-icon-box {
-  background: rgba(37, 99, 235, 0.14);
-  color: #2563eb;
+  background: rgba(158, 120, 64, 0.18);
+  color: #7B5B2C;
 }
 
 .action-meta-box {
@@ -505,41 +437,30 @@
   overflow: hidden;
 }
 
-.action-title,
-.action-main-text {
+.action-title {
   font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.25;
-  color: var(--text-primary, #f8fafc);
-}
-
-[data-theme="light"] .action-title,
-[data-theme="light"] .action-main-text {
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .action-desc {
   font-size: 0.68rem;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-tertiary);
   line-height: 1.2;
   margin-top: 1px;
 }
 
-[data-theme="light"] .action-desc {
-  color: #64748b;
-}
-
-/* Social Links Footer */
 .dropdown-footer-row {
   display: flex;
   align-items: center;
   gap: 8px;
   padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(200, 205, 212, 0.10);
 }
 
 [data-theme="light"] .dropdown-footer-row {
-  border-top: 1px solid rgba(37, 99, 235, 0.1);
+  border-top: 1px solid rgba(27, 32, 39, 0.10);
 }
 
 .dropdown-social-btn {
@@ -553,53 +474,38 @@
   font-size: 0.75rem;
   font-weight: 600;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-secondary, #94a3b8);
+  background: rgba(241, 238, 231, 0.05);
+  border: 1px solid rgba(200, 205, 212, 0.12);
+  color: var(--text-secondary);
   transition: all 0.2s ease;
 }
 
 .dropdown-social-btn:hover {
-  background: rgba(56, 189, 248, 0.15);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: #38bdf8;
+  background: rgba(214, 183, 121, 0.15);
+  border-color: rgba(214, 183, 121, 0.42);
+  color: #E9D3A3;
 }
 
 [data-theme="light"] .dropdown-social-btn {
-  background: rgba(37, 99, 235, 0.05);
-  border-color: rgba(37, 99, 235, 0.12);
-  color: #475569;
+  background: rgba(158, 120, 64, 0.06);
+  border-color: rgba(158, 120, 64, 0.16);
+  color: #3E4552;
 }
 
 [data-theme="light"] .dropdown-social-btn:hover {
-  background: rgba(37, 99, 235, 0.12);
-  border-color: #2563eb;
-  color: #1d4ed8;
+  background: rgba(158, 120, 64, 0.14);
+  border-color: #9E7840;
+  color: #7B5B2C;
 }
 
-/* ── Responsive Adaptations ── */
 @media (max-width: 900px) {
-  .capsule-status-badge {
-    display: none;
-  }
+  .capsule-status-badge { display: none; }
 }
 
 @media (max-width: 640px) {
-  .capsule-identity-block {
-    display: none;
-  }
-
-  .profile-capsule-trigger {
-    padding: 2px 5px 2px 2px;
-    gap: 4px;
-    height: 34px;
-  }
-
-  .capsule-avatar-frame {
-    width: 28px;
-    height: 28px;
-  }
-
+  .capsule-identity-block { display: none; }
+  .profile-capsule-trigger { padding: 2px 5px 2px 2px; gap: 4px; height: 34px; }
+  .capsule-avatar-frame { width: 28px; height: 28px; }
   .profile-dropdown-panel {
     width: min(280px, calc(100vw - 24px));
     max-width: calc(100vw - 24px);
@@ -607,13 +513,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .status-pulse-ring {
-    animation: none;
-  }
-  .profile-capsule-trigger:hover {
-    transform: none;
-  }
-  .avatar-core-image {
-    transition: none;
-  }
+  .status-pulse-ring { animation: none; }
+  .profile-capsule-trigger:hover { transform: none; }
+  .avatar-core-image { transition: none; }
 }

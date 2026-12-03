@@ -22,11 +22,11 @@ export default function LoadingCore({
 
   const isLight = theme === 'light';
 
-  // Theme-tailored palette
-  const primaryColor = useMemo(() => (isLight ? '#0284c7' : '#38bdf8'), [isLight]);
-  const secondaryColor = useMemo(() => (isLight ? '#00c8ff' : '#22d3ee'), [isLight]);
-  const accentColor = useMemo(() => (isLight ? '#7c5cff' : '#818cf8'), [isLight]);
-  const particleColor = useMemo(() => (isLight ? '#0284c7' : '#67e8f9'), [isLight]);
+  // Theme-tailored luxury palette
+  const primaryColor = useMemo(() => (isLight ? '#9E7840' : '#D6B779'), [isLight]);
+  const secondaryColor = useMemo(() => (isLight ? '#5F6878' : '#C8CDD4'), [isLight]);
+  const accentColor = useMemo(() => (isLight ? '#4B7A63' : '#6C9B83'), [isLight]);
+  const particleColor = useMemo(() => (isLight ? '#A98555' : '#E9D3A3'), [isLight]);
 
   // Particle positions
   const particleCount = isMobile ? 18 : 36;
@@ -184,7 +184,7 @@ export default function LoadingCore({
       <mesh ref={innerPulseRef} scale={0.32}>
         <octahedronGeometry args={[1, 0]} />
         <meshBasicMaterial
-          color={isLight ? '#0284c7' : '#a5f3fc'}
+          color={isLight ? '#9E7840' : '#F1EEE7'}
           wireframe={false}
         />
       </mesh>

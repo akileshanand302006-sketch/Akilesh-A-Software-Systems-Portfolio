@@ -1,5 +1,6 @@
 /* ============================================================
-   MULTI-LAYER ATMOSPHERIC CSS BACKGROUND
+   MULTI-LAYER ATMOSPHERIC BACKGROUND
+   Obsidian Graphite + Champagne Gold + Subtle Emerald Depth
    ============================================================ */
 
 .bg-multi-layer-system {
@@ -12,137 +13,134 @@
   overflow: hidden;
 }
 
-/* Layer 1: Atmospheric Gradient */
+/* Layer 1: Atmospheric Radial Canvas */
 .bg-atmospheric-layer {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 20%, rgba(2, 132, 199, 0.08) 0%, transparent 60%),
-              radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
-              var(--bg-primary, #030712);
-  transition: background var(--transition-base, 0.4s ease);
+  background:
+    radial-gradient(circle at 22% 18%, rgba(214, 183, 121, 0.09) 0%, transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(200, 205, 212, 0.05) 0%, transparent 42%),
+    radial-gradient(circle at 75% 82%, rgba(108, 155, 131, 0.07) 0%, transparent 50%),
+    linear-gradient(160deg, #090A0D 0%, #12151A 55%, #090A0D 100%);
+  transition: background var(--transition-slow);
 }
 
 [data-theme="light"] .bg-atmospheric-layer {
-  background: 
-    radial-gradient(circle at 10% 15%, rgba(0, 200, 255, 0.14) 0%, transparent 32%),
-    radial-gradient(circle at 85% 10%, rgba(124, 92, 255, 0.12) 0%, transparent 30%),
-    radial-gradient(circle at 50% 90%, rgba(22, 119, 255, 0.11) 0%, transparent 38%),
-    radial-gradient(circle at 75% 55%, rgba(54, 224, 255, 0.09) 0%, transparent 28%),
-    radial-gradient(circle at 20% 70%, rgba(118, 87, 255, 0.08) 0%, transparent 30%),
-    linear-gradient(135deg, #f8fbff 0%, #edf6ff 50%, #f8f9ff 100%);
+  background:
+    radial-gradient(circle at 14% 16%, rgba(214, 183, 121, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 84% 12%, rgba(108, 155, 131, 0.11) 0%, transparent 36%),
+    radial-gradient(circle at 52% 88%, rgba(169, 133, 85, 0.11) 0%, transparent 42%),
+    linear-gradient(145deg, #FAF8F4 0%, #F2EDE2 52%, #EAE4D7 100%);
 }
 
-/* Layer 2: Ambient Glowing Blobs */
+/* Layer 2: Ambient Radial Orbs (GPU-friendly static/lightweight layers) */
 .bg-gradient-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  will-change: transform;
-  transform: translateZ(0);
-  opacity: 0.55;
+  filter: blur(56px);
+  opacity: 0.42;
   pointer-events: none;
-  animation: blob-float 22s infinite alternate ease-in-out;
 }
 
 [data-theme="light"] .bg-gradient-blob {
-  opacity: 0.65;
-  filter: blur(90px);
+  opacity: 0.48;
+  filter: blur(60px);
 }
 
 .blob-primary {
-  top: -10%;
-  left: 15%;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, transparent 70%);
+  top: -12%;
+  left: 12%;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(214, 183, 121, 0.22) 0%, transparent 70%);
 }
 
 [data-theme="light"] .blob-primary {
-  background: radial-gradient(circle, rgba(22, 119, 255, 0.22) 0%, rgba(47, 128, 255, 0.10) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(214, 183, 121, 0.26) 0%, rgba(169, 133, 85, 0.08) 50%, transparent 72%);
 }
 
 .blob-secondary {
-  bottom: 10%;
-  right: 10%;
+  bottom: 8%;
+  right: 8%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.22) 0%, transparent 70%);
-  animation-duration: 28s;
-  animation-delay: -5s;
+  background: radial-gradient(circle, rgba(108, 155, 131, 0.16) 0%, transparent 70%);
+  animation-duration: 30s;
+  animation-delay: -6s;
 }
 
 [data-theme="light"] .blob-secondary {
-  background: radial-gradient(circle, rgba(0, 200, 255, 0.20) 0%, rgba(54, 224, 255, 0.08) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(108, 155, 131, 0.18) 0%, rgba(108, 155, 131, 0.06) 52%, transparent 72%);
 }
 
 .blob-accent {
-  top: 45%;
-  left: -5%;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.18) 0%, transparent 70%);
-  animation-duration: 25s;
-  animation-delay: -10s;
+  top: 42%;
+  left: -8%;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(200, 205, 212, 0.11) 0%, transparent 70%);
+  animation-duration: 26s;
+  animation-delay: -11s;
 }
 
 [data-theme="light"] .blob-accent {
-  background: radial-gradient(circle, rgba(124, 92, 255, 0.16) 0%, rgba(98, 70, 234, 0.06) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(169, 133, 85, 0.14) 0%, transparent 70%);
 }
 
-/* Layer 3: Perspective Spatial Grid */
+/* Layer 3: Precision Engineering Grid */
 .bg-perspective-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 75%);
-  opacity: 0.7;
+  background-image:
+    linear-gradient(to right, rgba(200, 205, 212, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 205, 212, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 38%, black 18%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 38%, black 18%, transparent 74%);
+  opacity: 0.72;
 }
 
 [data-theme="light"] .bg-perspective-grid {
-  background-image: linear-gradient(to right, rgba(22, 119, 255, 0.06) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(22, 119, 255, 0.06) 1px, transparent 1px);
-  opacity: 0.55;
+  background-image:
+    linear-gradient(to right, rgba(27, 32, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 32, 39, 0.045) 1px, transparent 1px);
+  opacity: 0.58;
 }
 
-/* Layer 4: Floating Glow Orbs */
+/* Layer 4: Subtle Ambient Glow Nodes */
 .bg-glow-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(40px);
+  filter: blur(44px);
   pointer-events: none;
 }
 
 .glow-orb-1 {
-  width: 250px;
-  height: 250px;
-  top: 20%;
-  right: 25%;
-  background: rgba(56, 189, 248, 0.12);
+  width: 240px;
+  height: 240px;
+  top: 18%;
+  right: 22%;
+  background: rgba(214, 183, 121, 0.10);
 }
 
 [data-theme="light"] .glow-orb-1 {
-  background: rgba(0, 200, 255, 0.14);
-  filter: blur(45px);
+  background: rgba(214, 183, 121, 0.16);
 }
 
 .glow-orb-2 {
-  width: 200px;
-  height: 200px;
-  bottom: 30%;
-  left: 20%;
-  background: rgba(34, 211, 238, 0.1);
+  width: 210px;
+  height: 210px;
+  bottom: 26%;
+  left: 18%;
+  background: rgba(108, 155, 131, 0.09);
 }
 
 [data-theme="light"] .glow-orb-2 {
-  background: rgba(124, 92, 255, 0.12);
-  filter: blur(45px);
+  background: rgba(108, 155, 131, 0.12);
 }
 
 @keyframes blob-float {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(40px, 30px, 0) scale(1.08); }
-  100% { transform: translate3d(-30px, -20px, 0) scale(0.94); }
+  50% { transform: translate3d(36px, 24px, 0) scale(1.06); }
+  100% { transform: translate3d(-28px, -18px, 0) scale(0.95); }
 }

@@ -3,43 +3,50 @@
    ============================================================ */
 const BASE = import.meta.env.BASE_URL || '/';
 const cleanBase = BASE.endsWith('/') ? BASE : `${BASE}/`;
+
 const profile = {
   /* ── Identity ── */
   name: 'Akilesh A',
   firstName: 'Akilesh',
   lastName: 'A',
-  title: 'M.Sc Software Systems (3rd Year) • Developer',
-  college: 'Coimbatore Institute of Technology, Coimbatore, Tamil Nadu, India',
-  degree: 'M.Sc Software Systems (3rd Year - Integrated 5-Year Master\'s Degree)',
-  tagline: 'Pursuing M.Sc Software Systems at CIT Coimbatore • Building thoughtful full-stack platforms, Core Java systems, and intelligent digital solutions.',
+  roleLine: '3rd Year M.Sc. Software Systems Student | Full-Stack & AI/ML',
+  title: '3rd Year M.Sc. Software Systems Student',
+  heroHeadline: 'Engineering Ideas Into Intelligent Digital Experiences.',
+  heroSubline:
+    'Building intelligent applications, scalable systems, and immersive digital experiences as a 3rd year Integrated M.Sc. Software Systems student.',
+  college: 'Coimbatore Institute of Technology',
+  degree: '3rd Year Integrated M.Sc. in Software Systems (2024–2029)',
+  tagline:
+    '3rd Year Integrated M.Sc. Software Systems Student at CIT Coimbatore — building full-stack applications, AI/ML intelligence platforms, computer networks, and low-level systems.',
 
   /* ── Detailed Bio for About Section ── */
-  bio: `I am currently pursuing my 3rd year of M.Sc Software Systems (Integrated 5-Year Master's Degree) at Coimbatore Institute of Technology (CIT), Coimbatore, Tamil Nadu, India. As an aspiring software systems and full-stack engineer, I specialize in translating complex algorithmic, architectural, and database challenges into practical, high-performance software. My technical experience spans low-level systems (8086 Assembly), enterprise Java applications (FinvisIQ), intelligent geospatial platforms (RouteVeda), and reactive modern web technologies.`,
+  bio: `I am a 3rd year Integrated M.Sc. Software Systems student at Coimbatore Institute of Technology (2024–2029). I enjoy developing practical applications that combine engineering fundamentals, modern technologies, and intuitive user experiences — spanning full-stack web platforms, AI/ML document and telemetry pipelines, custom networking protocols, and low-level systems integration.`,
 
   /* ── About Highlights ── */
   highlights: [
-    'M.Sc Software Systems (3rd Year)',
-    'Coimbatore Institute of Technology (CIT)',
+    '3rd Year M.Sc. Software Systems (2024–2029)',
+    'Coimbatore Institute of Technology',
     'Coimbatore, Tamil Nadu, India',
-    'Full-Stack & Java Systems Engineer',
+    'Full-Stack, AI/ML & Systems',
   ],
 
-  /* ── Academic & Technical Specializations ── */
+  /* ── Academic & Technical Interests ── */
   interests: [
-    'Software Systems Engineering',
-    'Full-Stack Web Development',
-    'Core Java & Object-Oriented Design',
-    'Geospatial Intelligence (PostGIS)',
-    'Low-Level Systems & Assembly',
-    'Database Architecture & Optimization',
+    'Software Engineering',
+    'Full-Stack Development',
+    'Artificial Intelligence and Machine Learning',
+    'Computer Networks',
+    'Systems Programming',
+    'Backend Architecture',
+    'Data Science',
   ],
 
   /* ── Statistics (shown in About section) ── */
   stats: [
-    { label: 'Projects Built', value: 4, suffix: '' },
-    { label: 'Core Technologies', value: 16, suffix: '+' },
+    { label: 'Projects Engineered', value: 8, suffix: '' },
+    { label: 'Core Technologies', value: 25, suffix: '+' },
     { label: 'Problems Solved', value: 150, suffix: '+' },
-    { label: 'Active Year', value: 2026, suffix: '' },
+    { label: 'Integrated M.Sc. Track', value: 5, suffix: ' Yrs' },
   ],
 
   /* ── Contact ── */
@@ -50,14 +57,13 @@ const profile = {
 
   profileImage: `${cleanBase}profile.png`,
   resumePath: `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
+  dataResumePath: `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
 
   /* ── Social / Developer Links ── */
   github: 'https://github.com/akileshanand302006-sketch',
+  portfolioRepo: 'https://github.com/akileshanand302006-sketch/Akilesh-A-Software-Systems-Portfolio',
   linkedin: 'https://www.linkedin.com/in/akilesh-a-37444a320',
   leetcode: 'https://leetcode.com/u/Akilesh303/',
-  instagram: '',
-  youtube: '',
-  twitter: '',
 };
 
 export default profile;

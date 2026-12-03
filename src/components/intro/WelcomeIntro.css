@@ -1,0 +1,599 @@
+/* ============================================================
+   WELCOME INTRO — Obsidian Luxury x Liquid Glass Sequence
+   Palette: #08090C | #14161B | #D6B779 | #A98555 | #D0D3D8 | #F3EFE7
+   ============================================================ */
+
+.welcome-intro-portal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999;
+  background-color: #08090C;
+  color: #F3EFE7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  isolation: isolate;
+}
+
+/* ── Ambient Obsidian & Champagne Depth Lighting ── */
+.intro-ambient-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.intro-radial-gold {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(72vw, 760px);
+  height: min(72vw, 760px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(214, 183, 121, 0.14) 0%,
+    rgba(169, 133, 85, 0.06) 42%,
+    rgba(20, 22, 27, 0) 72%
+  );
+}
+
+.intro-radial-graphite {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(20, 22, 27, 0.35) 0%,
+    rgba(8, 9, 12, 0.92) 78%
+  );
+}
+
+.intro-pointer-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+
+/* ── Lazy 3D Studio Layer ── */
+.intro-canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ── CSS Liquid Glass Fallback Orb (WebGL unavailable / reduced motion) ── */
+.intro-css-orb-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.intro-css-orb {
+  position: relative;
+  width: clamp(220px, 34vw, 340px);
+  height: clamp(220px, 34vw, 340px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(243, 239, 231, 0.24) 0%,
+    rgba(214, 183, 121, 0.14) 36%,
+    rgba(20, 22, 27, 0.45) 75%,
+    rgba(8, 9, 12, 0.2) 100%
+  );
+  border: 1px solid rgba(214, 183, 121, 0.22);
+  box-shadow:
+    inset 0 1px 18px rgba(243, 239, 231, 0.16),
+    inset 0 -18px 36px rgba(169, 133, 85, 0.12),
+    0 0 60px rgba(214, 183, 121, 0.08);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.intro-css-orb-stage.is-transforming .intro-css-orb {
+  transform: scale(1.12);
+}
+
+.intro-css-orb-stage.is-expanding .intro-css-orb {
+  transform: scale(3.4);
+  opacity: 0;
+}
+
+.intro-css-orb-core {
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 183, 121, 0.24), transparent 72%);
+}
+
+.intro-css-orb-ring {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 183, 121, 0.22);
+}
+
+.intro-css-orb-ring.ring-a {
+  transform: rotateX(68deg) rotateY(18deg);
+}
+
+.intro-css-orb-ring.ring-b {
+  inset: -24%;
+  border-color: rgba(208, 211, 216, 0.14);
+  transform: rotateX(-64deg) rotateY(-22deg);
+}
+
+/* ── Scene 05 Luminance Dissolve Veil ── */
+.intro-luminance-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(243, 239, 231, 0.38) 0%,
+    rgba(214, 183, 121, 0.18) 38%,
+    rgba(8, 9, 12, 0) 75%
+  );
+}
+
+/* ── Center Editorial Typography Stage ── */
+.intro-typography-stage {
+  position: relative;
+  z-index: 6;
+  width: min(92vw, 860px);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Scene 01 Fine Emerging Horizon Hairline */
+.intro-center-hairline {
+  width: min(62vw, 320px);
+  height: 1px;
+  margin-bottom: 28px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(169, 133, 85, 0.5) 20%,
+    rgba(214, 183, 121, 0.95) 50%,
+    rgba(169, 133, 85, 0.5) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(214, 183, 121, 0.35);
+  transform-origin: center;
+}
+
+/* Scene 02 Identity Title */
+.intro-identity-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.intro-name-title {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: var(--font-eng, 'Manrope', 'Space Grotesk', sans-serif);
+  font-size: clamp(2.35rem, 6.8vw, 5.1rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.05;
+  color: #F3EFE7;
+  margin: 0;
+  padding-left: 0.16em; /* Optical center compensation for tracking */
+}
+
+.intro-name-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.intro-name-char.is-space {
+  width: 0.34em;
+}
+
+/* Subtle Champagne-Gold Light Sweep after letter settlement */
+.intro-name-title.is-sweeping::after {
+  content: '';
+  position: absolute;
+  inset: -4% -6%;
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgba(214, 183, 121, 0.24) 48%,
+    rgba(243, 239, 231, 0.36) 50%,
+    rgba(214, 183, 121, 0.2) 52%,
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: introGoldSweep 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+  opacity: 0;
+}
+
+@keyframes introGoldSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-65%);
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(65%);
+  }
+}
+
+.intro-role-subtitle {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: clamp(0.68rem, 1.3vw, 0.84rem);
+  font-weight: 500;
+  color: #D0D3D8;
+  text-transform: uppercase;
+  margin: 0;
+  padding-left: 0.38em;
+}
+
+/* Separator */
+.intro-gold-separator {
+  width: min(44vw, 170px);
+  height: 1px;
+  margin: 26px 0 24px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(169, 133, 85, 0.55) 25%,
+    #D6B779 50%,
+    rgba(169, 133, 85, 0.55) 75%,
+    transparent 100%
+  );
+  transform-origin: center;
+}
+
+/* Scene 03 Welcome Messages */
+.intro-welcome-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.intro-welcome-primary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.34em;
+  font-family: 'Sora', var(--font-primary, 'Inter', sans-serif);
+  font-size: clamp(1.2rem, 2.75vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: #F3EFE7;
+  margin: 0;
+}
+
+.intro-welcome-word {
+  display: inline-block;
+}
+
+.intro-gold-accent {
+  color: #D6B779;
+  font-weight: 500;
+}
+
+.intro-welcome-secondary {
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: clamp(0.95rem, 1.65vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #D0D3D8;
+  margin: 2px 0 0;
+}
+
+.intro-supporting-caption {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: clamp(0.68rem, 1.1vw, 0.78rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(169, 133, 85, 0.88);
+  margin: 8px 0 0;
+}
+
+/* ── Bottom Controls: Hairline Timeline + Discreet Skip Action ── */
+.intro-controls-layer {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.intro-hairline-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(208, 211, 216, 0.08);
+  overflow: hidden;
+}
+
+.intro-hairline-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #A98555 0%, #D6B779 70%, #F3EFE7 100%);
+  box-shadow: 0 0 10px rgba(214, 183, 121, 0.45);
+}
+
+.intro-skip-btn {
+  pointer-events: auto;
+  position: fixed;
+  right: 28px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 183, 121, 0.24);
+  background: rgba(20, 22, 27, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #D0D3D8;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.intro-skip-btn:hover {
+  color: #F3EFE7;
+  border-color: rgba(214, 183, 121, 0.56);
+  background: rgba(20, 22, 27, 0.86);
+  transform: translateY(-1px);
+}
+
+.intro-skip-btn:focus-visible {
+  outline: 2px solid #D6B779;
+  outline-offset: 3px;
+}
+
+.intro-skip-arrow {
+  color: #D6B779;
+  transition: transform 0.25s ease;
+}
+
+.intro-skip-btn:hover .intro-skip-arrow {
+  transform: translateX(3px);
+}
+
+/* ── Tablet & Mobile Responsiveness ── */
+@media (max-width: 768px) {
+  .intro-typography-stage {
+    padding: 20px 16px;
+  }
+
+  .intro-name-title {
+    letter-spacing: 0.12em;
+    padding-left: 0.12em;
+  }
+
+  .intro-role-subtitle {
+    letter-spacing: 0.26em !important;
+    padding-left: 0.26em;
+  }
+
+  .intro-gold-separator {
+    margin: 20px 0 18px;
+  }
+
+  .intro-skip-btn {
+    right: 18px;
+    bottom: 18px;
+    padding: 8px 14px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-center-hairline {
+    margin-bottom: 20px;
+  }
+
+  .intro-name-title {
+    font-size: clamp(1.95rem, 9.5vw, 2.55rem);
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
+  }
+
+  .intro-role-subtitle {
+    font-size: 0.64rem;
+    letter-spacing: 0.2em !important;
+    padding-left: 0.2em;
+  }
+
+  .intro-welcome-primary {
+    font-size: 1.12rem;
+  }
+
+  .intro-welcome-secondary {
+    font-size: 0.88rem;
+  }
+
+  .intro-supporting-caption {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .intro-skip-btn {
+    right: 14px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-name-title.is-sweeping::after {
+    display: none;
+  }
+}
+
+/* ============================================================
+   LIGHT THEME LIQUID GLASS PARITY (Welcome Intro)
+   Warm Alabaster (#F6F2EA) x Charcoal Ink (#12151A) x Bronze (#9E7840)
+   ============================================================ */
+
+.welcome-intro-portal.is-light,
+.welcome-intro-portal[data-theme="light"] {
+  background-color: #F6F2EA;
+  color: #12151A;
+}
+
+.welcome-intro-portal.is-light .intro-radial-gold {
+  background: radial-gradient(
+    circle,
+    rgba(169, 133, 85, 0.16) 0%,
+    rgba(158, 120, 64, 0.06) 44%,
+    rgba(246, 242, 234, 0) 74%
+  );
+}
+
+.welcome-intro-portal.is-light .intro-radial-graphite {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 253, 249, 0.45) 0%,
+    rgba(236, 231, 220, 0.92) 78%
+  );
+}
+
+.welcome-intro-portal.is-light .intro-css-orb {
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(214, 183, 121, 0.22) 38%,
+    rgba(232, 225, 211, 0.56) 76%,
+    rgba(246, 242, 234, 0.2) 100%
+  );
+  border-color: rgba(158, 120, 64, 0.28);
+  box-shadow:
+    inset 0 2px 20px rgba(255, 255, 255, 0.92),
+    inset 0 -16px 34px rgba(158, 120, 64, 0.16),
+    0 18px 56px rgba(18, 21, 26, 0.08);
+}
+
+.welcome-intro-portal.is-light .intro-css-orb-ring {
+  border-color: rgba(158, 120, 64, 0.28);
+}
+
+.welcome-intro-portal.is-light .intro-css-orb-ring.ring-b {
+  border-color: rgba(95, 104, 120, 0.2);
+}
+
+.welcome-intro-portal.is-light .intro-luminance-veil {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(214, 183, 121, 0.22) 40%,
+    rgba(246, 242, 234, 0) 75%
+  );
+}
+
+.welcome-intro-portal.is-light .intro-center-hairline,
+.welcome-intro-portal.is-light .intro-gold-separator {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(158, 120, 64, 0.45) 25%,
+    #9E7840 50%,
+    rgba(158, 120, 64, 0.45) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(158, 120, 64, 0.22);
+}
+
+.welcome-intro-portal.is-light .intro-name-title {
+  color: #12151A;
+}
+
+.welcome-intro-portal.is-light .intro-name-title.is-sweeping::after {
+  mix-blend-mode: normal;
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgba(169, 133, 85, 0.22) 48%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(169, 133, 85, 0.18) 52%,
+    transparent 65%
+  );
+}
+
+.welcome-intro-portal.is-light .intro-role-subtitle {
+  color: #4B5360;
+}
+
+.welcome-intro-portal.is-light .intro-welcome-primary {
+  color: #12151A;
+}
+
+.welcome-intro-portal.is-light .intro-gold-accent {
+  color: #8B622A;
+}
+
+.welcome-intro-portal.is-light .intro-welcome-secondary {
+  color: #3E4551;
+}
+
+.welcome-intro-portal.is-light .intro-supporting-caption {
+  color: #7B5B2C;
+}
+
+.welcome-intro-portal.is-light .intro-hairline-track {
+  background: rgba(18, 21, 26, 0.08);
+}
+
+.welcome-intro-portal.is-light .intro-hairline-fill {
+  background: linear-gradient(90deg, #C7A15E 0%, #9E7840 70%, #12151A 100%);
+  box-shadow: 0 0 8px rgba(158, 120, 64, 0.35);
+}
+
+.welcome-intro-portal.is-light .intro-skip-btn {
+  background: rgba(255, 253, 249, 0.78);
+  border-color: rgba(158, 120, 64, 0.28);
+  color: #2A313C;
+  box-shadow: 0 6px 18px rgba(18, 21, 26, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.welcome-intro-portal.is-light .intro-skip-btn:hover {
+  background: #FFFFFF;
+  border-color: rgba(158, 120, 64, 0.56);
+  color: #12151A;
+}
+
+.welcome-intro-portal.is-light .intro-skip-arrow {
+  color: #9E7840;
+}

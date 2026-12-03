@@ -1,6 +1,6 @@
 import api from './api';
 
-// Local static data fallbacks
+// Local static data fallbacks (authoritative curated frontend dataset)
 import localProfile from '../data/profile';
 import localProjects from '../data/projects';
 import localSkills from '../data/skills';
@@ -12,108 +12,120 @@ import localAchievements from '../data/achievements';
 const BASE = import.meta.env.BASE_URL || '/';
 const cleanBase = BASE.endsWith('/') ? BASE : `${BASE}/`;
 
+let profilePromise = null;
+let projectsPromise = null;
+
 export const portfolioService = {
   /**
-   * Get Profile with resolved GridFS profile picture & resume
+   * Get Profile with resolved GridFS profile picture & resume (deduplicated across components)
    */
   async getProfile() {
-    try {
-      const res = await api.get('/profile');
-      if (res?.success && res.data) {
-        const data = { ...res.data };
+    if (profilePromise) return profilePromise;
 
-        data.profileImage = data.profileImageId
-          ? api.getFileUrl(data.profileImageId, `${cleanBase}profile.png`)
-          : `${cleanBase}profile.png`;
+    profilePromise = (async () => {
+      try {
+        const res = await api.get('/profile');
+        if (res?.success && res.data) {
+          const remote = { ...res.data };
 
-        data.resumePath = data.resumeFileId
-          ? api.getFileUrl(data.resumeFileId, `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`)
-          : `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`;
-
-        data.dataResumePath = data.dataResumeFileId
-          ? api.getFileUrl(data.dataResumeFileId, `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`)
-          : `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`;
-
-        return data;
+          // Preserve local authoritative headline, stats, and interests while resolving remote GridFS media
+          return {
+            ...localProfile,
+            ...remote,
+            heroHeadline: localProfile.heroHeadline,
+            heroSubline: localProfile.heroSubline,
+            roleLine: localProfile.roleLine,
+            degree: localProfile.degree,
+            interests: localProfile.interests,
+            stats: localProfile.stats,
+            profileImage: remote.profileImageId
+              ? api.getFileUrl(remote.profileImageId, `${cleanBase}profile.png`)
+              : `${cleanBase}profile.png`,
+            resumePath: remote.resumeFileId
+              ? api.getFileUrl(remote.resumeFileId, `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`)
+              : `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
+            dataResumePath: remote.dataResumeFileId
+              ? api.getFileUrl(remote.dataResumeFileId, `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`)
+              : `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
+          };
+        }
+      } catch {
+        // Fallback to local profile
       }
-    } catch {
-      // Fallback
-    }
 
-    return {
-      ...localProfile,
-      profileImage: `${cleanBase}profile.png`,
-      resumePath: `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
-      dataResumePath: `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
-    };
+      return {
+        ...localProfile,
+        profileImage: `${cleanBase}profile.png`,
+        resumePath: `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
+        dataResumePath: `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
+      };
+    })();
+
+    return profilePromise;
   },
 
   /**
-   * Get Projects with resolved GridFS screenshots
+   * Return the authoritative 8-project collection in strict required order,
+   * optionally enriching GridFS image URLs if matching remote slugs exist.
    */
   async getProjects() {
-    try {
-      const res = await api.get('/projects');
-      if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
-        return res.data.map((proj) => {
-          const fallback = proj.imageFallback
-            ? `${cleanBase}${proj.imageFallback.replace(/^\//, '')}`
-            : `${cleanBase}projects/tripforge.png`;
+    if (projectsPromise) return projectsPromise;
 
-          return {
-            ...proj,
-            id: proj.slug || proj._id,
-            image: proj.imageFileId ? api.getFileUrl(proj.imageFileId, fallback) : fallback,
-          };
-        });
+    projectsPromise = (async () => {
+      const resolvedLocal = localProjects.map((proj) => ({
+        ...proj,
+        image: proj.image ? `${cleanBase}${proj.image.replace(/^\//, '')}` : '',
+      }));
+
+      try {
+        const res = await api.get('/projects');
+        if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+          const remoteBySlug = new Map(
+            res.data.map((r) => [(r.slug || '').toLowerCase(), r])
+          );
+
+          return resolvedLocal.map((proj) => {
+            const match = remoteBySlug.get(proj.slug.toLowerCase());
+            if (!match) return proj;
+
+            const resolvedImage = match.imageFileId
+              ? api.getFileUrl(match.imageFileId, proj.image)
+              : proj.image;
+
+            return {
+              ...proj,
+              _id: match._id,
+              image: resolvedImage,
+            };
+          });
+        }
+      } catch {
+        // Fallback to local curated projects
       }
-    } catch {
-      // Fallback
-    }
 
-    return localProjects.map((proj) => ({
-      ...proj,
-      image: proj.image ? `${cleanBase}${proj.image.replace(/^\//, '')}` : `${cleanBase}projects/tripforge.png`,
-    }));
+      return resolvedLocal;
+    })();
+
+    return projectsPromise;
   },
 
   async getSkills() {
-    try {
-      const res = await api.get('/skills');
-      if (res?.success && Array.isArray(res.data)) return res.data;
-    } catch { }
     return localSkills;
   },
 
   async getExperience() {
-    try {
-      const res = await api.get('/experience');
-      if (res?.success && Array.isArray(res.data)) return res.data;
-    } catch { }
     return localExperience;
   },
 
   async getCodingProfiles() {
-    try {
-      const res = await api.get('/coding-profiles');
-      if (res?.success && Array.isArray(res.data)) return res.data;
-    } catch { }
     return localProfiles;
   },
 
   async getSocialLinks() {
-    try {
-      const res = await api.get('/social-links');
-      if (res?.success && Array.isArray(res.data)) return res.data;
-    } catch { }
     return localSocials;
   },
 
   async getAchievements() {
-    try {
-      const res = await api.get('/achievements');
-      if (res?.success && Array.isArray(res.data)) return res.data;
-    } catch { }
     return localAchievements;
   },
 };

@@ -15,7 +15,7 @@ export default function ParticlesBackground({ theme }) {
     if (prefersReduced) return null;
 
     const isDark = theme === 'dark';
-    const particleCount = isMobile ? 10 : 22;
+    const particleCount = isMobile ? 9 : 20;
 
     return {
       fullScreen: {
@@ -30,19 +30,19 @@ export default function ParticlesBackground({ theme }) {
         },
         color: {
           value: isDark
-            ? ['#38bdf8', '#60a5fa', '#22d3ee']
-            : ['#1677ff', '#00c8ff', '#7c5cff', '#ffffff'],
+            ? ['#D6B779', '#C8CDD4', '#6C9B83']
+            : ['#9E7840', '#A98555', '#4B7A63', '#5F6878'],
         },
         opacity: {
-          value: { min: 0.12, max: 0.35 },
-          animation: { enable: true, speed: 0.3, minimumValue: 0.08 },
+          value: { min: 0.12, max: 0.32 },
+          animation: { enable: true, speed: 0.28, minimumValue: 0.08 },
         },
         size: {
-          value: { min: 1, max: 2.5 },
+          value: { min: 1, max: 2.3 },
         },
         move: {
           enable: true,
-          speed: 0.4,
+          speed: 0.35,
           direction: 'none',
           random: true,
           straight: false,
@@ -50,9 +50,9 @@ export default function ParticlesBackground({ theme }) {
         },
         links: {
           enable: true,
-          distance: 120,
-          color: isDark ? '#38bdf8' : '#1677ff',
-          opacity: 0.10,
+          distance: 125,
+          color: isDark ? '#D6B779' : '#A98555',
+          opacity: 0.09,
           width: 1,
         },
       },
@@ -71,19 +71,19 @@ export default function ParticlesBackground({ theme }) {
           grab: {
             distance: 140,
             links: {
-              opacity: 0.35,
-              color: isDark ? '#38bdf8' : '#2563eb',
+              opacity: 0.32,
+              color: isDark ? '#D6B779' : '#9E7840',
             },
           },
           bubble: {
             distance: 140,
-            size: 3.5,
+            size: 3.2,
             duration: 0.4,
-            opacity: 0.6,
+            opacity: 0.55,
           },
         },
       },
-      detectRetina: false, // Prevents 4K retina canvas overdraw
+      detectRetina: false,
     };
   }, [theme, prefersReduced, isMobile]);
 

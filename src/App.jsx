@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import api from './services/api';
 import { useTheme } from './hooks/useTheme';
-import LoadingScreen from './components/LoadingScreen/LoadingScreen';
+import WelcomeIntro, { shouldPlayWelcomeIntro } from './components/intro/WelcomeIntro';
 import BackgroundEffects from './components/BackgroundEffects/BackgroundEffects';
 import ParticlesBackground from './components/ParticlesBackground/ParticlesBackground';
-import CustomCursor from './components/CustomCursor/CustomCursor';
+import SplashCursor from './components/reactbits/SplashCursor';
+import ClickSpark from './components/reactbits/ClickSpark';
 import ScrollProgress from './components/ScrollProgress/ScrollProgress';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
@@ -36,7 +37,19 @@ if (typeof window !== 'undefined') {
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
-  const [loaded, setLoaded] = useState(false);
+  const [introState, setIntroState] = useState(() => {
+    const play = shouldPlayWelcomeIntro();
+    return { showIntro: play, introRevealed: !play };
+  });
+  const { showIntro, introRevealed } = introState;
+
+  const handleRevealStart = useCallback(() => {
+    setIntroState((prev) => (prev.introRevealed ? prev : { ...prev, introRevealed: true }));
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroState({ showIntro: false, introRevealed: true });
+  }, []);
 
   // Warm up Render backend on page load to eliminate cold-start lag for contact form
   useEffect(() => {
@@ -45,30 +58,64 @@ export default function App() {
 
   return (
     <div className="portfolio-app" data-theme={theme}>
-      {!loaded && <LoadingScreen theme={theme} onComplete={() => setLoaded(true)} />}
+      {showIntro && (
+        <WelcomeIntro
+          theme={theme}
+          onRevealStart={handleRevealStart}
+          onComplete={handleIntroComplete}
+        />
+      )}
 
-      <BackgroundEffects theme={theme} />
+      <BackgroundEffects theme={theme} show3D={introRevealed} />
       <ParticlesBackground theme={theme} />
 
-      <CustomCursor />
+      {!showIntro && (
+        <SplashCursor
+          rainbow={false}
+          size={1}
+          force={1}
+          swirl={3}
+          trail={1}
+          clickSplash
+          colorSpeed={1}
+          intensity={1}
+          momentum={1}
+          shading={1}
+          glow={0}
+          quality="high"
+          intro
+          contained={false}
+          theme={theme}
+        />
+      )}
       <ScrollProgress />
 
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <ClickSpark
+        sparkColor={theme === 'dark' ? '#D6B779' : '#9E7840'}
+        shape="line"
+        sparkCount={8}
+        sparkSize={14}
+        sparkRadius={30}
+        duration={500}
+        buttonsOnly={true}
+      >
+        <Navbar theme={theme} toggleTheme={toggleTheme} introRevealed={introRevealed} />
 
-      <main id="main-content">
-        <Hero theme={theme} />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Achievements />
-        <CodingProfiles />
-        <Resume />
-        <CTA />
-        <Contact />
-      </main>
+        <main id="main-content">
+          <Hero theme={theme} introRevealed={introRevealed} />
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Achievements />
+          <CodingProfiles theme={theme} />
+          <Resume />
+          <CTA />
+          <Contact />
+        </main>
 
-      <Footer />
+        <Footer />
+      </ClickSpark>
     </div>
   );
 }

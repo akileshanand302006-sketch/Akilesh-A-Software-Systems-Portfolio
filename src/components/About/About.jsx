@@ -1,31 +1,34 @@
 import { motion } from 'framer-motion';
 import {
-  Sparkles, Target, Users, BookOpen, GraduationCap, MapPin, Building2,
-  Cpu, Globe, Code2, Compass, Binary, Database
+  Sparkles, Target, Layers, BookOpen, GraduationCap, MapPin, Building2,
+  Cpu, Globe, Code2, Network, Terminal, Server, BarChart3
 } from 'lucide-react';
 import { useCountUp } from '../../hooks/useCountUp';
 import { createGlassSheen } from '../../animations';
+import TextReveal from '../animations/TextReveal';
+import AnimatedContent from '../reactbits/AnimatedContent';
 import profile from '../../data/profile';
 import './About.css';
 
 const statIcons = {
-  0: Sparkles,
+  0: Layers,
   1: Target,
-  2: Users,
+  2: Code2,
   3: BookOpen,
 };
 
 const domainConfig = [
-  { name: 'Software Systems Engineering', icon: Cpu, color: '#38bdf8' },
-  { name: 'Full-Stack Web Development', icon: Globe, color: '#3b82f6' },
-  { name: 'Core Java & Object-Oriented Design', icon: Code2, color: '#a855f7' },
-  { name: 'Geospatial Intelligence (PostGIS)', icon: Compass, color: '#10b981' },
-  { name: 'Low-Level Systems & Assembly', icon: Binary, color: '#f59e0b' },
-  { name: 'Database Architecture & Optimization', icon: Database, color: '#ec4899' },
+  { name: 'Software Engineering', icon: Code2, color: '#D6B779' },
+  { name: 'Full-Stack Development', icon: Globe, color: '#6C9B83' },
+  { name: 'Artificial Intelligence and Machine Learning', icon: Sparkles, color: '#E9D3A3' },
+  { name: 'Computer Networks', icon: Network, color: '#C8CDD4' },
+  { name: 'Systems Programming', icon: Terminal, color: '#A98555' },
+  { name: 'Backend Architecture', icon: Server, color: '#6C9B83' },
+  { name: 'Data Science', icon: BarChart3, color: '#D6B779' },
 ];
 
 function StatCard({ stat, index }) {
-  const { count, ref } = useCountUp(stat.value, 1500);
+  const { count, ref } = useCountUp(stat.value, 1400);
   const Icon = statIcons[index] || Sparkles;
 
   return (
@@ -39,7 +42,7 @@ function StatCard({ stat, index }) {
       transition={{ delay: index * 0.04, duration: 0.4 }}
     >
       <div className="stat-icon-wrap">
-        <Icon size={22} />
+        <Icon size={20} />
       </div>
       <div className="stat-value">
         {count}{stat.suffix}
@@ -58,39 +61,41 @@ export default function About() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.35 }}
         >
           <div className="section-label">About Me</div>
-          <h2 className="section-title">Who I Am</h2>
+          <TextReveal variant="blur" as="h2" className="section-title">
+            Engineering Profile
+          </TextReveal>
           <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Academic foundation, core engineering principles, and technical specializations.
+            Academic foundation, systems thinking, and full-stack craftsmanship.
           </p>
         </motion.div>
 
-        <div className="about-grid">
-          {/* Bio & Education */}
+        <AnimatedContent distance={55} direction="vertical" duration={0.75} blur={0} stagger={0.08} threshold={0.1}>
+          <div className="about-grid">
+          {/* Left: Editorial Bio, Education & Interests */}
           <motion.div
             className="about-text glass-panel"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.35 }}
           >
-            {/* Education Spotlight Card */}
             <div className="about-education-spotlight">
               <div className="aed-icon-wrap">
                 <GraduationCap size={24} />
               </div>
               <div className="aed-details">
-                <span className="aed-badge">Current Academic Program</span>
-                <h3 className="aed-degree">M.Sc Software Systems (3rd Year)</h3>
+                <span className="aed-badge">3rd Year · Academic Program (2024–2029)</span>
+                <h3 className="aed-degree">3rd Year Integrated M.Sc. in Software Systems</h3>
                 <p className="aed-institution">
                   <Building2 size={14} />
-                  <span>Coimbatore Institute of Technology (CIT)</span>
+                  <span>Coimbatore Institute of Technology</span>
                 </p>
                 <p className="aed-location">
                   <MapPin size={14} />
-                  <span>Coimbatore, Tamil Nadu, India</span>
+                  <span>{profile.location}</span>
                 </p>
               </div>
             </div>
@@ -105,13 +110,12 @@ export default function About() {
               ))}
             </div>
 
-            {/* Punchy Technical Domains & Interests */}
             <div className="about-interests">
               <div className="about-interests-header">
-                <Sparkles size={16} className="aih-icon" />
-                <h3 className="about-interests-title">Technical Domains & Interests</h3>
+                <Cpu size={16} className="aih-icon" />
+                <h3 className="about-interests-title">Core Interests & Domains</h3>
               </div>
-              
+
               <div className="interest-list">
                 {domainConfig.map((item, i) => {
                   const Icon = item.icon;
@@ -121,21 +125,20 @@ export default function About() {
                       className="interest-tag"
                       style={{
                         '--domain-color': item.color,
-                        '--domain-bg': `${item.color}12`,
-                        '--domain-border': `${item.color}35`,
-                        '--domain-glow': `${item.color}30`,
+                        '--domain-bg': `${item.color}14`,
+                        '--domain-border': `${item.color}38`,
+                        '--domain-glow': `${item.color}28`,
                       }}
-                      initial={{ opacity: 0, y: 15 }}
+                      initial={{ opacity: 0, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.03, duration: 0.35 }}
-                      whileHover={{ scale: 1.04, y: -2 }}
+                      whileHover={{ scale: 1.03, y: -2 }}
                     >
                       <span className="it-icon-wrap">
                         <Icon size={14} />
                       </span>
                       <span className="it-text">{item.name}</span>
-                      <span className="it-dot" />
                     </motion.div>
                   );
                 })}
@@ -143,17 +146,19 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Right Column: Statistics & Focus */}
+          {/* Right: Editorial Visual, Stats Grid & Engineering Philosophy */}
           <motion.div
             className="about-stats"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: 0.1 }}
+            transition={{ duration: 0.35, delay: 0.08 }}
           >
-            {profile.stats.map((stat, i) => (
-              <StatCard key={i} stat={stat} index={i} />
-            ))}
+            <div className="about-stats-row">
+              {profile.stats.map((stat, i) => (
+                <StatCard key={i} stat={stat} index={i} />
+              ))}
+            </div>
 
             <div
               className="about-quote-card glass-card"
@@ -161,12 +166,13 @@ export default function About() {
             >
               <span className="aqc-label">Engineering Philosophy</span>
               <p className="aqc-text">
-                "Writing clean, modular code with strong architectural foundations — bridging low-level system performance with intuitive modern user experiences."
+                “I enjoy developing practical applications that combine engineering fundamentals, modern technologies, and intuitive user experiences — from low-level protocols to intelligent AI systems.”
               </p>
               <span className="aqc-author">— Akilesh A</span>
             </div>
           </motion.div>
         </div>
+        </AnimatedContent>
       </div>
     </section>
   );

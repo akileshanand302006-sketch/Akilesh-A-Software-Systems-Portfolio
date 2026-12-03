@@ -1,15 +1,15 @@
 import { processContactMessage } from '../services/contactService.js';
-import { isResendConfigured } from '../services/emailService.js';
+import { getEmailProvider, isEmailConfigured } from '../services/emailService.js';
 
 /**
- * Health check endpoint indicating whether Resend mail service is configured.
+ * Health check endpoint indicating whether Resend or SMTP mail service is configured.
  * GET /api/contact/health
  */
 export function getContactHealth(req, res) {
   res.status(200).json({
     success: true,
-    emailProvider: 'resend',
-    emailConfigured: isResendConfigured(),
+    emailProvider: getEmailProvider(),
+    emailConfigured: isEmailConfigured(),
   });
 }
 

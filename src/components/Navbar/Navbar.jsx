@@ -1,36 +1,41 @@
 import { fastSmoothScroll } from '../../utils/smoothScroll';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Mail } from 'lucide-react';
+import { Menu, X, Mail, FileText } from 'lucide-react';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import ProfileCapsule from './ProfileCapsule';
+import GooeyNav from '../reactbits/GooeyNav';
+import Magnet from '../reactbits/Magnet';
+import GlassSurface from '../reactbits/GlassSurface';
+import StarBorder from '../reactbits/StarBorder';
 import profile from '../../data/profile';
-import { animateNavbarEntrance, createGlassRipple, cleanupAnime } from '../../animations';
+import { createGlassRipple } from '../../animations';
 import './Navbar.css';
 
 const navItems = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'profiles', label: 'Profiles' },
-  { id: 'resume', label: 'Resume' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 const sectionIds = navItems.map((item) => item.id);
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar({ theme, toggleTheme, introRevealed = true }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeSection = useActiveSection(sectionIds);
   const navRef = useRef(null);
 
-  // Coordinated Anime.js initial entrance on mount
+  const activeIndex = Math.max(
+    0,
+    navItems.findIndex((item) => item.id === activeSection)
+  );
+
   useEffect(() => {
     let ticking = false;
     let lastY = window.scrollY;
@@ -52,10 +57,12 @@ export default function Navbar({ theme, toggleTheme }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (!mobileOpen) return undefined;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [mobileOpen]);
 
   const scrollTo = (id, event) => {
@@ -70,53 +77,98 @@ export default function Navbar({ theme, toggleTheme }) {
     <>
       <motion.nav
         ref={navRef}
-        className={`navbar-float glass-nav ${isScrolled ? 'scrolled' : ''}`}
+        className={`navbar-float ${isScrolled ? 'scrolled' : ''}`}
         initial={{ y: -80, opacity: 0 }}
-        animate={{ 
-          y: isVisible ? 0 : -80, 
-          opacity: isVisible ? 1 : 0 
+        animate={{
+          y: isVisible && introRevealed ? 0 : -80,
+          opacity: isVisible && introRevealed ? 1 : 0,
         }}
-        transition={{ duration: 0.25, ease: 'easeOut' }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         role="navigation"
         aria-label="Main navigation"
       >
+        <GlassSurface
+          refraction={true}
+          borderRadius={999}
+          distortionScale={-160}
+          displace={0.45}
+          backgroundOpacity={0.14}
+          blur={12}
+          className="glass-surface-nav-backdrop"
+        />
         <div className="navbar-container">
-          {/* Logo */}
-          <button className="navbar-logo" onClick={(e) => scrollTo('home', e)} aria-label="Go to home">
-            <span className="logo-bracket">&lt;</span>
-            <span className="logo-name">{profile.firstName || 'Akilesh'}</span>
-            <span className="logo-bracket">/&gt;</span>
-          </button>
+          {/* Brand Logo */}
+          <Magnet padding={36} magnetStrength={3.5} maxOffset={6}>
+            <button className="navbar-logo" onClick={(e) => scrollTo('home', e)} aria-label="Go to home">
+              <span className="logo-bracket">&lt;</span>
+              <span className="logo-name">{profile.firstName || 'Akilesh'}</span>
+              <span className="logo-bracket">/&gt;</span>
+            </button>
+          </Magnet>
 
-          {/* Desktop Nav */}
-          <ul className="navbar-links" role="menubar">
-            {navItems.map((item) => (
-              <li key={item.id} role="none">
-                <button
-                  role="menuitem"
-                  className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
-                  onClick={(e) => scrollTo(item.id, e)}
-                >
-                  {item.label}
-                  {activeSection === item.id && (
-                    <motion.div
-                      className="nav-active-indicator"
-                      layoutId="navIndicator"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          {/* Desktop Right ── Profile Capsule & Theme Toggle */}
-          <div className="navbar-actions">
-            <ProfileCapsule theme={theme} />
-            <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+          {/* Desktop GooeyNav inside Floating Liquid Glass Capsule */}
+          <div className="navbar-links">
+            <GooeyNav
+              items={navItems}
+              activeIndex={activeIndex}
+              initialActiveIndex={0}
+              theme={theme}
+              size="md"
+              frame={false}
+              particleCount={15}
+              spread={56}
+              animationTime={600}
+              timeVariance={300}
+              gooeyness={0.5}
+              wobble={0.5}
+              hoverEffect
+              onChange={(_idx, item, e) => scrollTo(item.id, e)}
+            />
           </div>
 
-          {/* Mobile Right */}
+          {/* Desktop Actions */}
+          <div className="navbar-actions">
+            <Magnet padding={36} magnetStrength={3} maxOffset={6}>
+              <StarBorder
+                as="div"
+                className="star-border-inline"
+                backgroundColor="transparent"
+                borderColor="transparent"
+                color="#D6B779"
+                trailColor="#F1EEE7"
+                radius={999}
+                thickness={1.1}
+                duration={4.2}
+                trailLength={0.26}
+                glow={0.42}
+                hover="lap"
+              >
+                <GlassSurface
+                  refraction={false}
+                  borderRadius={999}
+                  backgroundOpacity={0.1}
+                  blur={10}
+                  className="glass-surface-btn-frame"
+                >
+                  <button
+                    type="button"
+                    className="nav-resume-btn"
+                    onClick={(e) => scrollTo('resume', e)}
+                    aria-label="Jump to resumes"
+                  >
+                    <FileText size={14} />
+                    <span>Resume</span>
+                  </button>
+                </GlassSurface>
+              </StarBorder>
+            </Magnet>
+            <ProfileCapsule theme={theme} />
+            <Magnet padding={32} magnetStrength={3.2} maxOffset={5}>
+              <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+            </Magnet>
+          </div>
+
+          {/* Mobile Actions */}
           <div className="navbar-mobile-actions">
             <ProfileCapsule theme={theme} isMobile={true} />
             <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
@@ -132,7 +184,7 @@ export default function Navbar({ theme, toggleTheme }) {
         </div>
       </motion.nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -177,6 +229,18 @@ export default function Navbar({ theme, toggleTheme }) {
                     </button>
                   </motion.li>
                 ))}
+                <motion.li
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: navItems.length * 0.04 }}
+                >
+                  <button
+                    className="mobile-nav-link"
+                    onClick={() => scrollTo('resume')}
+                  >
+                    Resumes
+                  </button>
+                </motion.li>
               </ul>
 
               <div className="mobile-menu-footer">

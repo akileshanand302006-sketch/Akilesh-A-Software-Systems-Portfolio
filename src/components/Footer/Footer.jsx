@@ -1,5 +1,9 @@
 import { fastSmoothScroll } from '../../utils/smoothScroll';
 import { ArrowUp, Phone, Mail, MapPin, Github, Linkedin, Code2, ExternalLink } from 'lucide-react';
+import Magnet from '../reactbits/Magnet';
+import GlassSurface from '../reactbits/GlassSurface';
+import StarBorder from '../reactbits/StarBorder';
+import AnimatedContent from '../reactbits/AnimatedContent';
 import profile from '../../data/profile';
 import './Footer.css';
 
@@ -28,7 +32,17 @@ export default function Footer() {
   return (
     <footer className="footer-wrap">
       <div className="container-custom">
-        <div className="footer-panel glass-panel">
+        <AnimatedContent distance={36} direction="vertical" duration={0.55} blur={0}>
+          <GlassSurface
+            refraction={true}
+            borderRadius={28}
+            distortionScale={-140}
+            displace={0.4}
+            backgroundOpacity={0.14}
+            blur={12}
+            className="glass-surface-panel-shell"
+          >
+            <div className="footer-panel glass-panel">
           {/* Top Row */}
           <div className="footer-top">
             {/* Brand & Bio */}
@@ -39,7 +53,7 @@ export default function Footer() {
                 <span className="logo-bracket">/&gt;</span>
               </button>
               <p className="footer-tagline">
-                {profile.title} • {profile.tagline}
+                {profile.tagline}
               </p>
               <div className="footer-status-pill">
                 <span className="footer-pulse-dot" />
@@ -87,33 +101,63 @@ export default function Footer() {
 
               <h4 className="footer-heading" style={{ marginTop: '16px' }}>Developer Profiles</h4>
               <div className="footer-social-row">
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-btn glass"
-                  title="GitHub Profile"
-                >
-                  <Github size={18} />
-                </a>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-btn glass"
-                  title="LinkedIn Profile"
-                >
-                  <Linkedin size={18} />
-                </a>
-                <a
-                  href={profile.leetcode}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-btn glass"
-                  title="LeetCode Profile"
-                >
-                  <Code2 size={18} />
-                </a>
+                <Magnet padding={28} magnetStrength={3.5} maxOffset={5}>
+                  <GlassSurface
+                    refraction={false}
+                    borderRadius={999}
+                    backgroundOpacity={0.1}
+                    blur={8}
+                    className="glass-surface-btn-frame"
+                  >
+                    <a
+                      href={profile.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-social-btn glass"
+                      title="GitHub Profile"
+                    >
+                      <Github size={18} />
+                    </a>
+                  </GlassSurface>
+                </Magnet>
+                <Magnet padding={28} magnetStrength={3.5} maxOffset={5}>
+                  <GlassSurface
+                    refraction={false}
+                    borderRadius={999}
+                    backgroundOpacity={0.1}
+                    blur={8}
+                    className="glass-surface-btn-frame"
+                  >
+                    <a
+                      href={profile.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-social-btn glass"
+                      title="LinkedIn Profile"
+                    >
+                      <Linkedin size={18} />
+                    </a>
+                  </GlassSurface>
+                </Magnet>
+                <Magnet padding={28} magnetStrength={3.5} maxOffset={5}>
+                  <GlassSurface
+                    refraction={false}
+                    borderRadius={999}
+                    backgroundOpacity={0.1}
+                    blur={8}
+                    className="glass-surface-btn-frame"
+                  >
+                    <a
+                      href={profile.leetcode}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-social-btn glass"
+                      title="LeetCode Profile"
+                    >
+                      <Code2 size={18} />
+                    </a>
+                  </GlassSurface>
+                </Magnet>
               </div>
             </div>
           </div>
@@ -126,17 +170,83 @@ export default function Footer() {
                 v{typeof __BUILD_COMMIT__ !== 'undefined' ? __BUILD_COMMIT__ : 'dev'}
               </span>
             </p>
-            
-            <button
-              className="footer-back-top glass-button"
-              onClick={scrollToTop}
-              aria-label="Scroll back to top"
-            >
-              <span>Back to top</span>
-              <ArrowUp size={16} />
-            </button>
+
+            <div className="footer-bottom-actions">
+              <Magnet padding={36} magnetStrength={3} maxOffset={6}>
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.15}
+                  duration={4.5}
+                  trailLength={0.26}
+                  glow={0.42}
+                  hover="lap"
+                >
+                  <GlassSurface
+                    refraction={false}
+                    borderRadius={999}
+                    backgroundOpacity={0.12}
+                    blur={10}
+                    className="glass-surface-btn-frame"
+                  >
+                    <a
+                      href={profile.portfolioRepo || 'https://github.com/akileshanand302006-sketch/Akilesh-A-Software-Systems-Portfolio'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-repo-btn glass-button"
+                      aria-label="Open Portfolio GitHub Repository"
+                    >
+                      <Github size={15} />
+                      <span>Portfolio GitHub</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  </GlassSurface>
+                </StarBorder>
+              </Magnet>
+
+              <Magnet padding={36} magnetStrength={3} maxOffset={6}>
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.15}
+                  duration={4.5}
+                  trailLength={0.26}
+                  glow={0.42}
+                  hover="lap"
+                >
+                  <GlassSurface
+                    refraction={false}
+                    borderRadius={999}
+                    backgroundOpacity={0.12}
+                    blur={10}
+                    className="glass-surface-btn-frame"
+                  >
+                    <button
+                      className="footer-back-top glass-button"
+                      onClick={scrollToTop}
+                      aria-label="Scroll back to top"
+                    >
+                      <span>Back to top</span>
+                      <ArrowUp size={16} />
+                    </button>
+                  </GlassSurface>
+                </StarBorder>
+              </Magnet>
+            </div>
           </div>
-        </div>
+            </div>
+          </GlassSurface>
+        </AnimatedContent>
       </div>
     </footer>
   );

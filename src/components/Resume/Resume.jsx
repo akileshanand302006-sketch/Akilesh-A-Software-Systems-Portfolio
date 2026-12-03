@@ -1,5 +1,10 @@
 import { motion } from 'framer-motion';
 import { Download, Eye, Sparkles, Code2, Database } from 'lucide-react';
+import Magnet from '../reactbits/Magnet';
+import AnimatedContent from '../reactbits/AnimatedContent';
+import FadeContent from '../reactbits/FadeContent';
+import GlassSurface from '../reactbits/GlassSurface';
+import StarBorder from '../reactbits/StarBorder';
 import { analyticsService } from '../../services/analyticsService';
 import { createGlassSheen, createGlassRipple } from '../../animations';
 import './Resume.css';
@@ -13,12 +18,12 @@ const resumes = [
     title: 'Software Development Engineer (SDE)',
     badge: 'Core Technical Profile',
     icon: Code2,
-    color: '#38bdf8',
-    description: 'Specialized for full-stack engineering, Core Java systems, 8086 low-level integration, and modern reactive web architectures.',
+    color: '#D6B779',
+    description: 'Specialized for full-stack engineering, distributed systems, Core Java / Spring Boot, FastAPI, and modern reactive web architectures.',
     highlights: [
-      'Full-Stack Web (React 19, Angular, Node.js, Express)',
-      'Systems & Core Java (JavaFX, JDBC, 8086 Assembly)',
-      'Databases (PostgreSQL, PostGIS, MySQL)',
+      'Full-Stack Web (React 19, Angular, Node.js, FastAPI, Spring Boot)',
+      'Systems & Networking (AsyncIO TCP/UDP, WebSockets, 8086 Assembly)',
+      'Databases (PostgreSQL, PostGIS, MongoDB Atlas, MySQL)',
       'Algorithmic Problem Solving (LeetCode)',
     ],
     pdfUrl: `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
@@ -26,16 +31,16 @@ const resumes = [
   },
   {
     id: 'data',
-    title: 'Data & Systems Engineering',
-    badge: 'Data & Analytics Profile',
+    title: 'Data & AI/ML Engineering',
+    badge: 'Data & AI Profile',
     icon: Database,
-    color: '#22d3ee',
-    description: 'Specialized for geospatial data systems (PostGIS), relational database architecture, visual financial analytics, and data-driven systems.',
+    color: '#6C9B83',
+    description: 'Specialized for machine learning pipelines (Scikit-learn, OCR, NLP), geospatial data systems (PostGIS), and predictive analytics.',
     highlights: [
+      'Machine Learning & OCR Pipelines (CertiNexus AI, VeloPulseAI)',
       'Geospatial Queries & Spatial Indexing (PostGIS)',
-      'Relational Database Modeling & Optimization (SQL, PL/SQL)',
-      'Data Visualization & Desktop Analytics (FinvisIQ)',
-      'API Integration & Geospatial Discovery (RouteVeda)',
+      'Relational & NoSQL Database Modeling (PostgreSQL, MongoDB, MySQL)',
+      'Data Analytics & Financial Visualization (FinvisIQ)',
     ],
     pdfUrl: `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
     downloadFilename: 'Akilesh-A-Data-Resume.pdf',
@@ -53,92 +58,130 @@ export default function Resume() {
   return (
     <section id="resume" className="section">
       <div className="container-custom">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="section-label">Curriculum Vitae</div>
-          <h2 className="section-title">Resumes & Credentials</h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Choose between my specialized <strong>SDE</strong> and <strong>Data Engineering</strong> resumes tailored for 2026 internship opportunities.
-          </p>
-        </motion.div>
+        <FadeContent effect="fade" duration={0.5} blur={4}>
+          <div className="section-header">
+            <div className="section-label">Curriculum Vitae</div>
+            <h2 className="section-title">Resumes & Credentials</h2>
+            <p className="section-subtitle" style={{ margin: '0 auto' }}>
+              Choose between my specialized <strong>SDE</strong> and <strong>Data Engineering</strong> resumes tailored for 2026 internship opportunities.
+            </p>
+          </div>
+        </FadeContent>
 
-        <div className="resume-grid">
-          {resumes.map((item, index) => {
+        <AnimatedContent distance={40} direction="vertical" duration={0.55} stagger={0.1} blur={0} className="resume-grid">
+          {resumes.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <GlassSurface
                 key={item.id}
-                className="resume-dual-card glass-panel"
-                onMouseEnter={(e) => createGlassSheen(e.currentTarget)}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.04, duration: 0.3 }}
-                style={{ '--resume-accent': item.color }}
+                refraction={false}
+                borderRadius={24}
+                backgroundOpacity={0.12}
+                blur={12}
+                className="glass-surface-panel-shell"
               >
-                {/* Header */}
-                <div className="rdc-header">
-                  <div className="rdc-icon-wrap" style={{ background: `${item.color}18`, borderColor: `${item.color}40` }}>
-                    <Icon size={28} style={{ color: item.color }} />
+                <div
+                  className="resume-dual-card glass-panel"
+                  onMouseEnter={(e) => createGlassSheen(e.currentTarget)}
+                  style={{ '--resume-accent': item.color }}
+                >
+                  {/* Header */}
+                  <div className="rdc-header">
+                    <div className="rdc-icon-wrap" style={{ background: `${item.color}18`, borderColor: `${item.color}40` }}>
+                      <Icon size={28} style={{ color: item.color }} />
+                    </div>
+                    <div className="rdc-badge-wrap">
+                      <span className="rdc-badge" style={{ color: item.color, borderColor: `${item.color}40`, background: `${item.color}15` }}>
+                        <Sparkles size={12} />
+                        {item.badge}
+                      </span>
+                      <h3 className="rdc-title">{item.title}</h3>
+                    </div>
                   </div>
-                  <div className="rdc-badge-wrap">
-                    <span className="rdc-badge" style={{ color: item.color, borderColor: `${item.color}40`, background: `${item.color}15` }}>
-                      <Sparkles size={12} />
-                      {item.badge}
-                    </span>
-                    <h3 className="rdc-title">{item.title}</h3>
+
+                  <p className="rdc-desc">{item.description}</p>
+
+                  {/* Highlights List */}
+                  <div className="rdc-highlights">
+                    <h4 className="rdc-hl-title">Key Competencies</h4>
+                    <ul className="rdc-hl-list">
+                      {item.highlights.map((hl, i) => (
+                        <li key={i}>
+                          <span className="rdc-bullet" style={{ color: item.color }}>•</span>
+                          <span>{hl}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Action Buttons: PDF Only */}
+                  <div className="rdc-actions">
+                    <Magnet padding={36} magnetStrength={3} maxOffset={6} style={{ width: '100%' }}>
+                      <StarBorder
+                        as="div"
+                        className="star-border-shell"
+                        backgroundColor="transparent"
+                        borderColor="transparent"
+                        color={item.color}
+                        trailColor="#F1EEE7"
+                        radius={999}
+                        thickness={1.2}
+                        duration={4.5}
+                        trailLength={0.26}
+                        glow={0.45}
+                        hover="lap"
+                      >
+                        <GlassSurface
+                          refraction={false}
+                          borderRadius={999}
+                          backgroundOpacity={0.16}
+                          blur={10}
+                          brightness={58}
+                          className="glass-surface-btn-frame glass-surface-block"
+                        >
+                          <a
+                            href={item.pdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rdc-btn rdc-btn-primary"
+                            style={{ width: '100%' }}
+                            aria-label={`View ${item.title} PDF`}
+                            onClick={(e) => handleTrack('resume_view', item.id, e)}
+                          >
+                            <Eye size={16} />
+                            <span>View Resume</span>
+                          </a>
+                        </GlassSurface>
+                      </StarBorder>
+                    </Magnet>
+
+                    <Magnet padding={36} magnetStrength={3} maxOffset={6} style={{ width: '100%' }}>
+                      <GlassSurface
+                        refraction={false}
+                        borderRadius={999}
+                        backgroundOpacity={0.1}
+                        blur={10}
+                        className="glass-surface-btn-frame glass-surface-block"
+                      >
+                        <a
+                          href={item.pdfUrl}
+                          download={item.downloadFilename}
+                          className="rdc-btn rdc-btn-secondary"
+                          style={{ width: '100%' }}
+                          aria-label={`Download ${item.title} PDF`}
+                          onClick={(e) => handleTrack('resume_download', item.id, e)}
+                        >
+                          <Download size={16} />
+                          <span>Download Resume</span>
+                        </a>
+                      </GlassSurface>
+                    </Magnet>
                   </div>
                 </div>
-
-                <p className="rdc-desc">{item.description}</p>
-
-                {/* Highlights List */}
-                <div className="rdc-highlights">
-                  <h4 className="rdc-hl-title">Key Competencies</h4>
-                  <ul className="rdc-hl-list">
-                    {item.highlights.map((hl, i) => (
-                      <li key={i}>
-                        <span className="rdc-bullet" style={{ color: item.color }}>•</span>
-                        <span>{hl}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Action Buttons: PDF Only */}
-                <div className="rdc-actions">
-                  <a
-                    href={item.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rdc-btn rdc-btn-primary"
-                    aria-label={`View ${item.title} PDF`}
-                    onClick={(e) => handleTrack('resume_view', item.id, e)}
-                  >
-                    <Eye size={16} />
-                    <span>View Resume</span>
-                  </a>
-
-                  <a
-                    href={item.pdfUrl}
-                    download={item.downloadFilename}
-                    className="rdc-btn rdc-btn-secondary"
-                    aria-label={`Download ${item.title} PDF`}
-                    onClick={(e) => handleTrack('resume_download', item.id, e)}
-                  >
-                    <Download size={16} />
-                    <span>Download Resume</span>
-                  </a>
-                </div>
-              </motion.div>
+              </GlassSurface>
             );
           })}
-        </div>
+        </AnimatedContent>
       </div>
     </section>
   );

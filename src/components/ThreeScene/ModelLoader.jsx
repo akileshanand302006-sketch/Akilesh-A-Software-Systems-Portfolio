@@ -1,4 +1,4 @@
-﻿import React, { Suspense } from 'react';
+import React, { Suspense } from 'react';
 import { useGLTF } from '@react-three/drei';
 
 /**
@@ -9,7 +9,7 @@ export function ModelLoader({ url, fallbackScale = 1, ...props }) {
     return (
       <mesh {...props} scale={fallbackScale}>
         <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color=#38bdf8 wireframe />
+        <meshStandardMaterial color="#D6B779" wireframe />
       </mesh>
     );
   }
@@ -19,7 +19,7 @@ export function ModelLoader({ url, fallbackScale = 1, ...props }) {
       fallback={
         <mesh {...props} scale={fallbackScale}>
           <boxGeometry args={[1, 1, 1]} />
-          <meshBasicMaterial color=#0284c7 wireframe />
+          <meshBasicMaterial color="#A98555" wireframe />
         </mesh>
       }
     >

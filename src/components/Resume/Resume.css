@@ -18,12 +18,11 @@
 }
 
 .resume-dual-card:hover {
-  box-shadow: var(--shadow-lg), 0 0 35px var(--resume-accent, var(--accent-glow));
-  border-color: var(--resume-accent, var(--glass-border-hover));
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  border-color: var(--glass-border-hover);
   transform: translateY(-3px);
 }
 
-/* ── Header ── */
 .rdc-header {
   display: flex;
   align-items: flex-start;
@@ -40,7 +39,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
+  box-shadow: 0 0 16px rgba(214, 183, 121, 0.14);
+}
+
+[data-theme="light"] .rdc-icon-wrap {
+  background: rgba(158, 120, 64, 0.10) !important;
+  border-color: rgba(158, 120, 64, 0.25) !important;
+}
+
+[data-theme="light"] .rdc-icon-wrap svg {
+  color: var(--accent-dark) !important;
 }
 
 .rdc-badge-wrap {
@@ -64,8 +72,14 @@
   letter-spacing: 0.5px;
 }
 
+[data-theme="light"] .rdc-badge {
+  color: var(--accent-dark) !important;
+  border-color: rgba(158, 120, 64, 0.28) !important;
+  background: rgba(158, 120, 64, 0.08) !important;
+}
+
 .rdc-title {
-  font-family: var(--font-display);
+  font-family: var(--font-eng);
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -79,9 +93,8 @@
   margin-bottom: 20px;
 }
 
-/* ── Highlights ── */
 .rdc-highlights {
-  background: rgba(56, 189, 248, 0.04);
+  background: rgba(214, 183, 121, 0.05);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   padding: 16px 18px;
@@ -89,32 +102,9 @@
   box-shadow: var(--shadow-inner-light);
 }
 
-[data-theme="light"] .resume-dual-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.60), rgba(240, 248, 255, 0.36));
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: 0 20px 50px rgba(35, 90, 160, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-}
-
-[data-theme="light"] .resume-dual-card:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(240, 248, 255, 0.48));
-  border-color: rgba(0, 200, 255, 0.55);
-  box-shadow: 0 26px 65px rgba(35, 90, 160, 0.15), 0 0 25px rgba(22, 119, 255, 0.18), inset 0 1px 0 #ffffff;
-  transform: translateY(-3px);
-}
-
-[data-theme="light"] .rdc-title {
-  color: #0b1736;
-}
-
-[data-theme="light"] .rdc-desc {
-  color: #40516f;
-}
-
 [data-theme="light"] .rdc-highlights {
-  background: rgba(238, 246, 255, 0.6);
-  border: 1px solid rgba(22, 119, 255, 0.16);
+  background: rgba(242, 238, 229, 0.55);
+  border-color: rgba(158, 120, 64, 0.18);
 }
 
 .rdc-hl-title {
@@ -125,10 +115,6 @@
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 10px;
-}
-
-[data-theme="light"] .rdc-hl-title {
-  color: #1677ff;
 }
 
 .rdc-hl-list {
@@ -148,16 +134,11 @@
   color: var(--text-secondary);
 }
 
-[data-theme="light"] .rdc-hl-list li {
-  color: #40516f;
-}
-
 .rdc-bullet {
   font-weight: 700;
   flex-shrink: 0;
 }
 
-/* ── Impressive Action Buttons ── */
 .rdc-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -184,64 +165,57 @@
   transform: translateZ(0);
 }
 
-/* 1. Primary Button: View PDF */
 .rdc-btn-primary {
   background: var(--accent-gradient);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: #ffffff !important;
-  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(241, 238, 231, 0.35);
+  color: #090A0D !important;
+  box-shadow: var(--shadow-md), var(--shadow-glow);
 }
 
 .rdc-btn-primary:hover {
-  box-shadow: 0 6px 28px rgba(56, 189, 248, 0.45), inset 0 1px 0 #ffffff;
+  background: linear-gradient(135deg, #E9D3A3 0%, #D6B779 55%, #B89356 100%);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-strong);
   transform: translate3d(0, -2px, 0);
-  color: #ffffff;
+  color: #090A0D !important;
 }
 
 [data-theme="light"] .rdc-btn-primary {
-  background: linear-gradient(135deg, #1677ff 0%, #2f80ff 50%, #00c8ff 100%);
-  box-shadow: 0 8px 24px rgba(22, 119, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #1B2027 0%, #12151A 100%);
+  border: 1px solid rgba(158, 120, 64, 0.45);
+  color: #F1EEE7 !important;
 }
 
 [data-theme="light"] .rdc-btn-primary:hover {
-  box-shadow: 0 12px 32px rgba(22, 119, 255, 0.40), 0 0 20px rgba(0, 200, 255, 0.25), inset 0 1px 0 #ffffff;
-  color: #ffffff;
+  color: #E9D3A3 !important;
 }
 
-/* 2. Secondary Button: Download PDF */
 .rdc-btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--resume-accent, rgba(56, 189, 248, 0.4));
+  background: rgba(27, 32, 39, 0.58);
+  border: 1px solid rgba(214, 183, 121, 0.32);
   color: var(--text-primary) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .rdc-btn-secondary:hover {
-  background: rgba(56, 189, 248, 0.15);
-  border-color: var(--resume-accent, var(--accent));
-  box-shadow: 0 4px 20px var(--resume-accent, rgba(56, 189, 248, 0.25));
+  background: rgba(214, 183, 121, 0.14);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-glow);
   transform: translate3d(0, -2px, 0);
-  color: var(--text-primary);
 }
 
 [data-theme="light"] .rdc-btn-secondary {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid rgba(22, 119, 255, 0.25);
-  color: #0b1736 !important;
-  box-shadow: 0 4px 14px rgba(35, 90, 160, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: rgba(255, 253, 249, 0.85);
+  border: 1.5px solid rgba(158, 120, 64, 0.28);
+  color: #12151A !important;
 }
 
 [data-theme="light"] .rdc-btn-secondary:hover {
   background: #ffffff;
-  border-color: #1677ff;
-  color: #1677ff !important;
-  box-shadow: 0 6px 20px rgba(22, 119, 255, 0.20), inset 0 1px 0 #ffffff;
+  border-color: var(--accent);
+  color: var(--accent-dark) !important;
 }
 
-/* ── Responsive ── */
 @media (max-width: 860px) {
   .resume-grid {
     grid-template-columns: 1fr;
@@ -257,5 +231,4 @@
   .rdc-actions {
     grid-template-columns: 1fr;
   }
-
-  }
+}

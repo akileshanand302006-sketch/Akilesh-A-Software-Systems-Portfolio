@@ -54,6 +54,9 @@ export default defineConfig(({ mode }) => {
               if (id.includes('framer-motion')) {
                 return 'motion-vendor';
               }
+              if (id.includes('gsap')) {
+                return 'gsap-vendor';
+              }
               if (id.includes('@tsparticles')) {
                 return 'particles-vendor';
               }

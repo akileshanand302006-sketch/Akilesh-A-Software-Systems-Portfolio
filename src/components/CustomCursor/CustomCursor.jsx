@@ -223,6 +223,10 @@ export default function CustomCursor() {
 
         // Render Canvas Trail & Sparks
         ctx.clearRect(0, 0, width, height);
+        const isLightTheme = document.documentElement.getAttribute('data-theme') === 'light';
+        const trailRgb = isLightTheme ? '158, 120, 64' : '214, 183, 121';
+        const sparkRgb = isLightTheme ? '75, 122, 99' : '233, 211, 163';
+        const sparkGlow = isLightTheme ? '#9E7840' : '#D6B779';
 
         if (trail.length > 1) {
           for (let i = 1; i < trail.length; i++) {
@@ -231,13 +235,13 @@ export default function CustomCursor() {
             const ageRatio = 1 - (now - p2.time) / TRAIL_CONFIG.fadeTimeMs;
             if (ageRatio <= 0) continue;
 
-            const alpha = Math.max(0, Math.min(1, ageRatio * 0.45));
-            const lineWidth = Math.max(1, (i / trail.length) * 3.2);
+            const alpha = Math.max(0, Math.min(1, ageRatio * 0.42));
+            const lineWidth = Math.max(1, (i / trail.length) * 2.8);
 
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
+            ctx.strokeStyle = `rgba(${trailRgb}, ${alpha.toFixed(2)})`;
             ctx.lineWidth = lineWidth;
             ctx.lineCap = 'round';
             ctx.stroke();
@@ -258,9 +262,9 @@ export default function CustomCursor() {
 
           ctx.beginPath();
           ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(34, 211, 238, ${(sp.life * 0.85).toFixed(2)})`;
+          ctx.fillStyle = `rgba(${sparkRgb}, ${(sp.life * 0.85).toFixed(2)})`;
           ctx.shadowBlur = 4;
-          ctx.shadowColor = '#38bdf8';
+          ctx.shadowColor = sparkGlow;
           ctx.fill();
           ctx.shadowBlur = 0;
         }

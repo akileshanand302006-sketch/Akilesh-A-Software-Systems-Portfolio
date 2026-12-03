@@ -9,8 +9,8 @@ export function HeroScene({ theme = 'dark', isMobile = false }) {
   const ring2 = useRef();
   const isLight = theme === 'light';
 
-  const primaryColor = isLight ? '#0284c7' : '#38bdf8';
-  const secondaryColor = isLight ? '#0891b2' : '#22d3ee';
+  const primaryColor = isLight ? '#9E7840' : '#D6B779';
+  const secondaryColor = isLight ? '#4B7A63' : '#6C9B83';
   const glassOpacity = isLight ? 0.32 : 0.22;
 
   useFrame((state) => {
@@ -103,11 +103,11 @@ export function HeroScene({ theme = 'dark', isMobile = false }) {
 
       <ContactShadows
         position={[0, -2.2, 0]}
-        opacity={isLight ? 0.35 : 0.5}
+        opacity={isLight ? 0.32 : 0.5}
         scale={6}
         blur={2.4}
         far={4.5}
-        color={isLight ? '#0284c7' : '#0369a1'}
+        color={isLight ? '#7B5B2C' : '#A98555'}
       />
     </group>
   );

@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ExternalLink, ChevronDown, ChevronUp, Layers } from 'lucide-react';
+import { Github, ExternalLink, ChevronDown, ChevronUp, Maximize2 } from 'lucide-react';
 import { useTilt } from '../../hooks/useTilt';
-import { createGlassSheen, createGlassRipple } from '../../animations';
+import { createGlassSheen } from '../../animations';
+import Magnet from '../reactbits/Magnet';
+import GlassSurface from '../reactbits/GlassSurface';
+import StarBorder from '../reactbits/StarBorder';
+import ProjectVisual from './ProjectVisual';
 import './ProjectCard.css';
 
-export default function ProjectCard({ project, index }) {
+export default function ProjectCard({ project, index, onOpenDetails }) {
   const [expanded, setExpanded] = useState(false);
-  const { ref: tiltRef, handleMouseMove, handleMouseLeave } = useTilt(3.5);
-  const [imgError, setImgError] = useState(false);
+  const { ref: tiltRef, handleMouseMove, handleMouseLeave } = useTilt(3.0);
 
   const handleMouseEnter = () => {
     if (tiltRef.current) {
@@ -20,53 +23,62 @@ export default function ProjectCard({ project, index }) {
     <motion.article
       className="project-card glass-card"
       ref={tiltRef}
+      layout
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ delay: index * 0.05, duration: 0.35, ease: 'easeOut' }}
+      initial={{ opacity: 0, scale: 0.985 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: Math.min(index * 0.03, 0.16), duration: 0.24, ease: 'easeOut' }}
       style={{ '--project-color': project.color }}
+      data-cursor="project"
     >
-      {/* Image */}
-      <div className="project-image-wrap">
-        {!imgError ? (
-          <img
-            src={project.image}
-            alt={`${project.title} screenshot`}
-            className="project-image"
-            loading="lazy"
-            onError={() => setImgError(true)}
-          />
-        ) : (
-          <div className="project-image-fallback">
-            <Layers size={40} strokeWidth={1} />
-            <span>{project.shortTitle}</span>
-          </div>
-        )}
+      {/* Visual Preview */}
+      <div
+        className="project-image-wrap"
+        onClick={() => onOpenDetails?.(project)}
+        role="button"
+        tabIndex={0}
+        aria-label={`Inspect ${project.shortTitle || project.title} details`}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onOpenDetails?.(project);
+          }
+        }}
+      >
+        <ProjectVisual project={project} />
         <div className="project-image-overlay" />
+        <span className="project-number-badge">{project.number}</span>
         <span className="project-category-badge">{project.category}</span>
       </div>
 
       {/* Content */}
       <div className="project-content">
-        <h3 className="project-title">{project.title}</h3>
+        <div className="project-title-row">
+          <h3 className="project-title">{project.title}</h3>
+          {project.badgeNote && (
+            <span className="project-prototype-pill">{project.badgeNote}</span>
+          )}
+        </div>
+
         <p className="project-description">{project.description}</p>
 
         {/* Technologies */}
         <div className="project-tech-list">
-          {project.technologies.slice(0, 5).map((tech) => (
-            <span key={tech} className="project-tech-tag">{tech}</span>
+          {project.technologies.slice(0, 6).map((tech) => (
+            <span key={tech} className="project-tech-tag">
+              {tech}
+            </span>
           ))}
-          {project.technologies.length > 5 && (
+          {project.technologies.length > 6 && (
             <span className="project-tech-tag project-tech-more">
-              +{project.technologies.length - 5}
+              +{project.technologies.length - 6}
             </span>
           )}
         </div>
 
-        {/* Expandable Details */}
+        {/* Inline Expandable Features */}
         <AnimatePresence>
           {expanded && (
             <motion.div
@@ -74,7 +86,7 @@ export default function ProjectCard({ project, index }) {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.28 }}
             >
               {project.problem && (
                 <div className="project-detail-block">
@@ -94,7 +106,9 @@ export default function ProjectCard({ project, index }) {
                 <h4>Full Stack</h4>
                 <div className="project-tech-list">
                   {project.technologies.map((tech) => (
-                    <span key={tech} className="project-tech-tag">{tech}</span>
+                    <span key={tech} className="project-tech-tag">
+                      {tech}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -102,41 +116,109 @@ export default function ProjectCard({ project, index }) {
           )}
         </AnimatePresence>
 
-        {/* Actions */}
+        {/* Card Footer Actions */}
         <div className="project-actions">
-          <button
-            className="project-details-btn"
-            onClick={() => setExpanded(!expanded)}
-            aria-expanded={expanded}
-          >
-            {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-            {expanded ? 'Less' : 'Details'}
-          </button>
+          <div className="project-actions-left">
+            <Magnet padding={28} magnetStrength={3.5} maxOffset={5}>
+              <GlassSurface
+                refraction={false}
+                borderRadius={999}
+                backgroundOpacity={0.09}
+                blur={8}
+                className="glass-surface-btn-frame"
+              >
+                <button
+                  type="button"
+                  className="project-details-btn"
+                  onClick={() => onOpenDetails?.(project)}
+                >
+                  <Maximize2 size={14} />
+                  <span>View Details</span>
+                </button>
+              </GlassSurface>
+            </Magnet>
+
+            <Magnet padding={28} magnetStrength={3.5} maxOffset={5}>
+              <GlassSurface
+                refraction={false}
+                borderRadius={999}
+                backgroundOpacity={0.09}
+                blur={8}
+                className="glass-surface-btn-frame"
+              >
+                <button
+                  type="button"
+                  className="project-details-btn"
+                  onClick={() => setExpanded(!expanded)}
+                  aria-expanded={expanded}
+                >
+                  {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  <span>{expanded ? 'Less' : 'Quick Features'}</span>
+                </button>
+              </GlassSurface>
+            </Magnet>
+          </div>
 
           <div className="project-links">
             {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link-btn glass-button"
-                aria-label={`${project.title} GitHub`}
-              >
-                <Github size={16} />
-                Code
-              </a>
+              <Magnet padding={30} magnetStrength={3.2} maxOffset={6}>
+                <GlassSurface
+                  refraction={false}
+                  borderRadius={999}
+                  backgroundOpacity={0.1}
+                  blur={8}
+                  className="glass-surface-btn-frame"
+                >
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link-btn glass-button"
+                    aria-label={`${project.shortTitle || project.title} GitHub repository`}
+                  >
+                    <Github size={15} />
+                    <span>GitHub</span>
+                  </a>
+                </GlassSurface>
+              </Magnet>
             )}
             {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link-btn glass-button glass-button-primary"
-                aria-label={`${project.title} live demo`}
-              >
-                <ExternalLink size={16} />
-                Demo
-              </a>
+              <Magnet padding={30} magnetStrength={3.2} maxOffset={6}>
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#F1EEE7"
+                  trailColor="#D6B779"
+                  radius={999}
+                  thickness={1.15}
+                  duration={4.2}
+                  trailLength={0.28}
+                  glow={0.5}
+                  hover="lap"
+                >
+                  <GlassSurface
+                    refraction={false}
+                    borderRadius={999}
+                    backgroundOpacity={0.16}
+                    blur={8}
+                    brightness={58}
+                    className="glass-surface-btn-frame"
+                  >
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link-btn glass-button glass-button-primary"
+                      aria-label={`${project.shortTitle || project.title} live demo`}
+                    >
+                      <ExternalLink size={15} />
+                      <span>Live Demo</span>
+                    </a>
+                  </GlassSurface>
+                </StarBorder>
+              </Magnet>
             )}
           </div>
         </div>

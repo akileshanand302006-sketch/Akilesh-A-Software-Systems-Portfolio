@@ -5,28 +5,28 @@ export function SceneLighting({ theme = 'dark' }) {
 
   return (
     <group name="SceneLighting">
-      <ambientLight intensity={isLight ? 1.3 : 0.45} />
+      <ambientLight intensity={isLight ? 1.15 : 0.45} />
       <directionalLight
         position={[8, 12, 10]}
-        intensity={isLight ? 1.9 : 1.1}
-        color={isLight ? '#ffffff' : '#f0f9ff'}
+        intensity={isLight ? 1.7 : 1.15}
+        color={isLight ? '#FFFDF8' : '#F1EEE7'}
       />
       <pointLight
         position={[-10, -6, -5]}
-        intensity={isLight ? 1.6 : 2.6}
-        color={isLight ? '#1677ff' : '#38bdf8'}
+        intensity={isLight ? 1.35 : 2.4}
+        color={isLight ? '#A98555' : '#D6B779'}
         distance={28}
       />
       <pointLight
         position={[6, -8, 6]}
-        intensity={isLight ? 1.3 : 2.0}
-        color={isLight ? '#00c8ff' : '#22d3ee'}
+        intensity={isLight ? 1.1 : 1.75}
+        color={isLight ? '#4B7A63' : '#6C9B83'}
         distance={22}
       />
       <pointLight
         position={[0, -10, -2]}
-        intensity={isLight ? 0.9 : 1.5}
-        color={isLight ? '#7c5cff' : '#818cf8'}
+        intensity={isLight ? 0.85 : 1.35}
+        color={isLight ? '#8E6B38' : '#C8CDD4'}
         distance={18}
       />
     </group>

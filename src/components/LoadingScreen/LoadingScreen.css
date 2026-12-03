@@ -1,5 +1,5 @@
 /* ============================================================
-   LOADING SCREEN — Futuristic 3D Liquid Glass Boot Sequence
+   LOADING SCREEN — Obsidian & Champagne Gold Boot Sequence
    ============================================================ */
 
 .loading-screen-portal {
@@ -18,26 +18,23 @@
   transition: background 0.4s ease;
 }
 
-/* ── Dark Theme Environment ── */
 .loading-screen-portal.dark-mode,
 .loading-screen-portal[data-theme='dark'] {
-  background: #030712;
-  color: #f8fafc;
+  background: #090A0D;
+  color: #F1EEE7;
 }
 
-/* ── Light Theme Environment ── */
 .loading-screen-portal.light-mode,
 .loading-screen-portal[data-theme='light'] {
-  background: radial-gradient(circle at 50% 30%, #e0f2fe 0%, #f0f9ff 55%, #ede9fe 100%);
-  color: #0f172a;
+  background: radial-gradient(circle at 50% 30%, #FAF8F4 0%, #F2EDE2 58%, #E6DFD0 100%);
+  color: #12151A;
 }
 
-/* ── Ambient Radial Glows ── */
 .loading-ambient-glow {
   position: absolute;
   pointer-events: none;
   border-radius: 50%;
-  filter: blur(80px);
+  filter: blur(84px);
   z-index: 1;
 }
 
@@ -48,7 +45,7 @@
   transform: translate(-50%, -50%);
   width: 480px;
   height: 480px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.08) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(214, 183, 121, 0.22) 0%, rgba(169, 133, 85, 0.08) 50%, transparent 70%);
 }
 
 .loading-screen-portal.dark-mode .secondary-glow,
@@ -58,7 +55,7 @@
   transform: translate(-50%, 0);
   width: 420px;
   height: 380px;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.16) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(108, 155, 131, 0.14) 0%, transparent 70%);
 }
 
 .loading-screen-portal.light-mode .primary-glow,
@@ -68,7 +65,7 @@
   transform: translate(-50%, -50%);
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle, rgba(2, 132, 199, 0.18) 0%, rgba(56, 189, 248, 0.08) 55%, transparent 70%);
+  background: radial-gradient(circle, rgba(214, 183, 121, 0.22) 0%, rgba(169, 133, 85, 0.08) 55%, transparent 70%);
 }
 
 .loading-screen-portal.light-mode .secondary-glow,
@@ -78,24 +75,23 @@
   transform: translate(-50%, 0);
   width: 440px;
   height: 400px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(168, 85, 247, 0.06) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(108, 155, 131, 0.14) 0%, transparent 70%);
 }
 
-/* ── Digital Grid Overlay ── */
 .loading-grid-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 2;
   opacity: 0.55;
-  background-size: 40px 40px;
+  background-size: 44px 44px;
 }
 
 .loading-screen-portal.dark-mode .loading-grid-overlay,
 .loading-screen-portal[data-theme='dark'] .loading-grid-overlay {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(214, 183, 121, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 183, 121, 0.04) 1px, transparent 1px);
   mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
   -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
 }
@@ -103,13 +99,12 @@
 .loading-screen-portal.light-mode .loading-grid-overlay,
 .loading-screen-portal[data-theme='light'] .loading-grid-overlay {
   background-image:
-    linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(158, 120, 64, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(158, 120, 64, 0.06) 1px, transparent 1px);
   mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
   -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
 }
 
-/* ── Diagnostic Telemetry Header ── */
 .loading-telemetry-header {
   position: absolute;
   top: 24px;
@@ -138,25 +133,25 @@
 
 .loading-screen-portal.dark-mode .telemetry-pill,
 .loading-screen-portal[data-theme='dark'] .telemetry-pill {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(56, 189, 248, 0.18);
-  color: #94a3b8;
+  background: rgba(18, 21, 26, 0.72);
+  border: 1px solid rgba(214, 183, 121, 0.22);
+  color: #C8CDD4;
 }
 
 .loading-screen-portal.light-mode .telemetry-pill,
 .loading-screen-portal[data-theme='light'] .telemetry-pill {
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(2, 132, 199, 0.2);
-  color: #0369a1;
-  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.08);
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px solid rgba(158, 120, 64, 0.24);
+  color: #7B5B2C;
+  box-shadow: 0 2px 10px rgba(18, 21, 26, 0.06);
 }
 
 .telemetry-dot.live {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  background: #6C9B83;
+  box-shadow: 0 0 8px #6C9B83;
   animation: pulse-dot 1.5s infinite alternate;
 }
 
@@ -165,12 +160,11 @@
   100% { opacity: 1; transform: scale(1.15); }
 }
 
-/* ── Central Stage (3D Scene Canvas & Fallback) ── */
 .loading-stage-center {
   position: relative;
   width: 100%;
   max-width: 580px;
-  height: 340px;
+  height: 330px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -191,7 +185,6 @@
   outline: none;
 }
 
-/* ── Graceful CSS 3D Fallback ── */
 .loading-css-fallback-core {
   position: relative;
   width: 180px;
@@ -205,9 +198,9 @@
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.4) 0%, rgba(14, 165, 233, 0.1) 70%);
-  border: 1px solid rgba(56, 189, 248, 0.5);
-  box-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
+  background: radial-gradient(circle at 35% 35%, rgba(214, 183, 121, 0.35) 0%, rgba(169, 133, 85, 0.1) 70%);
+  border: 1px solid rgba(214, 183, 121, 0.5);
+  box-shadow: 0 0 30px rgba(214, 183, 121, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -215,12 +208,12 @@
 }
 
 .css-core-nucleus {
-  width: 32px;
-  height: 32px;
-  background: #38bdf8;
+  width: 30px;
+  height: 30px;
+  background: #D6B779;
   border-radius: 4px;
   transform: rotate(45deg);
-  box-shadow: 0 0 16px #38bdf8;
+  box-shadow: 0 0 16px #D6B779;
   animation: css-spin 4s linear infinite;
 }
 
@@ -233,28 +226,28 @@
 }
 
 .ring-x {
-  border-top-color: #38bdf8;
-  border-bottom-color: #38bdf8;
+  border-top-color: #D6B779;
+  border-bottom-color: #D6B779;
   animation: css-orbit-x 3s linear infinite;
 }
 
 .ring-y {
   inset: -15px;
-  border-left-color: #22d3ee;
-  border-right-color: #22d3ee;
+  border-left-color: #C8CDD4;
+  border-right-color: #C8CDD4;
   animation: css-orbit-y 4s linear infinite reverse;
 }
 
 .ring-z {
   inset: -30px;
-  border-top-color: #818cf8;
-  border-right-color: #818cf8;
+  border-top-color: #6C9B83;
+  border-right-color: #6C9B83;
   animation: css-orbit-z 5s linear infinite;
 }
 
 @keyframes css-spin {
   0% { transform: rotate(0deg) scale(0.95); }
-  50% { transform: rotate(180deg) scale(1.1); }
+  50% { transform: rotate(180deg) scale(1.08); }
   100% { transform: rotate(360deg) scale(0.95); }
 }
 
@@ -273,14 +266,13 @@
   100% { transform: rotate3d(1, 1, 0, 45deg) rotateZ(360deg); }
 }
 
-/* ── Liquid Glass HUD Panel ── */
 .loading-hud-panel {
   position: relative;
   z-index: 10;
   width: 90%;
   max-width: 440px;
   padding: 24px 30px;
-  border-radius: 20px;
+  border-radius: 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -292,28 +284,27 @@
 
 .loading-screen-portal.dark-mode .loading-hud-panel,
 .loading-screen-portal[data-theme='dark'] .loading-hud-panel {
-  background: rgba(15, 23, 42, 0.62);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(18, 21, 26, 0.76);
+  border: 1px solid rgba(214, 183, 121, 0.24);
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.45),
-    0 0 28px rgba(56, 189, 248, 0.08),
-    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    0 18px 44px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(214, 183, 121, 0.08),
+    inset 0 1px 1px rgba(241, 238, 231, 0.12);
 }
 
 .loading-screen-portal.light-mode .loading-hud-panel,
 .loading-screen-portal[data-theme='light'] .loading-hud-panel {
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(2, 132, 199, 0.22);
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px solid rgba(158, 120, 64, 0.24);
   box-shadow:
-    0 16px 40px rgba(2, 132, 199, 0.12),
-    0 0 28px rgba(2, 132, 199, 0.06),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    0 16px 40px rgba(18, 21, 26, 0.10),
+    0 0 24px rgba(214, 183, 121, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.94);
 }
 
-/* ── Brand Logo Typography ── */
 .loading-brand {
   font-family: var(--font-mono, monospace);
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: 2.5px;
   display: inline-flex;
@@ -328,14 +319,13 @@
 
 .loading-screen-portal.dark-mode .loading-bracket,
 .loading-screen-portal[data-theme='dark'] .loading-bracket {
-  color: #38bdf8;
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  color: #D6B779;
+  text-shadow: 0 0 12px rgba(214, 183, 121, 0.55);
 }
 
 .loading-screen-portal.light-mode .loading-bracket,
 .loading-screen-portal[data-theme='light'] .loading-bracket {
-  color: #0284c7;
-  text-shadow: 0 0 12px rgba(2, 132, 199, 0.4);
+  color: #9E7840;
 }
 
 .loading-name {
@@ -344,17 +334,16 @@
 
 .loading-screen-portal.dark-mode .loading-name,
 .loading-screen-portal[data-theme='dark'] .loading-name {
-  color: #f8fafc;
+  color: #F1EEE7;
 }
 
 .loading-screen-portal.light-mode .loading-name,
 .loading-screen-portal[data-theme='light'] .loading-name {
-  color: #0f172a;
+  color: #12151A;
 }
 
-/* ── Subtitle ── */
 .loading-subtitle {
-  font-family: var(--font-sans, system-ui);
+  font-family: var(--font-eng, sans-serif);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 3px;
@@ -364,15 +353,14 @@
 
 .loading-screen-portal.dark-mode .loading-subtitle,
 .loading-screen-portal[data-theme='dark'] .loading-subtitle {
-  color: #94a3b8;
+  color: #C8CDD4;
 }
 
 .loading-screen-portal.light-mode .loading-subtitle,
 .loading-screen-portal[data-theme='light'] .loading-subtitle {
-  color: #0369a1;
+  color: #7B5B2C;
 }
 
-/* ── Status Text Sequence ── */
 .loading-status-wrap {
   display: inline-flex;
   align-items: center;
@@ -380,21 +368,19 @@
   min-height: 24px;
   margin-bottom: 14px;
   font-family: var(--font-mono, monospace);
-  font-size: 0.82rem;
+  font-size: 0.80rem;
   letter-spacing: 1.5px;
   font-weight: 600;
 }
 
 .loading-screen-portal.dark-mode .loading-status-wrap,
 .loading-screen-portal[data-theme='dark'] .loading-status-wrap {
-  color: #38bdf8;
-  text-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+  color: #D6B779;
 }
 
 .loading-screen-portal.light-mode .loading-status-wrap,
 .loading-screen-portal[data-theme='light'] .loading-status-wrap {
-  color: #0284c7;
-  text-shadow: 0 0 8px rgba(2, 132, 199, 0.3);
+  color: #9E7840;
 }
 
 .loading-status-cursor {
@@ -407,7 +393,6 @@
   50% { opacity: 1; }
 }
 
-/* ── Progress Indicator Capsule ── */
 .loading-progress-capsule {
   width: 100%;
   margin-bottom: 14px;
@@ -423,21 +408,19 @@
 
 .loading-screen-portal.dark-mode .loading-progress-track,
 .loading-screen-portal[data-theme='dark'] .loading-progress-track {
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+  background: rgba(200, 205, 212, 0.12);
 }
 
 .loading-screen-portal.light-mode .loading-progress-track,
 .loading-screen-portal[data-theme='light'] .loading-progress-track {
-  background: rgba(2, 132, 199, 0.12);
-  box-shadow: inset 0 1px 2px rgba(2, 132, 199, 0.08);
+  background: rgba(158, 120, 64, 0.14);
 }
 
 .loading-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 50%, #818cf8 100%);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  background: linear-gradient(90deg, #A98555 0%, #D6B779 55%, #6C9B83 100%);
+  box-shadow: 0 0 10px rgba(214, 183, 121, 0.55);
   transition: width 0.08s linear;
 }
 
@@ -450,33 +433,19 @@
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 1px;
-}
-
-.loading-screen-portal.dark-mode .loading-progress-meta,
-.loading-screen-portal[data-theme='dark'] .loading-progress-meta {
-  color: #64748b;
-}
-
-.loading-screen-portal.light-mode .loading-progress-meta,
-.loading-screen-portal[data-theme='light'] .loading-progress-meta {
-  color: #64748b;
-}
-
-.loading-progress-val {
-  font-weight: 700;
+  color: var(--text-tertiary);
 }
 
 .loading-screen-portal.dark-mode .loading-progress-val,
 .loading-screen-portal[data-theme='dark'] .loading-progress-val {
-  color: #38bdf8;
+  color: #D6B779;
 }
 
 .loading-screen-portal.light-mode .loading-progress-val,
 .loading-screen-portal[data-theme='light'] .loading-progress-val {
-  color: #0284c7;
+  color: #9E7840;
 }
 
-/* ── HUD Footer Tags ── */
 .loading-hud-footer {
   display: flex;
   align-items: center;
@@ -485,87 +454,31 @@
   font-size: 0.62rem;
   letter-spacing: 1.5px;
   font-weight: 500;
-  opacity: 0.75;
-}
-
-.loading-screen-portal.dark-mode .loading-hud-footer,
-.loading-screen-portal[data-theme='dark'] .loading-hud-footer {
-  color: #94a3b8;
-}
-
-.loading-screen-portal.light-mode .loading-hud-footer,
-.loading-screen-portal[data-theme='light'] .loading-hud-footer {
-  color: #475569;
+  opacity: 0.8;
+  color: var(--text-secondary);
 }
 
 .hud-sep {
   opacity: 0.4;
 }
 
-/* ── Mobile Optimization (≤ 640px) ── */
 @media (max-width: 640px) {
-  .loading-telemetry-header {
-    top: 16px;
-    left: 16px;
-    right: 16px;
-  }
-
-  .telemetry-pill {
-    padding: 4px 10px;
-    font-size: 0.65rem;
-  }
-
-  .loading-stage-center {
-    height: 260px;
-    margin-bottom: -15px;
-  }
-
-  .loading-hud-panel {
-    padding: 18px 20px;
-    max-width: 340px;
-    border-radius: 16px;
-  }
-
-  .loading-brand {
-    font-size: 1.35rem;
-    letter-spacing: 1.8px;
-  }
-
-  .loading-subtitle {
-    font-size: 0.64rem;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-  }
-
-  .loading-status-wrap {
-    font-size: 0.74rem;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-  }
-
-  .loading-progress-meta {
-    font-size: 0.62rem;
-  }
-
-  .loading-hud-footer {
-    font-size: 0.58rem;
-    letter-spacing: 1px;
-  }
+  .loading-telemetry-header { top: 16px; left: 16px; right: 16px; }
+  .telemetry-pill { padding: 4px 10px; font-size: 0.65rem; }
+  .loading-stage-center { height: 250px; margin-bottom: -15px; }
+  .loading-hud-panel { padding: 18px 20px; max-width: 340px; border-radius: 16px; }
+  .loading-brand { font-size: 1.35rem; letter-spacing: 1.8px; }
+  .loading-subtitle { font-size: 0.64rem; letter-spacing: 2px; margin-bottom: 12px; }
+  .loading-status-wrap { font-size: 0.74rem; letter-spacing: 1px; margin-bottom: 10px; }
+  .loading-progress-meta { font-size: 0.62rem; }
+  .loading-hud-footer { font-size: 0.58rem; letter-spacing: 1px; }
 }
 
-/* ── Extra Small Devices (≤ 360px) ── */
 @media (max-width: 360px) {
-  .loading-hud-panel {
-    width: 94%;
-    padding: 14px 16px;
-  }
-
-  .loading-stage-center {
-    height: 220px;
-  }
+  .loading-hud-panel { width: 94%; padding: 14px 16px; }
+  .loading-stage-center { height: 210px; }
 }
 
-/* ── Accessibility: Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
   .loading-ambient-glow,
   .telemetry-dot.live,
@@ -576,8 +489,5 @@
   .ring-z {
     animation: none !important;
   }
-
-  .loading-progress-fill {
-    transition: none !important;
-  }
+  .loading-progress-fill { transition: none !important; }
 }

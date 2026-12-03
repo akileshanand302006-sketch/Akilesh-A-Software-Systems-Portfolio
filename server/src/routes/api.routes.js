@@ -10,6 +10,7 @@ import contactRoutes from './contact.routes.js';
 import fileRoutes from './file.routes.js';
 import analyticsRoutes from './analytics.routes.js';
 import { isDBConnected } from '../config/database.js';
+import { getEmailProvider, isEmailConfigured } from '../services/emailService.js';
 
 const router = express.Router();
 
@@ -18,7 +19,8 @@ router.get('/health', (req, res) => {
   res.json({
     success: true,
     status: 'ok',
-    emailProvider: 'resend',
+    emailProvider: getEmailProvider(),
+    emailConfigured: isEmailConfigured(),
     database: isDBConnected() ? 'connected' : 'fallback',
     timestamp: new Date().toISOString(),
   });

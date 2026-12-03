@@ -1,6 +1,133 @@
+/* ── Primary Education Spotlight ── */
+.education-hero-card {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+  padding: 32px;
+  margin-bottom: 56px;
+  align-items: center;
+}
+
+.ehc-left {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.ehc-icon-wrap {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: var(--radius-md);
+  background: rgba(214, 183, 121, 0.14);
+  border: 1px solid rgba(214, 183, 121, 0.34);
+  color: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-glow);
+}
+
+[data-theme="light"] .ehc-icon-wrap {
+  background: rgba(158, 120, 64, 0.10);
+  border-color: rgba(158, 120, 64, 0.28);
+  color: var(--accent-dark);
+}
+
+.ehc-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ehc-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ehc-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ehc-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-emerald);
+  background: rgba(108, 155, 131, 0.12);
+  border: 1px solid rgba(108, 155, 131, 0.28);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.ehc-degree {
+  font-family: var(--font-eng);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ehc-institution {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ehc-institution svg {
+  color: var(--accent);
+}
+
+.ehc-summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-top: 4px;
+}
+
+.ehc-coursework {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 24px;
+  border-left: 1px solid var(--glass-border);
+}
+
+.ehc-cw-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+
+.ehc-cw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ehc-cw-tag {
+  font-size: 0.74rem;
+  padding: 5px 11px;
+}
+
+/* ── Timeline ── */
 .timeline {
   position: relative;
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
@@ -17,7 +144,7 @@
 .timeline-item {
   position: relative;
   width: 50%;
-  padding: 0 40px 40px;
+  padding: 0 40px 36px;
 }
 
 .timeline-item.left {
@@ -32,11 +159,11 @@
 
 .timeline-dot {
   position: absolute;
-  top: 8px;
+  top: 10px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--glass-bg);
+  background: var(--bg-secondary);
   border: 2px solid var(--accent);
   display: flex;
   align-items: center;
@@ -44,6 +171,10 @@
   color: var(--accent);
   z-index: 2;
   box-shadow: var(--shadow-glow);
+}
+
+[data-theme="light"] .timeline-dot {
+  background: #FAF8F4;
 }
 
 .timeline-item.left .timeline-dot {
@@ -71,7 +202,7 @@
 
 .timeline-period {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--accent);
   font-weight: 600;
 }
@@ -82,9 +213,9 @@
 }
 
 .timeline-title {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: var(--font-eng);
+  font-size: 1.06rem;
+  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 8px;
 }
@@ -93,7 +224,7 @@
   font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.6;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .timeline-techs {
@@ -102,7 +233,37 @@
   gap: 6px;
 }
 
-/* ── Mobile ── */
+.timeline-tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent-light);
+  background: rgba(214, 183, 121, 0.08);
+  border: 1px solid rgba(214, 183, 121, 0.22);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+[data-theme="light"] .timeline-tech-tag {
+  color: var(--accent-dark);
+  background: rgba(158, 120, 64, 0.09);
+  border-color: rgba(158, 120, 64, 0.22);
+}
+
+@media (max-width: 900px) {
+  .education-hero-card {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .ehc-coursework {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: none;
+    border-top: 1px solid var(--glass-border);
+  }
+}
+
 @media (max-width: 768px) {
   .timeline-line {
     left: 20px;
@@ -125,48 +286,8 @@
   }
 }
 
-/* ============================================================
-   LIGHT THEME ADAPTATION ── LUMINOUS TIMELINE SYSTEM
-   ============================================================ */
-
-[data-theme="light"] .timeline-line {
-  background: linear-gradient(180deg, #1677ff 0%, #00c8ff 50%, rgba(22, 119, 255, 0.15) 100%);
-}
-
-[data-theme="light"] .timeline-dot {
-  background: rgba(255, 255, 255, 0.90);
-  border: 2px solid #1677ff;
-  color: #1677ff;
-  box-shadow: 0 0 16px rgba(0, 200, 255, 0.28), 0 4px 14px rgba(35, 90, 160, 0.12), inset 0 1px 0 #ffffff;
-}
-
-[data-theme="light"] .timeline-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(240, 248, 255, 0.34));
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: 0 16px 42px rgba(35, 90, 160, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-[data-theme="light"] .timeline-card:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(240, 248, 255, 0.46));
-  border-color: rgba(0, 200, 255, 0.55);
-  box-shadow: 0 22px 55px rgba(35, 90, 160, 0.12), 0 0 20px rgba(22, 119, 255, 0.16), inset 0 1px 0 #ffffff;
-  transform: translateY(-3px);
-}
-
-[data-theme="light"] .timeline-period {
-  color: #1677ff;
-}
-
-[data-theme="light"] .timeline-org {
-  color: #71809a;
-}
-
-[data-theme="light"] .timeline-title {
-  color: #0b1736;
-}
-
-[data-theme="light"] .timeline-desc {
-  color: #40516f;
+@media (max-width: 480px) {
+  .ehc-left {
+    flex-direction: column;
+  }
 }

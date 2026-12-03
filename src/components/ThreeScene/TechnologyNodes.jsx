@@ -7,12 +7,12 @@ export function TechnologyNodes({ theme = 'dark', isMobile = false }) {
   const isLight = theme === 'light';
 
   const nodes = useMemo(() => [
-    { label: 'Frontend', pos: [-1.8, 1.2, 0], color: '#38bdf8' },
-    { label: 'API',      pos: [-0.6, 0.4, 0.4], color: '#22d3ee' },
-    { label: 'Backend',  pos: [0.6, 0.8, -0.3], color: '#3b82f6' },
-    { label: 'Database', pos: [1.6, -0.6, 0.2], color: '#06b6d4' },
-    { label: 'Cloud',    pos: [0.2, -1.2, -0.4], color: '#818cf8' },
-  ], []);
+    { label: 'Frontend', pos: [-1.8, 1.2, 0], color: isLight ? '#9E7840' : '#D6B779' },
+    { label: 'API',      pos: [-0.6, 0.4, 0.4], color: isLight ? '#4B7A63' : '#6C9B83' },
+    { label: 'Backend',  pos: [0.6, 0.8, -0.3], color: isLight ? '#5F6878' : '#C8CDD4' },
+    { label: 'Database', pos: [1.6, -0.6, 0.2], color: isLight ? '#8E6B38' : '#A98555' },
+    { label: 'AI/ML',    pos: [0.2, -1.2, -0.4], color: isLight ? '#9E7840' : '#E9D3A3' },
+  ], [isLight]);
 
   const linePositions = useMemo(() => {
     const coords = [];
@@ -26,34 +26,34 @@ export function TechnologyNodes({ theme = 'dark', isMobile = false }) {
 
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.15;
-      groupRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.2) * 0.08;
+      groupRef.current.rotation.y = state.clock.elapsedTime * 0.13;
+      groupRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.18) * 0.08;
     }
   });
 
   return (
-    <Float speed={1.2} rotationIntensity={0.16} floatIntensity={0.35} position={[-4.8, -1.8, -3.4]}>
-      <group ref={groupRef} scale={isMobile ? 0.68 : 0.88}>
+    <Float speed={1.1} rotationIntensity={0.14} floatIntensity={0.32} position={[-4.8, -1.8, -3.5]}>
+      <group ref={groupRef} scale={isMobile ? 0.62 : 0.86}>
         {nodes.map((node, i) => (
           <group key={i} position={node.pos}>
             <mesh>
-              <sphereGeometry args={[0.16, 16, 16]} />
+              <sphereGeometry args={[0.15, 16, 16]} />
               <meshStandardMaterial
                 color={node.color}
                 emissive={node.color}
-                emissiveIntensity={isLight ? 0.45 : 0.9}
-                roughness={0.2}
-                metalness={0.5}
+                emissiveIntensity={isLight ? 0.35 : 0.8}
+                roughness={0.22}
+                metalness={0.65}
               />
             </mesh>
             <mesh>
-              <sphereGeometry args={[0.24, 16, 16]} />
-              <meshPhysicalMaterial
+              <sphereGeometry args={[0.23, 14, 14]} />
+              <meshStandardMaterial
                 color={node.color}
                 transparent
-                opacity={isLight ? 0.20 : 0.16}
-                transmission={0.8}
-                roughness={0.1}
+                opacity={isLight ? 0.16 : 0.14}
+                roughness={0.15}
+                metalness={0.4}
               />
             </mesh>
           </group>
@@ -69,9 +69,9 @@ export function TechnologyNodes({ theme = 'dark', isMobile = false }) {
             />
           </bufferGeometry>
           <lineBasicMaterial
-            color={isLight ? '#1677ff' : '#38bdf8'}
+            color={isLight ? '#9E7840' : '#D6B779'}
             transparent
-            opacity={isLight ? 0.20 : 0.30}
+            opacity={isLight ? 0.18 : 0.28}
             depthWrite={false}
           />
         </lineSegments>

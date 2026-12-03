@@ -34,26 +34,43 @@ class ApiClient {
       headers,
     };
 
-    // 15-second timeout controller for smooth transactional email & Atlas queries
-    const controller = new AbortController();
-    const timeoutMs = options.timeout || 60000;
-    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-    config.signal = controller.signal;
+    // Extended timeout + single Render cold-start retry on transient 502/503/504 gateway errors
+    const timeoutMs = options.timeout || 75000;
+    const maxAttempts = options.retryOnWake === false ? 1 : 2;
 
-    try {
-      const response = await fetch(url, config);
-      clearTimeout(timeoutId);
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
-      const data = await response.json().catch(() => null);
+      try {
+        const response = await fetch(url, {
+          ...config,
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
 
-      if (!response.ok) {
-        throw new Error(data?.message || `HTTP ${response.status}: ${response.statusText}`);
+        const data = await response.json().catch(() => null);
+
+        if ((response.status === 502 || response.status === 503 || response.status === 504) && attempt < maxAttempts) {
+          await new Promise((resolve) => setTimeout(resolve, 2500));
+          continue;
+        }
+
+        if (!response.ok) {
+          throw new Error(data?.message || `HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        return data;
+      } catch (error) {
+        clearTimeout(timeoutId);
+        const isTransientNetwork =
+          error?.name === 'TypeError' || /failed to fetch|network/i.test(error?.message || '');
+        if (isTransientNetwork && attempt < maxAttempts) {
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+          continue;
+        }
+        throw error;
       }
-
-      return data;
-    } catch (error) {
-      clearTimeout(timeoutId);
-      throw error;
     }
   }
 

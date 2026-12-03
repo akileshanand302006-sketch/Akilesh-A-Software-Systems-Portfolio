@@ -21,9 +21,20 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(214, 183, 121, 0.12);
   color: var(--accent);
-  border: 1px solid rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(214, 183, 121, 0.28);
+}
+
+[data-theme="light"] .achievement-icon-wrap {
+  background: linear-gradient(135deg, rgba(169, 133, 85, 0.14), rgba(255, 253, 249, 0.85));
+  border-color: rgba(158, 120, 64, 0.28);
+  color: var(--accent-dark);
+  box-shadow: 0 4px 12px rgba(158, 120, 64, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .achievement-year {
+  color: var(--accent-dark);
 }
 
 .achievement-meta {
@@ -45,9 +56,9 @@
 }
 
 .achievement-title {
-  font-family: var(--font-display);
+  font-family: var(--font-eng);
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 6px;
 }
@@ -64,46 +75,4 @@
     align-items: center;
     text-align: center;
   }
-}
-
-/* ============================================================
-   LIGHT THEME ADAPTATION ── ACHIEVEMENTS
-   ============================================================ */
-
-[data-theme="light"] .achievement-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(240, 248, 255, 0.34));
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: 0 16px 40px rgba(35, 90, 160, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-[data-theme="light"] .achievement-card:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(240, 248, 255, 0.48));
-  border-color: rgba(0, 200, 255, 0.55);
-  box-shadow: 0 22px 55px rgba(35, 90, 160, 0.14), 0 0 20px rgba(22, 119, 255, 0.16), inset 0 1px 0 #ffffff;
-  transform: translateY(-3px);
-}
-
-[data-theme="light"] .achievement-icon-wrap {
-  background: rgba(22, 119, 255, 0.10);
-  border: 1px solid rgba(22, 119, 255, 0.22);
-  color: #1677ff;
-  box-shadow: 0 4px 14px rgba(22, 119, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-[data-theme="light"] .achievement-year {
-  color: #1677ff;
-}
-
-[data-theme="light"] .achievement-category {
-  color: #71809a;
-}
-
-[data-theme="light"] .achievement-title {
-  color: #0b1736;
-}
-
-[data-theme="light"] .achievement-desc {
-  color: #40516f;
 }

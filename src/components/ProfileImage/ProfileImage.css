@@ -1,10 +1,8 @@
 /* ============================================================
    PREMIUM 3D PROFILE IMAGE EXPERIENCE
-   Crystal-clear circular portrait with outer glass rim,
-   ambient halo, and 3D orbital rings framing the perimeter.
+   Champagne Gold & Platinum Orbital Portrait Lens
    ============================================================ */
 
-/* Outer Perspective Container */
 .profile-3d-scene {
   position: relative;
   width: 320px;
@@ -17,7 +15,6 @@
   user-select: none;
 }
 
-/* Floating Rig: Handles Mouse Parallax and Floating Drift */
 .profile-floating-rig {
   position: relative;
   width: 100%;
@@ -30,17 +27,9 @@
 }
 
 @keyframes profile-float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(0.5deg);
-  }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.5deg); }
 }
-
-/* ============================================================
-   LAYER 1: AMBIENT VOLUMETRIC BACKLIGHT (BEHIND PHOTO)
-   ============================================================ */
 
 .profile-ambient-glow {
   position: absolute;
@@ -49,8 +38,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.28) 0%,
-    rgba(34, 211, 238, 0.1) 45%,
+    rgba(214, 183, 121, 0.24) 0%,
+    rgba(108, 155, 131, 0.10) 48%,
     transparent 70%
   );
   filter: blur(28px);
@@ -66,8 +55,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.35) 0%,
-    rgba(59, 130, 246, 0.12) 50%,
+    rgba(214, 183, 121, 0.32) 0%,
+    rgba(169, 133, 85, 0.12) 50%,
     transparent 68%
   );
   filter: blur(14px);
@@ -80,15 +69,11 @@
   opacity: 1;
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.38) 0%,
-    rgba(34, 211, 238, 0.18) 45%,
+    rgba(214, 183, 121, 0.34) 0%,
+    rgba(108, 155, 131, 0.16) 48%,
     transparent 70%
   );
 }
-
-/* ============================================================
-   LAYER 2: 3D ORBITAL RINGS SYSTEM (BEHIND PHOTO, z-index: 2)
-   ============================================================ */
 
 .profile-orbital-system {
   position: absolute;
@@ -97,7 +82,7 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  z-index: 2; /* Sits BEHIND the photo (photo is z-index 10) */
+  z-index: 2;
 }
 
 .profile-orbit-plane {
@@ -117,8 +102,8 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 1.5px solid rgba(56, 189, 248, calc(var(--orbit-opacity, 0.6) * 0.75));
-  box-shadow: 0 0 12px rgba(56, 189, 248, calc(var(--orbit-opacity, 0.6) * 0.45));
+  border: 1.5px solid rgba(214, 183, 121, calc(var(--orbit-opacity, 0.6) * 0.72));
+  box-shadow: 0 0 12px rgba(214, 183, 121, calc(var(--orbit-opacity, 0.6) * 0.38));
   animation: orbit-rotate var(--orbit-duration, 22s) linear infinite;
 }
 
@@ -136,7 +121,6 @@
   100% { transform: rotate(360deg); }
 }
 
-/* Satellite Data Packet Node */
 .profile-orbit-satellite {
   position: absolute;
   top: -4px;
@@ -151,15 +135,15 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 8px #ffffff, 0 0 16px var(--accent, #38bdf8);
+  background: #F1EEE7;
+  box-shadow: 0 0 8px #F1EEE7, 0 0 16px var(--accent, #D6B779);
 }
 
 .profile-satellite-halo {
   position: absolute;
   inset: -3px;
   border-radius: 50%;
-  background: rgba(56, 189, 248, 0.45);
+  background: rgba(214, 183, 121, 0.45);
   filter: blur(2px);
   animation: satellite-pulse 1.8s ease-in-out infinite alternate;
 }
@@ -168,10 +152,6 @@
   0% { transform: scale(0.85); opacity: 0.5; }
   100% { transform: scale(1.35); opacity: 0.95; }
 }
-
-/* ============================================================
-   LAYER 3: MAIN CIRCULAR PORTRAIT LENS (FOREGROUND, z-index: 10)
-   ============================================================ */
 
 .profile-lens-wrapper {
   position: relative;
@@ -182,7 +162,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10; /* Cleanly above the orbital planes */
+  z-index: 10;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -191,35 +171,33 @@
   transform: scale(1.02);
 }
 
-/* Outer Glass Rim (Annular framing ring around the photo) */
 .profile-glass-rim {
   position: absolute;
   inset: -7px;
   border-radius: 50%;
-  background: transparent; /* Absolutely NO background blur over photo! */
-  border: 2px solid rgba(56, 189, 248, 0.4);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.3),
-              inset 0 0 12px rgba(56, 189, 248, 0.15);
+  background: transparent;
+  border: 2px solid rgba(214, 183, 121, 0.42);
+  box-shadow: 0 0 20px rgba(214, 183, 121, 0.25),
+              inset 0 0 12px rgba(214, 183, 121, 0.14);
   pointer-events: none;
   z-index: 12;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .profile-3d-scene:hover .profile-glass-rim {
-  border-color: rgba(56, 189, 248, 0.75);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.5),
-              inset 0 0 16px rgba(56, 189, 248, 0.25);
+  border-color: rgba(214, 183, 121, 0.78);
+  box-shadow: 0 0 28px rgba(214, 183, 121, 0.42),
+              inset 0 0 16px rgba(214, 183, 121, 0.22);
 }
 
-/* Traveling Specular Light Beam (Circles the perimeter of the rim) */
 .profile-specular-ring {
   position: absolute;
   inset: -9px;
   border-radius: 50%;
   border: 2px solid transparent;
-  border-top-color: #ffffff;
-  border-right-color: rgba(56, 189, 248, 0.6);
-  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px var(--accent, #38bdf8));
+  border-top-color: #F1EEE7;
+  border-right-color: rgba(214, 183, 121, 0.75);
+  filter: drop-shadow(0 0 6px #F1EEE7) drop-shadow(0 0 12px var(--accent, #D6B779));
   animation: specular-rotate 6s linear infinite;
   pointer-events: none;
   z-index: 13;
@@ -230,21 +208,19 @@
   100% { transform: rotate(360deg); }
 }
 
-/* Aperture: Strictly Circular Container for Photo */
 .profile-photo-aperture {
   position: relative;
   width: 100%;
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--bg-secondary, #080a10);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7),
-              0 0 24px rgba(56, 189, 248, 0.25);
-  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: var(--bg-secondary, #12151A);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.72),
+              0 0 24px rgba(214, 183, 121, 0.22);
+  border: 2px solid rgba(241, 238, 231, 0.28);
   z-index: 11;
 }
 
-/* CRYSTAL-CLEAR, CRISP, SHARP CIRCULAR PHOTOGRAPH */
 .profile-circular-photo {
   width: 100%;
   height: 100%;
@@ -252,19 +228,13 @@
   object-fit: cover;
   object-position: center 12%;
   display: block;
-  /* Completely clear - zero blur, natural colors */
   filter: contrast(1.02) brightness(1.02);
-  image-rendering: auto;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .profile-3d-scene:hover .profile-circular-photo {
   transform: scale(1.035);
 }
-
-/* ============================================================
-   LAYER 4: MICRO TECH ACCENTS & DATA POINTS (OUTSIDE PHOTO)
-   ============================================================ */
 
 .profile-accents-field {
   position: absolute;
@@ -289,8 +259,8 @@
   width: var(--acc-size, 4px);
   height: var(--acc-size, 4px);
   border-radius: 50%;
-  background: var(--accent-cyan, #22d3ee);
-  box-shadow: 0 0 8px var(--accent-cyan, #22d3ee), 0 0 14px var(--accent, #38bdf8);
+  background: var(--accent, #D6B779);
+  box-shadow: 0 0 8px var(--accent, #D6B779), 0 0 14px rgba(214, 183, 121, 0.65);
   animation: accent-pulse var(--acc-pulse, 3s) ease-in-out infinite alternate;
 }
 
@@ -303,21 +273,17 @@
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 8.5px;
   font-weight: 600;
-  color: rgba(148, 163, 184, 0.8);
+  color: rgba(200, 205, 212, 0.85);
   letter-spacing: 0.08em;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-/* ============================================================
-   LIGHT THEME ADAPTATION
-   Crystal White Glass Rim + Royal Blue High-Contrast Rings
-   ============================================================ */
-
+/* ── Light Theme Adaptation ── */
 [data-theme="light"] .profile-ambient-glow {
   background: radial-gradient(
     circle,
-    rgba(0, 200, 255, 0.22) 0%,
-    rgba(22, 119, 255, 0.12) 45%,
+    rgba(214, 183, 121, 0.24) 0%,
+    rgba(108, 155, 131, 0.12) 48%,
     transparent 70%
   );
   filter: blur(26px);
@@ -326,106 +292,69 @@
 [data-theme="light"] .profile-rim-halo {
   background: radial-gradient(
     circle,
-    rgba(22, 119, 255, 0.25) 0%,
-    rgba(0, 200, 255, 0.16) 50%,
+    rgba(169, 133, 85, 0.22) 0%,
+    rgba(214, 183, 121, 0.14) 50%,
     transparent 68%
   );
 }
 
 [data-theme="light"] .profile-orbit-ring {
-  border-color: rgba(22, 119, 255, calc(var(--orbit-opacity, 0.6) * 0.85));
-  box-shadow: 0 0 12px rgba(0, 200, 255, 0.22);
+  border-color: rgba(158, 120, 64, calc(var(--orbit-opacity, 0.6) * 0.78));
+  box-shadow: 0 0 12px rgba(169, 133, 85, 0.20);
 }
 
 [data-theme="light"] .profile-glass-rim {
-  border-color: rgba(22, 119, 255, 0.45);
-  box-shadow: 0 4px 20px rgba(22, 119, 255, 0.18),
-              0 0 16px rgba(0, 200, 255, 0.16),
-              inset 0 0 12px rgba(22, 119, 255, 0.10);
+  border-color: rgba(158, 120, 64, 0.48);
+  box-shadow: 0 4px 20px rgba(158, 120, 64, 0.16),
+              inset 0 0 12px rgba(158, 120, 64, 0.10);
 }
 
 [data-theme="light"] .profile-3d-scene:hover .profile-glass-rim {
-  border-color: rgba(0, 200, 255, 0.7);
-  box-shadow: 0 6px 28px rgba(22, 119, 255, 0.25),
-              0 0 24px rgba(0, 200, 255, 0.25);
+  border-color: rgba(158, 120, 64, 0.75);
+  box-shadow: 0 6px 26px rgba(158, 120, 64, 0.24);
 }
 
 [data-theme="light"] .profile-specular-ring {
   border-top-color: #ffffff;
-  border-right-color: rgba(0, 200, 255, 0.85);
-  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 10px #1677ff);
+  border-right-color: rgba(158, 120, 64, 0.85);
+  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 10px #9E7840);
 }
 
 [data-theme="light"] .profile-photo-aperture {
-  background: #ffffff;
-  border-color: rgba(22, 119, 255, 0.28);
-  box-shadow: 0 14px 36px rgba(35, 90, 160, 0.14),
-              0 0 24px rgba(0, 200, 255, 0.15);
+  background: #FAF8F4;
+  border-color: rgba(158, 120, 64, 0.30);
+  box-shadow: 0 14px 36px rgba(18, 21, 26, 0.14),
+              0 0 22px rgba(214, 183, 121, 0.16);
 }
 
 [data-theme="light"] .profile-accent-label {
-  color: #40516f;
+  color: #3E4552;
   text-shadow: none;
 }
 
-/* ============================================================
-   RESPONSIVE DESIGN CONSTRAINTS
-   ============================================================ */
-
 @media (max-width: 900px) {
-  .profile-3d-scene {
-    width: 290px;
-    height: 290px;
-  }
-
-  .profile-lens-wrapper {
-    width: 225px;
-    height: 225px;
-  }
-
+  .profile-3d-scene { width: 280px; height: 280px; }
+  .profile-lens-wrapper { width: 218px; height: 218px; }
   .profile-orbit-plane {
-    width: calc(225px * var(--orbit-scale, 1.3));
-    height: calc(225px * var(--orbit-scale, 1.3));
+    width: calc(218px * var(--orbit-scale, 1.3));
+    height: calc(218px * var(--orbit-scale, 1.3));
   }
-
-  .profile-ambient-glow {
-    width: 260px;
-    height: 260px;
-  }
+  .profile-ambient-glow { width: 250px; height: 250px; }
 }
 
 @media (max-width: 480px) {
-  .profile-3d-scene {
-    width: 240px;
-    height: 240px;
-  }
-
-  .profile-lens-wrapper {
-    width: 190px;
-    height: 190px;
-  }
-
+  .profile-3d-scene { width: 236px; height: 236px; }
+  .profile-lens-wrapper { width: 186px; height: 186px; }
   .profile-orbit-plane {
-    width: calc(190px * var(--orbit-scale, 1.3));
-    height: calc(190px * var(--orbit-scale, 1.3));
+    width: calc(186px * var(--orbit-scale, 1.3));
+    height: calc(186px * var(--orbit-scale, 1.3));
   }
-
   .orbit-vertical-halo,
-  .orbit-outer-tech-arc {
-    display: none !important;
-  }
-
-  .profile-accent-label {
-    display: none !important;
-  }
-
-  .profile-ambient-glow {
-    width: 210px;
-    height: 210px;
-  }
+  .orbit-outer-tech-arc { display: none !important; }
+  .profile-accent-label { display: none !important; }
+  .profile-ambient-glow { width: 205px; height: 205px; }
 }
 
-/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .profile-floating-rig,
   .profile-orbit-ring,
