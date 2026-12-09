@@ -1,63 +1,76 @@
 /* ============================================================
-   ACHIEVEMENTS DATA — 6 PREMIUM HIGHLIGHT CARDS
-   Verified Academic & Engineering Highlights
+   ACHIEVEMENTS & CERTIFICATES DATA
+   Verified Infosys Springboard Course Completion Certificates
    ============================================================ */
 
-const achievements = [
+const BASE = import.meta.env?.BASE_URL || '/';
+const cleanBase = BASE.endsWith('/') ? BASE : `${BASE}/`;
+
+const certificates = [
   {
-    id: 1,
-    title: 'Academic Journey',
+    id: 'oop-python',
+    number: '01',
+    title: 'Object Oriented Programming using Python',
+    issuer: 'Infosys Springboard',
+    completedDate: 'December 9, 2026',
+    issuedDate: 'December 9, 2026',
+    category: 'Python · OOP',
+    accent: '#D6B779',
     description:
-      'Integrated M.Sc. Software Systems — 3rd year student at Coimbatore Institute of Technology (2024–2029), building strong foundations in algorithms, operating systems, databases, and computer networks.',
-    year: '3rd Year',
-    category: 'Integrated M.Sc.',
-    icon: 'GraduationCap',
+      'Course completion certification from Infosys Springboard covering object-oriented design principles, encapsulation, inheritance, polymorphism, and modular software architecture in Python.',
+    highlights: ['Classes & Objects', 'Inheritance & Polymorphism', 'Modular Architecture'],
+    coverImage: `${cleanBase}certificates/oop-python.png`,
+    pdfUrl: `${cleanBase}certificates/oop-python.pdf`,
+    verifyUrl: 'https://verify.onwingspan.com',
   },
   {
-    id: 2,
-    title: 'Full-Stack Development',
+    id: 'dsa-java',
+    number: '02',
+    title: 'Data Structures and Algorithms using Java',
+    issuer: 'Infosys Springboard',
+    completedDate: 'December 4, 2026',
+    issuedDate: 'December 9, 2026',
+    category: 'Java · DSA',
+    accent: '#6C9B83',
     description:
-      'End-to-end application development across React, Angular, Node.js, FastAPI, Spring Boot, PostgreSQL, MongoDB, and MySQL — powering Civiora, RouteVeda, FinvisIQ, and QuoteVerse.',
-    year: '2026',
-    category: 'End-to-End Systems',
-    icon: 'Layers',
+      'Course completion certification from Infosys Springboard focused on linear and hierarchical data structures, recursion, searching, sorting, and algorithmic complexity analysis in Java.',
+    highlights: ['Trees & Graphs', 'Sorting & Searching', 'Algorithmic Complexity'],
+    coverImage: `${cleanBase}certificates/dsa-java.png`,
+    pdfUrl: `${cleanBase}certificates/dsa-java.pdf`,
+    verifyUrl: 'https://verify.onwingspan.com',
   },
   {
-    id: 3,
-    title: 'AI & Machine Learning',
+    id: 'reactjs',
+    number: '03',
+    title: 'ReactJS',
+    issuer: 'Infosys Springboard',
+    completedDate: 'December 4, 2026',
+    issuedDate: 'December 4, 2026',
+    category: 'Frontend · React',
+    accent: '#D6B779',
     description:
-      'Intelligent document processing and ML applications — built CertiNexus AI (CRAFT/CRNN/BiLSTM OCR + 11-class Scikit-learn classifier) and predictive telemetry exploration in VeloPulseAI.',
-    year: '2026',
-    category: 'OCR & Applied ML',
-    icon: 'Brain',
+      'Course completion certification from Infosys Springboard covering component-driven UI engineering, React hooks, state management, declarative rendering, and scalable frontend workflows.',
+    highlights: ['Component Design', 'Hooks & State', 'Declarative UI'],
+    coverImage: `${cleanBase}certificates/reactjs.png`,
+    pdfUrl: `${cleanBase}certificates/reactjs.pdf`,
+    verifyUrl: 'https://verify.onwingspan.com',
   },
   {
-    id: 4,
-    title: 'Systems & Networking',
+    id: 'programming-java',
+    number: '04',
+    title: 'Programming using Java',
+    issuer: 'Infosys Springboard',
+    completedDate: 'December 3, 2026',
+    issuedDate: 'December 3, 2026',
+    category: 'Core Java',
+    accent: '#A98555',
     description:
-      'Distributed systems and computer networking — engineered NetSync (AsyncIO TCP/UDP binary framing & WebSocket delta sync) and an 8086 Assembly triage bridge for hospital bed management.',
-    year: '2026',
-    category: 'Protocols & ASM',
-    icon: 'Cpu',
-  },
-  {
-    id: 5,
-    title: 'Smart India Hackathon 2026 — Internal Round',
-    description:
-      'Contributed to VeloPulseAI, an AI-powered predictive maintenance and vehicle telematics prototype developed collaboratively with a multidisciplinary student team.',
-    year: '2026',
-    category: 'Hackathon Prototype',
-    icon: 'Zap',
-  },
-  {
-    id: 6,
-    title: 'Geospatial Intelligence & Problem Solving',
-    description:
-      'Implemented PostGIS spatial proximity queries in RouteVeda and consistently practice data structures and algorithmic problem solving on LeetCode.',
-    year: '2026',
-    category: 'Spatial & Algorithms',
-    icon: 'MapPin',
+      'Course completion certification from Infosys Springboard covering core Java programming fundamentals, control structures, exception handling, collections, and object-oriented execution.',
+    highlights: ['Core Java Syntax', 'Exception Handling', 'Collections API'],
+    coverImage: `${cleanBase}certificates/programming-java.png`,
+    pdfUrl: `${cleanBase}certificates/programming-java.pdf`,
+    verifyUrl: 'https://verify.onwingspan.com',
   },
 ];
 
-export default achievements;
+export default certificates;

@@ -1,12 +1,13 @@
-import { motion } from 'framer-motion';
 import { Download, Eye, Sparkles, Code2, Database } from 'lucide-react';
 import Magnet from '../reactbits/Magnet';
 import AnimatedContent from '../reactbits/AnimatedContent';
 import FadeContent from '../reactbits/FadeContent';
 import GlassSurface from '../reactbits/GlassSurface';
 import StarBorder from '../reactbits/StarBorder';
+import GlareHover from '../reactbits/GlareHover';
+import TiltedCard, { TiltedCardLayer } from '../reactbits/TiltedCard';
 import { analyticsService } from '../../services/analyticsService';
-import { createGlassSheen, createGlassRipple } from '../../animations';
+import { createGlassRipple } from '../../animations';
 import './Resume.css';
 
 const BASE = import.meta.env.BASE_URL || '/';
@@ -26,6 +27,7 @@ const resumes = [
       'Databases (PostgreSQL, PostGIS, MongoDB Atlas, MySQL)',
       'Algorithmic Problem Solving (LeetCode)',
     ],
+    coverImage: `${cleanBase}resumes/sde-resume-cover.png`,
     pdfUrl: `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
     downloadFilename: 'Akilesh-A-SDE-Resume.pdf',
   },
@@ -42,6 +44,7 @@ const resumes = [
       'Relational & NoSQL Database Modeling (PostgreSQL, MongoDB, MySQL)',
       'Data Analytics & Financial Visualization (FinvisIQ)',
     ],
+    coverImage: `${cleanBase}resumes/data-resume-cover.png`,
     pdfUrl: `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
     downloadFilename: 'Akilesh-A-Data-Resume.pdf',
   },
@@ -69,7 +72,7 @@ export default function Resume() {
         </FadeContent>
 
         <AnimatedContent distance={40} direction="vertical" duration={0.55} stagger={0.1} blur={0} className="resume-grid">
-          {resumes.map((item) => {
+          {resumes.map((item, index) => {
             const Icon = item.icon;
             return (
               <GlassSurface
@@ -80,11 +83,60 @@ export default function Resume() {
                 blur={12}
                 className="glass-surface-panel-shell"
               >
-                <div
-                  className="resume-dual-card glass-panel"
-                  onMouseEnter={(e) => createGlassSheen(e.currentTarget)}
-                  style={{ '--resume-accent': item.color }}
+                <GlareHover
+                  width="100%"
+                  height="100%"
+                  borderRadius="24px"
+                  mode="hover"
+                  variant="twin"
+                  glareColor={item.color}
+                  glareOpacity={0.34}
+                  glareSize={32}
+                  softness={0.62}
+                  glareAngle={-45}
+                  blendMode="screen"
+                  rimGlint={true}
+                  transitionDuration={700}
+                  intro={true}
+                  className="glare-card-shell"
                 >
+                  <div
+                    className="resume-dual-card glass-panel"
+                    style={{ '--resume-accent': item.color }}
+                  >
+                  {/* 3D Tilted Resume Cover Preview */}
+                  <div className="rdc-cover-stage">
+                    <div className="rdc-cover-frame">
+                      <TiltedCard
+                        imageSrc={item.coverImage}
+                        altText={`${item.title} Resume Preview`}
+                        captionText="Open Resume PDF"
+                        containerWidth="100%"
+                        containerHeight="100%"
+                        imageWidth="100%"
+                        imageHeight="100%"
+                        rotateAmplitude={9}
+                        scaleOnHover={1.04}
+                        glare={0.44}
+                        glareColor={item.color}
+                        shadow={0.52}
+                        parallax={0.4}
+                        radius={12}
+                        smoothness={0.62}
+                        intro={true}
+                        introDelay={index * 80}
+                        onClick={() => {
+                          analyticsService.track('resume_view', `resume_${item.id}`);
+                          window.open(item.pdfUrl, '_blank', 'noopener,noreferrer');
+                        }}
+                      >
+                        <TiltedCardLayer depth={22}>
+                          <span className="rdc-cover-pill">PDF · Resume</span>
+                        </TiltedCardLayer>
+                      </TiltedCard>
+                    </div>
+                  </div>
+
                   {/* Header */}
                   <div className="rdc-header">
                     <div className="rdc-icon-wrap" style={{ background: `${item.color}18`, borderColor: `${item.color}40` }}>
@@ -156,28 +208,44 @@ export default function Resume() {
                     </Magnet>
 
                     <Magnet padding={36} magnetStrength={3} maxOffset={6} style={{ width: '100%' }}>
-                      <GlassSurface
-                        refraction={false}
-                        borderRadius={999}
-                        backgroundOpacity={0.1}
-                        blur={10}
-                        className="glass-surface-btn-frame glass-surface-block"
+                      <StarBorder
+                        as="div"
+                        className="star-border-shell"
+                        backgroundColor="transparent"
+                        borderColor="transparent"
+                        color={item.color}
+                        trailColor="#F1EEE7"
+                        radius={999}
+                        thickness={1.15}
+                        duration={4.5}
+                        trailLength={0.26}
+                        glow={0.38}
+                        hover="lap"
                       >
-                        <a
-                          href={item.pdfUrl}
-                          download={item.downloadFilename}
-                          className="rdc-btn rdc-btn-secondary"
-                          style={{ width: '100%' }}
-                          aria-label={`Download ${item.title} PDF`}
-                          onClick={(e) => handleTrack('resume_download', item.id, e)}
+                        <GlassSurface
+                          refraction={false}
+                          borderRadius={999}
+                          backgroundOpacity={0.1}
+                          blur={10}
+                          className="glass-surface-btn-frame glass-surface-block"
                         >
-                          <Download size={16} />
-                          <span>Download Resume</span>
-                        </a>
-                      </GlassSurface>
+                          <a
+                            href={item.pdfUrl}
+                            download={item.downloadFilename}
+                            className="rdc-btn rdc-btn-secondary"
+                            style={{ width: '100%' }}
+                            aria-label={`Download ${item.title} PDF`}
+                            onClick={(e) => handleTrack('resume_download', item.id, e)}
+                          >
+                            <Download size={16} />
+                            <span>Download Resume</span>
+                          </a>
+                        </GlassSurface>
+                      </StarBorder>
                     </Magnet>
                   </div>
-                </div>
+                  </div>
+                </GlareHover>
               </GlassSurface>
             );
           })}

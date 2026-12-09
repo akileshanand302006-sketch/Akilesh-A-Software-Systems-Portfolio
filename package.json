@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev:all": "node -e \"const { spawn } = require('child_process'); const s = spawn('npm', ['--prefix', 'server', 'run', 'dev'], { stdio: 'inherit', shell: true }); const f = spawn('npx', ['vite'], { stdio: 'inherit', shell: true }); const stop = () => { s.kill(); f.kill(); process.exit(); }; process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "vite",
+    "dev:all": "node scripts/dev.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "server": "npm --prefix server run dev",

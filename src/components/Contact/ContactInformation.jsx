@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Github, Linkedin, MapPin, ArrowUpRight, Check, Copy } from 'lucide-react';
 import GlassSurface from '../reactbits/GlassSurface';
 import Magnet from '../reactbits/Magnet';
+import StarBorder from '../reactbits/StarBorder';
 import profile from '../../data/profile';
 
 /**
@@ -72,15 +73,30 @@ export default function ContactInformation({ ownerEmail }) {
             </div>
             <div className="cic-action">
               {item.copyable ? (
-                <button
-                  type="button"
-                  className="cic-copy-btn"
-                  onClick={handleCopyEmail}
-                  aria-label={copied ? 'Email copied' : 'Copy email address'}
-                  title={copied ? 'Copied!' : 'Copy email'}
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={10}
+                  thickness={1.05}
+                  duration={4.2}
+                  trailLength={0.26}
+                  glow={0.38}
+                  hover="lap"
                 >
-                  {copied ? <Check size={14} /> : <Copy size={14} />}
-                </button>
+                  <button
+                    type="button"
+                    className="cic-copy-btn"
+                    onClick={handleCopyEmail}
+                    aria-label={copied ? 'Email copied' : 'Copy email address'}
+                    title={copied ? 'Copied!' : 'Copy email'}
+                  >
+                    {copied ? <Check size={14} /> : <Copy size={14} />}
+                  </button>
+                </StarBorder>
               ) : item.href ? (
                 <ArrowUpRight size={15} className="cic-arrow" />
               ) : null}

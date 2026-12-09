@@ -58,14 +58,29 @@ export default function ProjectDetailsModal({ project, onClose }) {
                   <span className="pdm-note-badge">{project.badgeNote}</span>
                 )}
               </div>
-              <button
-                type="button"
-                className="pdm-close-btn"
-                onClick={onClose}
-                aria-label="Close project details"
+              <StarBorder
+                as="div"
+                className="star-border-inline"
+                backgroundColor="transparent"
+                borderColor="transparent"
+                color="#D6B779"
+                trailColor="#F1EEE7"
+                radius={999}
+                thickness={1.1}
+                duration={4.4}
+                trailLength={0.26}
+                glow={0.38}
+                hover="lap"
               >
-                <X size={20} />
-              </button>
+                <button
+                  type="button"
+                  className="pdm-close-btn"
+                  onClick={onClose}
+                  aria-label="Close project details"
+                >
+                  <X size={20} />
+                </button>
+              </StarBorder>
             </div>
 
             <h3 id="pdm-title" className="pdm-title">
@@ -150,23 +165,38 @@ export default function ProjectDetailsModal({ project, onClose }) {
               <div className="pdm-footer">
                 {project.github && (
                   <Magnet padding={34} magnetStrength={3} maxOffset={6}>
-                    <GlassSurface
-                      refraction={false}
-                      borderRadius={999}
-                      backgroundOpacity={0.1}
-                      blur={10}
-                      className="glass-surface-btn-frame"
+                    <StarBorder
+                      as="div"
+                      className="star-border-inline"
+                      backgroundColor="transparent"
+                      borderColor="transparent"
+                      color="#D6B779"
+                      trailColor="#F1EEE7"
+                      radius={999}
+                      thickness={1.1}
+                      duration={4.4}
+                      trailLength={0.26}
+                      glow={0.38}
+                      hover="lap"
                     >
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glass-button"
+                      <GlassSurface
+                        refraction={false}
+                        borderRadius={999}
+                        backgroundOpacity={0.1}
+                        blur={10}
+                        className="glass-surface-btn-frame"
                       >
-                        <Github size={16} />
-                        <span>View GitHub Repository</span>
-                      </a>
-                    </GlassSurface>
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="glass-button"
+                        >
+                          <Github size={16} />
+                          <span>View GitHub Repository</span>
+                        </a>
+                      </GlassSurface>
+                    </StarBorder>
                   </Magnet>
                 )}
                 {project.demo && (

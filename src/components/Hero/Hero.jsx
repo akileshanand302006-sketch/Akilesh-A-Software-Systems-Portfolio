@@ -14,6 +14,7 @@ import {
 import ProfileCard from '../reactbits/ProfileCard';
 import GlassSurface from '../reactbits/GlassSurface';
 import Magnet from '../reactbits/Magnet';
+import StarBorder from '../reactbits/StarBorder';
 import TextReveal from '../animations/TextReveal';
 import MagneticButton from '../animations/MagneticButton';
 import { portfolioService } from '../../services/portfolioService';
@@ -157,30 +158,60 @@ export default function Hero({ theme = 'dark', introRevealed = true }) {
 
             <div className="hero-social-pills">
               <Magnet padding={40} magnetStrength={3.2} maxOffset={7}>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-icon-pill glass-pill"
-                  aria-label="Akilesh A GitHub Profile"
-                  title="GitHub"
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.1}
+                  duration={4.5}
+                  trailLength={0.26}
+                  glow={0.38}
+                  hover="lap"
                 >
-                  <Github size={16} />
-                  <span>GitHub</span>
-                </a>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero-icon-pill glass-pill"
+                    aria-label="Akilesh A GitHub Profile"
+                    title="GitHub"
+                  >
+                    <Github size={16} />
+                    <span>GitHub</span>
+                  </a>
+                </StarBorder>
               </Magnet>
               <Magnet padding={40} magnetStrength={3.2} maxOffset={7}>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-icon-pill glass-pill"
-                  aria-label="Akilesh A LinkedIn Profile"
-                  title="LinkedIn"
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.1}
+                  duration={4.5}
+                  trailLength={0.26}
+                  glow={0.38}
+                  hover="lap"
                 >
-                  <Linkedin size={16} />
-                  <span>LinkedIn</span>
-                </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero-icon-pill glass-pill"
+                    aria-label="Akilesh A LinkedIn Profile"
+                    title="LinkedIn"
+                  >
+                    <Linkedin size={16} />
+                    <span>LinkedIn</span>
+                  </a>
+                </StarBorder>
               </Magnet>
             </div>
           </div>
@@ -191,15 +222,30 @@ export default function Hero({ theme = 'dark', introRevealed = true }) {
               <span className="hlp-text">{profile.location}</span>
             </div>
             <Magnet padding={36} magnetStrength={3.5} maxOffset={6}>
-              <button
-                type="button"
-                className="hero-scroll-hint"
-                onClick={(e) => scrollTo('about', e)}
-                aria-label="Scroll to About section"
+              <StarBorder
+                as="div"
+                className="star-border-inline"
+                backgroundColor="transparent"
+                borderColor="transparent"
+                color="#D6B779"
+                trailColor="#F1EEE7"
+                radius={999}
+                thickness={1.05}
+                duration={5}
+                trailLength={0.24}
+                glow={0.35}
+                hover="reveal"
               >
-                <span>Scroll to explore</span>
-                <ChevronDown size={15} className="scroll-hint-chevron" />
-              </button>
+                <button
+                  type="button"
+                  className="hero-scroll-hint"
+                  onClick={(e) => scrollTo('about', e)}
+                  aria-label="Scroll to About section"
+                >
+                  <span>Scroll to explore</span>
+                  <ChevronDown size={15} className="scroll-hint-chevron" />
+                </button>
+              </StarBorder>
             </Magnet>
           </div>
         </div>

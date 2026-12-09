@@ -14,6 +14,7 @@ if (!isDev && defaultBase.startsWith('http') && !defaultBase.endsWith('/api')) {
 class ApiClient {
   constructor(baseUrl) {
     this.baseUrl = baseUrl.replace(/\/+$/, '');
+    this.inFlightGets = new Map();
   }
 
   async request(endpoint, options = {}) {
@@ -23,7 +24,12 @@ class ApiClient {
     }
 
     const url = `${this.baseUrl}${cleanEndpoint}`;
-    
+    const method = (options.method || 'GET').toUpperCase();
+
+    if (method === 'GET' && this.inFlightGets.has(url)) {
+      return this.inFlightGets.get(url);
+    }
+
     const headers = {
       'Content-Type': 'application/json',
       ...options.headers,
@@ -31,47 +37,60 @@ class ApiClient {
 
     const config = {
       ...options,
+      method,
       headers,
     };
 
-    // Extended timeout + single Render cold-start retry on transient 502/503/504 gateway errors
+    // Extended timeout + single Render cold-start retry in production only
     const timeoutMs = options.timeout || 75000;
-    const maxAttempts = options.retryOnWake === false ? 1 : 2;
+    const maxAttempts = isDev || options.retryOnWake === false ? 1 : 2;
 
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    const execute = async () => {
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
-      try {
-        const response = await fetch(url, {
-          ...config,
-          signal: controller.signal,
-        });
-        clearTimeout(timeoutId);
+        try {
+          const response = await fetch(url, {
+            ...config,
+            signal: controller.signal,
+          });
+          clearTimeout(timeoutId);
 
-        const data = await response.json().catch(() => null);
+          const data = await response.json().catch(() => null);
 
-        if ((response.status === 502 || response.status === 503 || response.status === 504) && attempt < maxAttempts) {
-          await new Promise((resolve) => setTimeout(resolve, 2500));
-          continue;
+          if ((response.status === 502 || response.status === 503 || response.status === 504) && attempt < maxAttempts) {
+            await new Promise((resolve) => setTimeout(resolve, 2500));
+            continue;
+          }
+
+          if (!response.ok) {
+            throw new Error(data?.message || `HTTP ${response.status}: ${response.statusText}`);
+          }
+
+          return data;
+        } catch (error) {
+          clearTimeout(timeoutId);
+          const isTransientNetwork =
+            error?.name === 'TypeError' || /failed to fetch|network/i.test(error?.message || '');
+          if (isTransientNetwork && attempt < maxAttempts) {
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+            continue;
+          }
+          throw error;
         }
-
-        if (!response.ok) {
-          throw new Error(data?.message || `HTTP ${response.status}: ${response.statusText}`);
-        }
-
-        return data;
-      } catch (error) {
-        clearTimeout(timeoutId);
-        const isTransientNetwork =
-          error?.name === 'TypeError' || /failed to fetch|network/i.test(error?.message || '');
-        if (isTransientNetwork && attempt < maxAttempts) {
-          await new Promise((resolve) => setTimeout(resolve, 2000));
-          continue;
-        }
-        throw error;
       }
+    };
+
+    if (method !== 'GET') {
+      return execute();
     }
+
+    const promise = execute().finally(() => {
+      this.inFlightGets.delete(url);
+    });
+    this.inFlightGets.set(url, promise);
+    return promise;
   }
 
   get(endpoint, options = {}) {

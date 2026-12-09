@@ -1,11 +1,14 @@
-/* ── Primary Education Spotlight ── */
+/* ============================================================
+   EDUCATION & JOURNEY TIMELINE — LIQUID GLASS ARCHITECTURE
+   ============================================================ */
+
+/* ── 01. Primary Education Spotlight ── */
 .education-hero-card {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1.35fr 1fr;
   gap: 28px;
   padding: 32px;
-  margin-bottom: 56px;
-  align-items: center;
+  align-items: start;
 }
 
 .ehc-left {
@@ -29,7 +32,7 @@
 }
 
 [data-theme="light"] .ehc-icon-wrap {
-  background: rgba(158, 120, 64, 0.10);
+  background: rgba(158, 120, 64, 0.1);
   border-color: rgba(158, 120, 64, 0.28);
   color: var(--accent-dark);
 }
@@ -45,6 +48,24 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.esc-number {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-light);
+  background: rgba(214, 183, 121, 0.14);
+  border: 1px solid rgba(214, 183, 121, 0.32);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+}
+
+[data-theme="light"] .esc-number {
+  color: var(--accent-dark);
+  background: rgba(158, 120, 64, 0.12);
+  border-color: rgba(158, 120, 64, 0.28);
 }
 
 .ehc-period {
@@ -70,30 +91,58 @@
 
 .ehc-degree {
   font-family: var(--font-eng);
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   font-weight: 700;
   color: var(--text-primary);
+  margin: 2px 0 0;
+}
+
+.ehc-programme {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent-light);
   margin: 0;
 }
 
-.ehc-institution {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+[data-theme="light"] .ehc-programme {
+  color: var(--accent-dark);
 }
 
-.ehc-institution svg {
+.ehc-inst-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 2px;
+}
+
+.ehc-institution,
+.ehc-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.ehc-location {
+  font-weight: 500;
+  font-size: 0.84rem;
+  color: var(--text-tertiary);
+}
+
+.ehc-institution svg,
+.ehc-location svg {
   color: var(--accent);
+  flex-shrink: 0;
 }
 
 .ehc-summary {
   font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.65;
-  margin-top: 4px;
+  margin: 6px 0 0;
 }
 
 .ehc-coursework {
@@ -102,6 +151,50 @@
   gap: 12px;
   padding-left: 24px;
   border-left: 1px solid var(--glass-border);
+}
+
+.ehc-metric-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(214, 183, 121, 0.09);
+  border: 1px solid rgba(214, 183, 121, 0.28);
+  margin-bottom: 4px;
+}
+
+[data-theme="light"] .ehc-metric-card {
+  background: rgba(158, 120, 64, 0.08);
+  border-color: rgba(158, 120, 64, 0.26);
+}
+
+.ehc-metric-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.ehc-metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ehc-metric-sub {
+  font-size: 0.76rem;
+  color: var(--text-tertiary);
+}
+
+.ehc-metric-value {
+  font-family: var(--font-hero, 'Sora', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .ehc-cw-label {
@@ -124,10 +217,268 @@
   padding: 5px 11px;
 }
 
-/* ── Timeline ── */
+/* ── 02 & 03. HSC & SSLC Qualification Grid ── */
+.education-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+  margin-bottom: 52px;
+  align-items: start;
+}
+
+.education-sub-surface {
+  width: 100%;
+}
+
+.education-sub-card {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.esc-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.esc-id-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.esc-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.esc-metric-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: rgba(214, 183, 121, 0.1);
+  border: 1px solid rgba(214, 183, 121, 0.28);
+}
+
+[data-theme="light"] .esc-metric-box {
+  background: rgba(158, 120, 64, 0.09);
+  border-color: rgba(158, 120, 64, 0.26);
+}
+
+.esc-metric-val {
+  font-family: var(--font-hero, 'Sora', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent-light);
+}
+
+[data-theme="light"] .esc-metric-val {
+  color: var(--accent-dark);
+}
+
+.esc-metric-sub {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.esc-title {
+  font-family: var(--font-eng);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.esc-inst-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.esc-inst-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.esc-inst-item.muted {
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.esc-inst-item svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.esc-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.esc-board-pill,
+.esc-programme-pill {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+}
+
+.esc-board-pill {
+  border-color: rgba(108, 155, 131, 0.3);
+  background: rgba(108, 155, 131, 0.1);
+  color: var(--accent-emerald);
+}
+
+[data-theme="light"] .esc-programme-pill {
+  background: rgba(18, 21, 26, 0.04);
+  border-color: rgba(18, 21, 26, 0.12);
+}
+
+.esc-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  margin: 0;
+}
+
+/* ── Expandable Subject-wise Marks ── */
+.esc-subjects-wrap {
+  margin-top: 4px;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 12px;
+}
+
+.esc-subjects-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(214, 183, 121, 0.07);
+  border: 1px solid rgba(214, 183, 121, 0.22);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-light);
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+
+.esc-subjects-toggle:hover {
+  background: rgba(214, 183, 121, 0.14);
+  border-color: rgba(214, 183, 121, 0.44);
+}
+
+[data-theme="light"] .esc-subjects-toggle {
+  background: rgba(158, 120, 64, 0.08);
+  border-color: rgba(158, 120, 64, 0.24);
+  color: var(--accent-dark);
+}
+
+.esc-subjects-panel {
+  overflow: hidden;
+}
+
+.esc-subjects-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  padding-top: 14px;
+}
+
+.esc-subject-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.esc-subj-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.esc-subj-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.esc-subj-score {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.esc-subj-score small {
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+.esc-score-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(200, 205, 212, 0.12);
+  overflow: hidden;
+}
+
+[data-theme="light"] .esc-score-track {
+  background: rgba(18, 21, 26, 0.09);
+}
+
+.esc-score-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+}
+
+/* ── Timeline Sub-Header & Milestones ── */
+.timeline-section-heading {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.tsh-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
 .timeline {
   position: relative;
-  max-width: 920px;
+  max-width: 940px;
   margin: 0 auto;
 }
 
@@ -173,8 +524,23 @@
   box-shadow: var(--shadow-glow);
 }
 
+.timeline-dot.type-education {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+.timeline-dot.type-technical,
+.timeline-dot.type-hackathon {
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
 [data-theme="light"] .timeline-dot {
   background: #FAF8F4;
+}
+
+[data-theme="light"] .timeline-dot.type-education {
+  color: var(--accent-dark);
 }
 
 .timeline-item.left .timeline-dot {
@@ -195,16 +561,51 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.timeline-meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .timeline-period {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--accent);
+  font-weight: 700;
+}
+
+.timeline-type-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.timeline-type-badge.type-education {
+  background: rgba(214, 183, 121, 0.12);
+  border: 1px solid rgba(214, 183, 121, 0.28);
+  color: var(--accent-light);
+}
+
+.timeline-type-badge.type-technical,
+.timeline-type-badge.type-hackathon {
+  background: rgba(108, 155, 131, 0.12);
+  border: 1px solid rgba(108, 155, 131, 0.28);
+  color: var(--accent-emerald);
+}
+
+[data-theme="light"] .timeline-type-badge.type-education {
+  color: var(--accent-dark);
+  background: rgba(158, 120, 64, 0.1);
 }
 
 .timeline-org {
@@ -223,7 +624,7 @@
 .timeline-desc {
   font-size: 0.88rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
   margin-bottom: 14px;
 }
 
@@ -250,7 +651,11 @@
   border-color: rgba(158, 120, 64, 0.22);
 }
 
-@media (max-width: 900px) {
+/* ============================================================
+   RESPONSIVE ADAPTATION
+   ============================================================ */
+
+@media (max-width: 960px) {
   .education-hero-card {
     grid-template-columns: 1fr;
     padding: 24px;
@@ -261,6 +666,10 @@
     padding-top: 20px;
     border-left: none;
     border-top: 1px solid var(--glass-border);
+  }
+
+  .education-sub-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -289,5 +698,31 @@
 @media (max-width: 480px) {
   .ehc-left {
     flex-direction: column;
+  }
+
+  .education-sub-card {
+    padding: 20px;
+  }
+
+  .esc-subjects-list {
+    grid-template-columns: 1fr;
+  }
+
+  .esc-metric-box {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-sub-card,
+  .esc-subjects-toggle,
+  .timeline-dot,
+  .timeline-card {
+    transition: none;
+    animation: none;
+  }
+
+  .education-sub-card:hover {
+    transform: none;
   }
 }

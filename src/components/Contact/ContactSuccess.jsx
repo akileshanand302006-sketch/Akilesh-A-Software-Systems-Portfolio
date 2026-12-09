@@ -124,22 +124,37 @@ export default function ContactSuccess({
 
       <div className="crp-actions-row">
         <Magnet padding={28} magnetStrength={3} maxOffset={5}>
-          <GlassSurface
-            refraction={false}
-            borderRadius={999}
-            backgroundOpacity={0.1}
-            blur={10}
-            className="glass-surface-btn-frame"
+          <StarBorder
+            as="div"
+            className="star-border-inline"
+            backgroundColor="transparent"
+            borderColor="transparent"
+            color="#D6B779"
+            trailColor="#F1EEE7"
+            radius={999}
+            thickness={1.1}
+            duration={4.4}
+            trailLength={0.26}
+            glow={0.38}
+            hover="lap"
           >
-            <button
-              type="button"
-              className="glass-button crp-action-btn"
-              onClick={onRetry}
+            <GlassSurface
+              refraction={false}
+              borderRadius={999}
+              backgroundOpacity={0.1}
+              blur={10}
+              className="glass-surface-btn-frame"
             >
-              <RotateCcw size={15} />
-              <span>Try Again</span>
-            </button>
-          </GlassSurface>
+              <button
+                type="button"
+                className="glass-button crp-action-btn"
+                onClick={onRetry}
+              >
+                <RotateCcw size={15} />
+                <span>Try Again</span>
+              </button>
+            </GlassSurface>
+          </StarBorder>
         </Magnet>
 
         <Magnet padding={28} magnetStrength={3} maxOffset={5}>

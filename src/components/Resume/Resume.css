@@ -23,6 +23,64 @@
   transform: translateY(-3px);
 }
 
+/* ── 3D Tilted Resume Cover Preview Stage ── */
+.rdc-cover-stage {
+  position: relative;
+  padding: 20px;
+  margin: -32px -32px 24px -32px;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(214, 183, 121, 0.14) 0%,
+    rgba(18, 21, 26, 0.58) 72%,
+    rgba(9, 10, 13, 0.78) 100%
+  );
+  border-bottom: 1px solid var(--glass-border);
+}
+
+[data-theme="light"] .rdc-cover-stage {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(158, 120, 64, 0.12) 0%,
+    rgba(241, 238, 231, 0.85) 72%,
+    rgba(232, 227, 217, 0.94) 100%
+  );
+  border-bottom-color: rgba(158, 120, 64, 0.18);
+}
+
+.rdc-cover-frame {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1100 / 1557;
+  margin: 0 auto;
+  --tc-shadow-color: rgba(0, 0, 0, 0.65);
+  --tc-rim-color: rgba(214, 183, 121, 0.28);
+  --tc-rim-light: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="light"] .rdc-cover-frame {
+  --tc-shadow-color: rgba(18, 21, 26, 0.24);
+  --tc-rim-color: rgba(158, 120, 64, 0.28);
+  --tc-rim-light: rgba(255, 255, 255, 0.85);
+}
+
+.rdc-cover-pill {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #E9D3A3;
+  background: rgba(9, 10, 13, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(214, 183, 121, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
 .rdc-header {
   display: flex;
   align-items: flex-start;
@@ -225,9 +283,18 @@
   .resume-dual-card {
     padding: 24px;
   }
+
+  .rdc-cover-stage {
+    margin: -24px -24px 20px -24px;
+    padding: 16px;
+  }
 }
 
 @media (max-width: 480px) {
+  .rdc-cover-frame {
+    max-width: 205px;
+  }
+
   .rdc-actions {
     grid-template-columns: 1fr;
   }

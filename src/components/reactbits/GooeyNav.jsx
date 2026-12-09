@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState, useId } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import StarBorder from './StarBorder';
 import './GooeyNav.css';
 
 export default function GooeyNav({
@@ -157,22 +158,42 @@ export default function GooeyNav({
 
       <nav aria-label="Primary section navigation">
         <ul ref={navRef} role="menubar">
-          {items.map((item, index) => (
-            <li
-              key={item.id || item.label}
-              className={activeIndex === index ? 'active' : ''}
-              role="none"
-            >
-              <button
-                type="button"
-                role="menuitem"
-                className="gooey-nav-btn"
-                onClick={(e) => handleClick(e, index, item)}
+          {items.map((item, index) => {
+            const isTabActive = activeIndex === index;
+            return (
+              <li
+                key={item.id || item.label}
+                className={isTabActive ? 'active' : ''}
+                role="none"
               >
-                {item.label}
-              </button>
-            </li>
-          ))}
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  theme={theme}
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color={isTabActive ? '#F1EEE7' : '#D6B779'}
+                  trailColor="#D6B779"
+                  radius={999}
+                  thickness={1.05}
+                  duration={4.6}
+                  trailLength={0.26}
+                  glow={isTabActive ? 0.5 : 0.34}
+                  hover={isTabActive ? 'brighten' : 'reveal'}
+                  clickPulse
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="gooey-nav-btn"
+                    onClick={(e) => handleClick(e, index, item)}
+                  >
+                    {item.label}
+                  </button>
+                </StarBorder>
+              </li>
+            );
+          })}
         </ul>
       </nav>
 

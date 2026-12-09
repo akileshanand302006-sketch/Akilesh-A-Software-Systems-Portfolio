@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, FileText, Send, Github, Linkedin, ExternalLink, Sparkles } from 'lucide-react';
 import profile from '../../data/profile';
 import { portfolioService } from '../../services/portfolioService';
+import StarBorder from '../reactbits/StarBorder';
 import './ProfileCapsule.css';
 
 const BASE = import.meta.env.BASE_URL || '/';
@@ -131,14 +132,29 @@ export default function ProfileCapsule({ theme = 'dark', isMobile = false }) {
       ref={capsuleRef}
     >
       {/* ── Main Liquid Glass Trigger Capsule ── */}
-      <button
-        type="button"
-        className={`profile-capsule-trigger ${isOpen ? 'capsule-active' : ''}`}
-        onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
-        aria-haspopup="dialog"
-        aria-label="Profile menu for Akilesh A"
+      <StarBorder
+        as="div"
+        className="star-border-inline"
+        theme={theme}
+        backgroundColor="transparent"
+        borderColor="transparent"
+        color="#D6B779"
+        trailColor="#F1EEE7"
+        radius={999}
+        thickness={1.1}
+        duration={4.6}
+        trailLength={0.26}
+        glow={0.38}
+        hover="lap"
       >
+        <button
+          type="button"
+          className={`profile-capsule-trigger ${isOpen ? 'capsule-active' : ''}`}
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-haspopup="dialog"
+          aria-label="Profile menu for Akilesh A"
+        >
         {/* Subtle Ambient Shimmer Sweep */}
         <span className="capsule-shimmer-sweep" aria-hidden="true" />
 
@@ -184,6 +200,7 @@ export default function ProfileCapsule({ theme = 'dark', isMobile = false }) {
           </motion.span>
         </div>
       </button>
+      </StarBorder>
 
       {/* ── Floating Liquid Glass Dropdown Panel ── */}
       <AnimatePresence>
@@ -229,74 +246,156 @@ export default function ProfileCapsule({ theme = 'dark', isMobile = false }) {
 
             {/* Quick Navigation Items */}
             <div className="dropdown-menu-list">
-              <button
-                type="button"
-                className="dropdown-action-item"
-                onClick={() => handleNavClick('resume')}
+              <StarBorder
+                as="div"
+                className="star-border-shell"
+                theme={theme}
+                backgroundColor="transparent"
+                borderColor="transparent"
+                color="#D6B779"
+                trailColor="#F1EEE7"
+                radius={12}
+                thickness={1}
+                duration={4.4}
+                trailLength={0.24}
+                glow={0.35}
+                hover="reveal"
               >
-                <div className="action-icon-box">
-                  <FileText size={15} />
-                </div>
-                <div className="action-meta-box">
-                  <span className="action-title">View Resume</span>
-                  <span className="action-desc">SDE & Data PDF versions</span>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  className="dropdown-action-item"
+                  onClick={() => handleNavClick('resume')}
+                >
+                  <div className="action-icon-box">
+                    <FileText size={15} />
+                  </div>
+                  <div className="action-meta-box">
+                    <span className="action-title">View Resume</span>
+                    <span className="action-desc">SDE & Data PDF versions</span>
+                  </div>
+                </button>
+              </StarBorder>
 
-              <button
-                type="button"
-                className="dropdown-action-item"
-                onClick={() => handleNavClick('projects')}
+              <StarBorder
+                as="div"
+                className="star-border-shell"
+                theme={theme}
+                backgroundColor="transparent"
+                borderColor="transparent"
+                color="#D6B779"
+                trailColor="#F1EEE7"
+                radius={12}
+                thickness={1}
+                duration={4.4}
+                trailLength={0.24}
+                glow={0.35}
+                hover="reveal"
               >
-                <div className="action-icon-box">
-                  <ExternalLink size={15} />
-                </div>
-                <div className="action-meta-box">
-                  <span className="action-title">Explore Projects</span>
-                  <span className="action-desc">FinvisIQ, RouteVeda & more</span>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  className="dropdown-action-item"
+                  onClick={() => handleNavClick('projects')}
+                >
+                  <div className="action-icon-box">
+                    <ExternalLink size={15} />
+                  </div>
+                  <div className="action-meta-box">
+                    <span className="action-title">Explore Projects</span>
+                    <span className="action-desc">FinvisIQ, RouteVeda & more</span>
+                  </div>
+                </button>
+              </StarBorder>
 
-              <button
-                type="button"
-                className="dropdown-action-item"
-                onClick={() => handleNavClick('contact')}
+              <StarBorder
+                as="div"
+                className="star-border-shell"
+                theme={theme}
+                backgroundColor="transparent"
+                borderColor="transparent"
+                color="#D6B779"
+                trailColor="#F1EEE7"
+                radius={12}
+                thickness={1}
+                duration={4.4}
+                trailLength={0.24}
+                glow={0.35}
+                hover="reveal"
               >
-                <div className="action-icon-box">
-                  <Send size={15} />
-                </div>
-                <div className="action-meta-box">
-                  <span className="action-title">Get In Touch</span>
-                  <span className="action-desc">Direct email & inquiry</span>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  className="dropdown-action-item"
+                  onClick={() => handleNavClick('contact')}
+                >
+                  <div className="action-icon-box">
+                    <Send size={15} />
+                  </div>
+                  <div className="action-meta-box">
+                    <span className="action-title">Get In Touch</span>
+                    <span className="action-desc">Direct email & inquiry</span>
+                  </div>
+                </button>
+              </StarBorder>
             </div>
 
             {/* Social Links Footer */}
             <div className="dropdown-footer-row">
               {profile.github && (
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dropdown-social-btn"
-                  aria-label="GitHub Profile"
+                <StarBorder
+                  as="div"
+                  className="star-border-shell"
+                  style={{ flex: 1 }}
+                  theme={theme}
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.05}
+                  duration={4.5}
+                  trailLength={0.25}
+                  glow={0.36}
+                  hover="lap"
                 >
-                  <Github size={15} />
-                  <span>GitHub</span>
-                </a>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dropdown-social-btn"
+                    aria-label="GitHub Profile"
+                  >
+                    <Github size={15} />
+                    <span>GitHub</span>
+                  </a>
+                </StarBorder>
               )}
               {profile.linkedin && (
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dropdown-social-btn"
-                  aria-label="LinkedIn Profile"
+                <StarBorder
+                  as="div"
+                  className="star-border-shell"
+                  style={{ flex: 1 }}
+                  theme={theme}
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.05}
+                  duration={4.5}
+                  trailLength={0.25}
+                  glow={0.36}
+                  hover="lap"
                 >
-                  <Linkedin size={15} />
-                  <span>LinkedIn</span>
-                </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dropdown-social-btn"
+                    aria-label="LinkedIn Profile"
+                  >
+                    <Linkedin size={15} />
+                    <span>LinkedIn</span>
+                  </a>
+                </StarBorder>
               )}
             </div>
           </motion.div>

@@ -120,66 +120,111 @@ export default function ProjectCard({ project, index, onOpenDetails }) {
         <div className="project-actions">
           <div className="project-actions-left">
             <Magnet padding={28} magnetStrength={3.5} maxOffset={5}>
-              <GlassSurface
-                refraction={false}
-                borderRadius={999}
-                backgroundOpacity={0.09}
-                blur={8}
-                className="glass-surface-btn-frame"
+              <StarBorder
+                as="div"
+                className="star-border-inline"
+                backgroundColor="transparent"
+                borderColor="transparent"
+                color="#D6B779"
+                trailColor="#F1EEE7"
+                radius={999}
+                thickness={1.1}
+                duration={4.4}
+                trailLength={0.26}
+                glow={0.38}
+                hover="lap"
               >
-                <button
-                  type="button"
-                  className="project-details-btn"
-                  onClick={() => onOpenDetails?.(project)}
+                <GlassSurface
+                  refraction={false}
+                  borderRadius={999}
+                  backgroundOpacity={0.09}
+                  blur={8}
+                  className="glass-surface-btn-frame"
                 >
-                  <Maximize2 size={14} />
-                  <span>View Details</span>
-                </button>
-              </GlassSurface>
+                  <button
+                    type="button"
+                    className="project-details-btn"
+                    onClick={() => onOpenDetails?.(project)}
+                  >
+                    <Maximize2 size={14} />
+                    <span>View Details</span>
+                  </button>
+                </GlassSurface>
+              </StarBorder>
             </Magnet>
 
             <Magnet padding={28} magnetStrength={3.5} maxOffset={5}>
-              <GlassSurface
-                refraction={false}
-                borderRadius={999}
-                backgroundOpacity={0.09}
-                blur={8}
-                className="glass-surface-btn-frame"
+              <StarBorder
+                as="div"
+                className="star-border-inline"
+                backgroundColor="transparent"
+                borderColor="transparent"
+                color="#D6B779"
+                trailColor="#F1EEE7"
+                radius={999}
+                thickness={1.1}
+                duration={4.4}
+                trailLength={0.26}
+                glow={0.38}
+                hover="lap"
               >
-                <button
-                  type="button"
-                  className="project-details-btn"
-                  onClick={() => setExpanded(!expanded)}
-                  aria-expanded={expanded}
+                <GlassSurface
+                  refraction={false}
+                  borderRadius={999}
+                  backgroundOpacity={0.09}
+                  blur={8}
+                  className="glass-surface-btn-frame"
                 >
-                  {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                  <span>{expanded ? 'Less' : 'Quick Features'}</span>
-                </button>
-              </GlassSurface>
+                  <button
+                    type="button"
+                    className="project-details-btn"
+                    onClick={() => setExpanded(!expanded)}
+                    aria-expanded={expanded}
+                  >
+                    {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                    <span>{expanded ? 'Less' : 'Quick Features'}</span>
+                  </button>
+                </GlassSurface>
+              </StarBorder>
             </Magnet>
           </div>
 
           <div className="project-links">
             {project.github && (
               <Magnet padding={30} magnetStrength={3.2} maxOffset={6}>
-                <GlassSurface
-                  refraction={false}
-                  borderRadius={999}
-                  backgroundOpacity={0.1}
-                  blur={8}
-                  className="glass-surface-btn-frame"
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.1}
+                  duration={4.4}
+                  trailLength={0.26}
+                  glow={0.38}
+                  hover="lap"
                 >
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link-btn glass-button"
-                    aria-label={`${project.shortTitle || project.title} GitHub repository`}
+                  <GlassSurface
+                    refraction={false}
+                    borderRadius={999}
+                    backgroundOpacity={0.1}
+                    blur={8}
+                    className="glass-surface-btn-frame"
                   >
-                    <Github size={15} />
-                    <span>GitHub</span>
-                  </a>
-                </GlassSurface>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link-btn glass-button"
+                      aria-label={`${project.shortTitle || project.title} GitHub repository`}
+                    >
+                      <Github size={15} />
+                      <span>GitHub</span>
+                    </a>
+                  </GlassSurface>
+                </StarBorder>
               </Magnet>
             )}
             {project.demo && (

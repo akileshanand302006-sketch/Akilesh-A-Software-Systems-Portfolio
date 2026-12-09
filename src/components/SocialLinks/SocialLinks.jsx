@@ -1,4 +1,5 @@
 import { Github, Linkedin, Instagram, Youtube, Twitter } from 'lucide-react';
+import StarBorder from '../reactbits/StarBorder';
 import socialsData from '../../data/socials';
 import './SocialLinks.css';
 
@@ -14,17 +15,32 @@ export default function SocialLinks({ compact = false }) {
       {activeSocials.map((social) => {
         const Icon = iconMap[social.icon] || Github;
         return (
-          <a
+          <StarBorder
             key={social.id}
-            href={social.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link glass"
-            aria-label={social.platform}
-            title={social.platform}
+            as="div"
+            className="star-border-inline"
+            backgroundColor="transparent"
+            borderColor="transparent"
+            color="#D6B779"
+            trailColor="#F1EEE7"
+            radius={999}
+            thickness={1.1}
+            duration={4.5}
+            trailLength={0.26}
+            glow={0.38}
+            hover="lap"
           >
-            <Icon size={compact ? 18 : 20} />
-          </a>
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-link glass"
+              aria-label={social.platform}
+              title={social.platform}
+            >
+              <Icon size={compact ? 18 : 20} />
+            </a>
+          </StarBorder>
         );
       })}
     </div>

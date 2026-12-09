@@ -99,11 +99,27 @@ export default function Navbar({ theme, toggleTheme, introRevealed = true }) {
         <div className="navbar-container">
           {/* Brand Logo */}
           <Magnet padding={36} magnetStrength={3.5} maxOffset={6}>
-            <button className="navbar-logo" onClick={(e) => scrollTo('home', e)} aria-label="Go to home">
-              <span className="logo-bracket">&lt;</span>
-              <span className="logo-name">{profile.firstName || 'Akilesh'}</span>
-              <span className="logo-bracket">/&gt;</span>
-            </button>
+            <StarBorder
+              as="div"
+              className="star-border-inline"
+              theme={theme}
+              backgroundColor="transparent"
+              borderColor="transparent"
+              color="#D6B779"
+              trailColor="#F1EEE7"
+              radius={999}
+              thickness={1.05}
+              duration={4.6}
+              trailLength={0.25}
+              glow={0.34}
+              hover="reveal"
+            >
+              <button className="navbar-logo" onClick={(e) => scrollTo('home', e)} aria-label="Go to home">
+                <span className="logo-bracket">&lt;</span>
+                <span className="logo-name">{profile.firstName || 'Akilesh'}</span>
+                <span className="logo-bracket">/&gt;</span>
+              </button>
+            </StarBorder>
           </Magnet>
 
           {/* Desktop GooeyNav inside Floating Liquid Glass Capsule */}
@@ -172,14 +188,30 @@ export default function Navbar({ theme, toggleTheme, introRevealed = true }) {
           <div className="navbar-mobile-actions">
             <ProfileCapsule theme={theme} isMobile={true} />
             <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
-            <button
-              className="mobile-menu-btn"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={mobileOpen}
+            <StarBorder
+              as="div"
+              className="star-border-inline"
+              theme={theme}
+              backgroundColor="transparent"
+              borderColor="transparent"
+              color="#D6B779"
+              trailColor="#F1EEE7"
+              radius={999}
+              thickness={1.05}
+              duration={4.6}
+              trailLength={0.26}
+              glow={0.38}
+              hover="lap"
             >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+              <button
+                className="mobile-menu-btn"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileOpen}
+              >
+                {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </StarBorder>
           </div>
         </div>
       </motion.nav>
@@ -203,14 +235,46 @@ export default function Navbar({ theme, toggleTheme, introRevealed = true }) {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mobile-menu-header">
-                <button className="navbar-logo" onClick={() => scrollTo('home')}>
-                  <span className="logo-bracket">&lt;</span>
-                  <span className="logo-name">{profile.firstName || 'Akilesh'}</span>
-                  <span className="logo-bracket">/&gt;</span>
-                </button>
-                <button className="mobile-close-btn" onClick={() => setMobileOpen(false)} aria-label="Close menu">
-                  <X size={22} />
-                </button>
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  theme={theme}
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.05}
+                  duration={4.6}
+                  trailLength={0.25}
+                  glow={0.34}
+                  hover="reveal"
+                >
+                  <button className="navbar-logo" onClick={() => scrollTo('home')}>
+                    <span className="logo-bracket">&lt;</span>
+                    <span className="logo-name">{profile.firstName || 'Akilesh'}</span>
+                    <span className="logo-bracket">/&gt;</span>
+                  </button>
+                </StarBorder>
+                <StarBorder
+                  as="div"
+                  className="star-border-inline"
+                  theme={theme}
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#D6B779"
+                  trailColor="#F1EEE7"
+                  radius={999}
+                  thickness={1.05}
+                  duration={4.5}
+                  trailLength={0.26}
+                  glow={0.38}
+                  hover="lap"
+                >
+                  <button className="mobile-close-btn" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+                    <X size={22} />
+                  </button>
+                </StarBorder>
               </div>
 
               <ul className="mobile-nav-links">
@@ -221,12 +285,28 @@ export default function Navbar({ theme, toggleTheme, introRevealed = true }) {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.04 }}
                   >
-                    <button
-                      className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
-                      onClick={() => scrollTo(item.id)}
+                    <StarBorder
+                      as="div"
+                      className="star-border-shell"
+                      theme={theme}
+                      backgroundColor="transparent"
+                      borderColor="transparent"
+                      color={activeSection === item.id ? '#F1EEE7' : '#D6B779'}
+                      trailColor="#D6B779"
+                      radius={12}
+                      thickness={1.1}
+                      duration={4.4}
+                      trailLength={0.26}
+                      glow={activeSection === item.id ? 0.5 : 0.34}
+                      hover={activeSection === item.id ? 'brighten' : 'lap'}
                     >
-                      {item.label}
-                    </button>
+                      <button
+                        className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
+                        onClick={() => scrollTo(item.id)}
+                      >
+                        {item.label}
+                      </button>
+                    </StarBorder>
                   </motion.li>
                 ))}
                 <motion.li
@@ -234,23 +314,55 @@ export default function Navbar({ theme, toggleTheme, introRevealed = true }) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: navItems.length * 0.04 }}
                 >
-                  <button
-                    className="mobile-nav-link"
-                    onClick={() => scrollTo('resume')}
+                  <StarBorder
+                    as="div"
+                    className="star-border-shell"
+                    theme={theme}
+                    backgroundColor="transparent"
+                    borderColor="transparent"
+                    color="#D6B779"
+                    trailColor="#F1EEE7"
+                    radius={12}
+                    thickness={1.1}
+                    duration={4.4}
+                    trailLength={0.26}
+                    glow={0.36}
+                    hover="lap"
                   >
-                    Resumes
-                  </button>
+                    <button
+                      className="mobile-nav-link"
+                      onClick={() => scrollTo('resume')}
+                    >
+                      Resumes
+                    </button>
+                  </StarBorder>
                 </motion.li>
               </ul>
 
               <div className="mobile-menu-footer">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="glass-button glass-button-primary mobile-contact-btn"
+                <StarBorder
+                  as="div"
+                  className="star-border-shell"
+                  theme={theme}
+                  backgroundColor="transparent"
+                  borderColor="transparent"
+                  color="#F1EEE7"
+                  trailColor="#D6B779"
+                  radius={999}
+                  thickness={1.15}
+                  duration={4.2}
+                  trailLength={0.28}
+                  glow={0.48}
+                  hover="lap"
                 >
-                  <Mail size={16} />
-                  <span>Get In Touch</span>
-                </a>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="glass-button glass-button-primary mobile-contact-btn"
+                  >
+                    <Mail size={16} />
+                    <span>Get In Touch</span>
+                  </a>
+                </StarBorder>
               </div>
             </motion.div>
           </motion.div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import api from './services/api';
 import { useTheme } from './hooks/useTheme';
+import { useDevicePerformance } from './hooks/useDevicePerformance';
 import WelcomeIntro, { shouldPlayWelcomeIntro } from './components/intro/WelcomeIntro';
 import BackgroundEffects from './components/BackgroundEffects/BackgroundEffects';
 import ParticlesBackground from './components/ParticlesBackground/ParticlesBackground';
@@ -37,6 +38,7 @@ if (typeof window !== 'undefined') {
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
+  const { isMobile } = useDevicePerformance();
   const [introState, setIntroState] = useState(() => {
     const play = shouldPlayWelcomeIntro();
     return { showIntro: play, introRevealed: !play };
@@ -69,25 +71,25 @@ export default function App() {
       <BackgroundEffects theme={theme} show3D={introRevealed} />
       <ParticlesBackground theme={theme} />
 
-      {!showIntro && (
-        <SplashCursor
-          rainbow={false}
-          size={1}
-          force={1}
-          swirl={3}
-          trail={1}
-          clickSplash
-          colorSpeed={1}
-          intensity={1}
-          momentum={1}
-          shading={1}
-          glow={0}
-          quality="high"
-          intro
-          contained={false}
-          theme={theme}
-        />
-      )}
+      <SplashCursor
+        colors={['#D6B779', '#A98555', '#6C9B83']}
+        rainbow={false}
+        size={1}
+        force={1}
+        swirl={3}
+        trail={1}
+        clickSplash
+        colorSpeed={1}
+        intensity={0.95}
+        momentum={1}
+        shading={1}
+        glow={0.14}
+        quality={isMobile ? 'low' : 'high'}
+        intro={introRevealed}
+        contained={false}
+        theme={theme}
+        zIndex={9000}
+      />
       <ScrollProgress />
 
       <ClickSpark
