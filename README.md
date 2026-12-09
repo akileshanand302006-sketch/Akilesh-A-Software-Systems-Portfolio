@@ -1,16 +1,16 @@
 # ✦ Akilesh A — Software Systems Portfolio
 
-\<p align="center">
+<p align="center">
 &#x20; \<strong>Integrated M.Sc. Software Systems Student | Full-Stack Developer | AI/ML Enthusiast\</strong>
-\</p>
+</p>
 
-\<p align="center">
+<p align="center">
 &#x20; Building intelligent software, engineering scalable systems, and crafting meaningful digital experiences.
 &#x20; \<br/>
 &#x20; Exploring the intersection of software engineering, artificial intelligence, distributed systems, and interactive technology.
-\</p>
+</p>
 
-\<p align="center">
+<p align="center">
 &#x20; \<a href="[https://akilesha-portfolio.netlify.app/](https://akilesha-portfolio.netlify.app/)">
 &#x20;   \<img src="[https://img.shields.io/badge/EXPLORE%20PORTFOLIO-LIVE%20WEBSITE-D6B779?style=for-the-badge&labelColor=090A0D&logo=googlechrome&logoColor=F1EEE7](https://img.shields.io/badge/EXPLORE%20PORTFOLIO-LIVE%20WEBSITE-D6B779?style=for-the-badge\&labelColor=090A0D\&logo=googlechrome\&logoColor=F1EEE7)" alt="Live Portfolio"/>
 &#x20; \</a>
@@ -18,16 +18,16 @@
 &#x20; \<a href="[https://github.com/akileshanand302006-sketch](https://github.com/akileshanand302006-sketch)">
 &#x20;   \<img src="[https://img.shields.io/badge/GITHUB-EXPLORE%20PROJECTS-CED2D8?style=for-the-badge&labelColor=090A0D&logo=github&logoColor=F1EEE7](https://img.shields.io/badge/GITHUB-EXPLORE%20PROJECTS-CED2D8?style=for-the-badge\&labelColor=090A0D\&logo=github\&logoColor=F1EEE7)" alt="GitHub"/>
 &#x20; \</a>
-\</p>
+</p>
 
-\<p align="center">
+<p align="center">
 &#x20; \<a href="[https://akilesha-portfolio.netlify.app/#about](https://akilesha-portfolio.netlify.app/#about)">ABOUT\</a> •
 &#x20; \<a href="[https://akilesha-portfolio.netlify.app/#projects](https://akilesha-portfolio.netlify.app/#projects)">PROJECTS\</a> •
 &#x20; \<a href="[https://akilesha-portfolio.netlify.app/#experience](https://akilesha-portfolio.netlify.app/#experience)">JOURNEY\</a> •
 &#x20; \<a href="[https://akilesha-portfolio.netlify.app/#contact](https://akilesha-portfolio.netlify.app/#contact)">CONTACT\</a>
-\</p>
+</p>
 
-\<p align="center">
+<p align="center">
 &#x20; \<img src="[https://img.shields.io/badge/React-19-13161B?style=flat-square&logo=react&logoColor=D6B779](https://img.shields.io/badge/React-19-13161B?style=flat-square\&logo=react\&logoColor=D6B779)"/>
 &#x20; \<img src="[https://img.shields.io/badge/TypeScript-Development-13161B?style=flat-square&logo=typescript&logoColor=3178C6](https://img.shields.io/badge/TypeScript-Development-13161B?style=flat-square\&logo=typescript\&logoColor=3178C6)"/>
 &#x20; \<img src="[https://img.shields.io/badge/Python-AI%2FML-13161B?style=flat-square&logo=python&logoColor=FFD43B](https://img.shields.io/badge/Python-AI%2FML-13161B?style=flat-square\&logo=python\&logoColor=FFD43B)"/>
@@ -35,7 +35,7 @@
 &#x20; \<img src="[https://img.shields.io/badge/Node.js-APIs-13161B?style=flat-square&logo=nodedotjs&logoColor=6C9B83](https://img.shields.io/badge/Node.js-APIs-13161B?style=flat-square\&logo=nodedotjs\&logoColor=6C9B83)"/>
 &#x20; \<img src="[https://img.shields.io/badge/MongoDB-Database-13161B?style=flat-square&logo=mongodb&logoColor=6C9B83](https://img.shields.io/badge/MongoDB-Database-13161B?style=flat-square\&logo=mongodb\&logoColor=6C9B83)"/>
 &#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-Database-13161B?style=flat-square&logo=postgresql&logoColor=699ECA](https://img.shields.io/badge/PostgreSQL-Database-13161B?style=flat-square\&logo=postgresql\&logoColor=699ECA)"/>
-\</p>
+</p>
 
 ---
 
@@ -61,27 +61,27 @@ I believe great software is not just about writing code. It is about solving mea
 
 ### Programming Languages
 
-\<p>
+<p>
 &#x20; \<img src="[https://skillicons.dev/icons?i=python,java,cpp,c,js,ts,php&theme=dark](https://skillicons.dev/icons?i=python,java,cpp,c,js,ts,php\&theme=dark)" />
-\</p>
+</p>
 
 ### Frontend Development
 
-\<p>
+<p>
 &#x20; \<img src="[https://skillicons.dev/icons?i=react,angular,html,css,bootstrap,vite,tailwind&theme=dark](https://skillicons.dev/icons?i=react,angular,html,css,bootstrap,vite,tailwind\&theme=dark)" />
-\</p>
+</p>
 
 ### Backend & Frameworks
 
-\<p>
+<p>
 &#x20; \<img src="[https://skillicons.dev/icons?i=nodejs,express,spring,fastapi,flask&theme=dark](https://skillicons.dev/icons?i=nodejs,express,spring,fastapi,flask\&theme=dark)" />
-\</p>
+</p>
 
 ### Databases & Cloud
 
-\<p>
+<p>
 &#x20; \<img src="[https://skillicons.dev/icons?i=mongodb,mysql,postgres,redis,firebase,netlify,vercel,render&theme=dark](https://skillicons.dev/icons?i=mongodb,mysql,postgres,redis,firebase,netlify,vercel,render\&theme=dark)" />
-\</p>
+</p>
 
 ### AI / ML & Data Science
 
@@ -103,9 +103,9 @@ I believe great software is not just about writing code. It is about solving mea
 
 ### Development Tools & Technologies
 
-\<p>
+<p>
 &#x20; \<img src="[https://skillicons.dev/icons?i=git,github,vscode,idea,androidstudio,linux,docker,postman&theme=dark](https://skillicons.dev/icons?i=git,github,vscode,idea,androidstudio,linux,docker,postman\&theme=dark)" />
-\</p>
+</p>
 
 ---
 
@@ -556,9 +556,9 @@ Deployment configuration is maintained through:
 
 I'm always interested in exploring software engineering, building meaningful projects, and connecting with people who enjoy technology and innovation.
 
-\<p align="center">   \<a href="[https://akilesha-portfolio.netlify.app/](https://akilesha-portfolio.netlify.app/)">     \<img src="[https://img.shields.io/badge/PORTFOLIO-D6B779?style=for-the-badge&logo=googlechrome&logoColor=090A0D&labelColor=090A0D](https://img.shields.io/badge/PORTFOLIO-D6B779?style=for-the-badge\&logo=googlechrome\&logoColor=090A0D\&labelColor=090A0D)"/>   \</a>   \<a href="[https://github.com/akileshanand302006-sketch](https://github.com/akileshanand302006-sketch)">     \<img src="[https://img.shields.io/badge/GITHUB-CED2D8?style=for-the-badge&logo=github&logoColor=F1EEE7&labelColor=090A0D](https://img.shields.io/badge/GITHUB-CED2D8?style=for-the-badge\&logo=github\&logoColor=F1EEE7\&labelColor=090A0D)"/>   \</a> \</p>
+<p align="center">   \<a href="[https://akilesha-portfolio.netlify.app/](https://akilesha-portfolio.netlify.app/)">     \<img src="[https://img.shields.io/badge/PORTFOLIO-D6B779?style=for-the-badge&logo=googlechrome&logoColor=090A0D&labelColor=090A0D](https://img.shields.io/badge/PORTFOLIO-D6B779?style=for-the-badge\&logo=googlechrome\&logoColor=090A0D\&labelColor=090A0D)"/>   \</a>   \<a href="[https://github.com/akileshanand302006-sketch](https://github.com/akileshanand302006-sketch)">     \<img src="[https://img.shields.io/badge/GITHUB-CED2D8?style=for-the-badge&logo=github&logoColor=F1EEE7&labelColor=090A0D](https://img.shields.io/badge/GITHUB-CED2D8?style=for-the-badge\&logo=github\&logoColor=F1EEE7\&labelColor=090A0D)"/>   \</a> \</p>
 
-\<p align="center">   \<strong>✦ Build Systems. Solve Problems. Create Experiences.\</strong>   \<br/>   \<sub>Akilesh A · Integrated M.Sc. Software Systems · Coimbatore Institute of Technology\</sub> \</p>
+<p align="center">   \<strong>✦ Build Systems. Solve Problems. Create Experiences.\</strong>   \<br/>   \<sub>Akilesh A · Integrated M.Sc. Software Systems · Coimbatore Institute of Technology\</sub> \</p>
 
 ---
 
