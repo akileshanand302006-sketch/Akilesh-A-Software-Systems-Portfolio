@@ -1,40 +1,29 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useEffect, useCallback } from 'react';
 
 /**
- * Theme toggle hook with localStorage persistence and animated transitions.
+ * Locked Obsidian Dark theme hook.
  */
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('portfolio-theme') || 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
+  const theme = 'dark';
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('data-theme', theme);
-    root.style.colorScheme = theme;
-    
+    root.setAttribute('data-theme', 'dark');
+    root.style.colorScheme = 'dark';
+
     try {
-      localStorage.setItem('portfolio-theme', theme);
+      localStorage.setItem('portfolio-theme', 'dark');
     } catch {
       // localStorage unavailable
     }
 
-    // Update meta theme-color
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#090A0D' : '#F5F2EB');
+      meta.setAttribute('content', '#090A0D');
     }
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   }, []);
 
-  const isDark = theme === 'dark';
+  const toggleTheme = useCallback(() => {}, []);
 
-  return { theme, toggleTheme, isDark };
+  return { theme, toggleTheme, isDark: true };
 }

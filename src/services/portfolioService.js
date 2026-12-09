@@ -38,9 +38,7 @@ export const portfolioService = {
             degree: localProfile.degree,
             interests: localProfile.interests,
             stats: localProfile.stats,
-            profileImage: remote.profileImageId
-              ? api.getFileUrl(remote.profileImageId, `${cleanBase}profile.png`)
-              : `${cleanBase}profile.png`,
+            profileImage: localProfile.profileImage || `${cleanBase}profile.jpg`,
             resumePath: remote.resumeFileId
               ? api.getFileUrl(remote.resumeFileId, `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`)
               : `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
@@ -55,7 +53,7 @@ export const portfolioService = {
 
       return {
         ...localProfile,
-        profileImage: `${cleanBase}profile.png`,
+        profileImage: localProfile.profileImage || `${cleanBase}profile.jpg`,
         resumePath: `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
         dataResumePath: `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
       };

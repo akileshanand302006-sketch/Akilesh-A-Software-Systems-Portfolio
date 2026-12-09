@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
-import Magnet from './Magnet';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import './ProfileCard.css';
 
@@ -8,10 +7,8 @@ const clamp = (v, min = 0, max = 100) => Math.min(Math.max(v, min), max);
 export default function ProfileCard({
   name = 'Akilesh A',
   title = '3rd Year M.Sc. Software Systems Student',
-  handle = 'akileshanand302006-sketch',
-  status = 'Available',
-  contactText = 'Contact',
-  avatarUrl = '/profile.png',
+  status = 'Available · 2026',
+  avatarUrl = '/profile.jpg',
   iconUrl = '',
   holo = 0.8,
   glare = 0.5,
@@ -23,7 +20,6 @@ export default function ProfileCard({
   showUserInfo = true,
   enableMobileTilt = false,
   theme = 'dark',
-  onContactClick,
   className = '',
 }) {
   const wrapRef = useRef(null);
@@ -90,54 +86,33 @@ export default function ProfileCard({
         onPointerLeave={handlePointerLeave}
       >
         <div className="pc-inside">
+          {/* Full-Bleed Portrait Artwork */}
+          <div className="pc-full-media">
+            <img
+              src={avatarUrl}
+              alt={`${name} portrait`}
+              className="pc-full-image"
+              loading="eager"
+              draggable={false}
+            />
+          </div>
+
+          {/* Bottom Editorial Vignette Scrim */}
+          <div className="pc-scrim" aria-hidden="true" />
           <div className="pc-holo-shine" aria-hidden="true" />
           <div className="pc-glare" aria-hidden="true" />
 
-          {/* Header Identity */}
+          {/* Bottom Identity Overlay */}
           <div className="pc-details">
             <h3>{name}</h3>
             <p>{title}</p>
-          </div>
-
-          {/* Portrait Artwork */}
-          <div className="pc-avatar-content">
-            <div className="pc-avatar-frame">
-              <img
-                src={avatarUrl}
-                alt={`${name} portrait`}
-                className="pc-avatar"
-                loading="eager"
-              />
-            </div>
-          </div>
-
-          {/* Bottom User Info Glass Capsule */}
-          {showUserInfo && (
-            <div className="pc-user-info">
-              <div className="pc-user-details">
-                <div className="pc-mini-avatar">
-                  <img src={avatarUrl} alt="" />
-                </div>
-                <div className="pc-user-text">
-                  <div className="pc-handle">@{handle}</div>
-                  <div className="pc-status">
-                    <span className="pc-status-dot" />
-                    <span>{status}</span>
-                  </div>
-                </div>
+            {showUserInfo && status && (
+              <div className="pc-status">
+                <span className="pc-status-dot" />
+                <span>{status}</span>
               </div>
-              <Magnet padding={36} magnetStrength={3} maxOffset={6}>
-                <button
-                  type="button"
-                  className="pc-contact-btn"
-                  onClick={onContactClick}
-                  aria-label={`Contact ${name}`}
-                >
-                  {contactText}
-                </button>
-              </Magnet>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
     </div>

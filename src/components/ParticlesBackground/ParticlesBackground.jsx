@@ -1,111 +1,46 @@
-import { useCallback, useMemo } from 'react';
-import Particles from '@tsparticles/react';
-import { loadSlim } from '@tsparticles/slim';
+import Galaxy from '../reactbits/Galaxy';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
-export default function ParticlesBackground({ theme }) {
+export default function ParticlesBackground({ active = true }) {
   const prefersReduced = useReducedMotion();
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
-  const particlesInit = useCallback(async (engine) => {
-    await loadSlim(engine);
-  }, []);
-
-  const options = useMemo(() => {
-    if (prefersReduced) return null;
-
-    const isDark = theme === 'dark';
-    const particleCount = isMobile ? 9 : 20;
-
-    return {
-      fullScreen: {
-        enable: true,
-        zIndex: 0,
-      },
-      fpsLimit: 60,
-      particles: {
-        number: {
-          value: particleCount,
-          density: { enable: true, area: 1400 },
-        },
-        color: {
-          value: isDark
-            ? ['#D6B779', '#C8CDD4', '#6C9B83']
-            : ['#9E7840', '#A98555', '#4B7A63', '#5F6878'],
-        },
-        opacity: {
-          value: { min: 0.12, max: 0.32 },
-          animation: { enable: true, speed: 0.28, minimumValue: 0.08 },
-        },
-        size: {
-          value: { min: 1, max: 2.3 },
-        },
-        move: {
-          enable: true,
-          speed: 0.35,
-          direction: 'none',
-          random: true,
-          straight: false,
-          outModes: { default: 'bounce' },
-        },
-        links: {
-          enable: true,
-          distance: 125,
-          color: isDark ? '#D6B779' : '#A98555',
-          opacity: 0.09,
-          width: 1,
-        },
-      },
-      interactivity: {
-        events: {
-          onHover: {
-            enable: !isMobile,
-            mode: ['grab', 'bubble'],
-          },
-          onClick: {
-            enable: false,
-          },
-          resize: true,
-        },
-        modes: {
-          grab: {
-            distance: 140,
-            links: {
-              opacity: 0.32,
-              color: isDark ? '#D6B779' : '#9E7840',
-            },
-          },
-          bubble: {
-            distance: 140,
-            size: 3.2,
-            duration: 0.4,
-            opacity: 0.55,
-          },
-        },
-      },
-      detectRetina: false,
-    };
-  }, [theme, prefersReduced, isMobile]);
-
-  if (prefersReduced || !options) return null;
+  if (!active || prefersReduced) return null;
 
   return (
     <div
       style={{
         position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        zIndex: 0,
+        inset: 0,
+        width: '100vw',
+        height: '100vh',
+        zIndex: 'var(--z-bg-particles, 3)',
         pointerEvents: 'none',
+        overflow: 'hidden',
       }}
+      aria-hidden="true"
     >
-      <Particles
-        id="tsparticles"
-        init={particlesInit}
-        options={options}
-        className="particles-container"
+      <Galaxy
+        starColors={['#D6B779', '#E9D3A3', '#F1EEE7', '#6C9B83']}
+        density={isMobile ? 0.75 : 0.95}
+        glowIntensity={0.28}
+        starSize={1}
+        flareIntensity={0.85}
+        twinkleIntensity={0.35}
+        starSpeed={0.45}
+        speed={0.95}
+        rotationSpeed={0.06}
+        layers={4}
+        direction="forward"
+        mouseInteraction
+        mouseRepulsion
+        repulsionStrength={1.8}
+        clickWarp
+        intro
+        transparent
+        lightMode={false}
+        opacity={0.88}
+        dpr={isMobile ? 1.5 : 2}
       />
     </div>
   );

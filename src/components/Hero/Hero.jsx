@@ -29,7 +29,7 @@ import './Hero.css';
 
 const BASE = import.meta.env.BASE_URL || '/';
 const cleanBase = BASE.endsWith('/') ? BASE : `${BASE}/`;
-const defaultPhoto = `${cleanBase}profile.png`;
+const defaultPhoto = `${cleanBase}profile.jpg`;
 
 export default function Hero({ theme = 'dark', introRevealed = true }) {
   const badgeRef = useRef(null);
@@ -260,10 +260,8 @@ export default function Hero({ theme = 'dark', introRevealed = true }) {
           <div className="hero-profile-wrapper">
             <ProfileCard
               name={profile.name}
-              title="3rd Year M.Sc. Software Systems Student"
-              handle="akileshanand302006-sketch"
+              title="3rd Year M.Sc. Software Systems"
               status="Available · 2026"
-              contactText="Contact"
               avatarUrl={avatarUrl}
               holo={0.8}
               glare={0.5}
@@ -275,7 +273,6 @@ export default function Hero({ theme = 'dark', introRevealed = true }) {
               showUserInfo
               enableMobileTilt={false}
               theme={theme}
-              onContactClick={() => scrollTo('contact')}
             />
           </div>
         </motion.div>

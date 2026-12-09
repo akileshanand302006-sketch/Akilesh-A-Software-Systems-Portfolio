@@ -55,7 +55,7 @@ const profile = {
   location: 'Coimbatore, Tamil Nadu, India',
   availability: 'Open to Internship Opportunities (2026)',
 
-  profileImage: `${cleanBase}profile.png`,
+  profileImage: `${cleanBase}profile.jpg`,
   resumePath: `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
   dataResumePath: `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
 

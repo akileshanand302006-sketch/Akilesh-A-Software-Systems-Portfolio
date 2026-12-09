@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Mail, FileText } from 'lucide-react';
 import { useActiveSection } from '../../hooks/useActiveSection';
-import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import ProfileCapsule from './ProfileCapsule';
 import GooeyNav from '../reactbits/GooeyNav';
 import Magnet from '../reactbits/Magnet';
@@ -24,7 +23,7 @@ const navItems = [
 
 const sectionIds = navItems.map((item) => item.id);
 
-export default function Navbar({ theme, toggleTheme, introRevealed = true }) {
+export default function Navbar({ theme = 'dark', introRevealed = true }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -179,15 +178,11 @@ export default function Navbar({ theme, toggleTheme, introRevealed = true }) {
               </StarBorder>
             </Magnet>
             <ProfileCapsule theme={theme} />
-            <Magnet padding={32} magnetStrength={3.2} maxOffset={5}>
-              <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
-            </Magnet>
           </div>
 
           {/* Mobile Actions */}
           <div className="navbar-mobile-actions">
             <ProfileCapsule theme={theme} isMobile={true} />
-            <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
             <StarBorder
               as="div"
               className="star-border-inline"

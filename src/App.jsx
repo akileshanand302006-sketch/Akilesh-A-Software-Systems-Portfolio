@@ -37,7 +37,7 @@ if (typeof window !== 'undefined') {
 }
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const { isMobile } = useDevicePerformance();
   const [introState, setIntroState] = useState(() => {
     const play = shouldPlayWelcomeIntro();
@@ -68,8 +68,8 @@ export default function App() {
         />
       )}
 
-      <BackgroundEffects theme={theme} show3D={introRevealed} />
-      <ParticlesBackground theme={theme} />
+      <BackgroundEffects theme={theme} />
+      <ParticlesBackground active={introRevealed} />
 
       <SplashCursor
         colors={['#D6B779', '#A98555', '#6C9B83']}
@@ -101,7 +101,7 @@ export default function App() {
         duration={500}
         buttonsOnly={true}
       >
-        <Navbar theme={theme} toggleTheme={toggleTheme} introRevealed={introRevealed} />
+        <Navbar theme={theme} introRevealed={introRevealed} />
 
         <main id="main-content">
           <Hero theme={theme} introRevealed={introRevealed} />
