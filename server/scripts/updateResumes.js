@@ -1,4 +1,4 @@
-﻿import fs from 'fs';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -18,8 +18,8 @@ import Profile from '../src/models/Profile.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const sdeSource = 'C:/My Projects/PortFolio/dist/resumes/Akilesh A SDE Resume.pdf';
-const dataSource = 'C:/My Projects/PortFolio/dist/resumes/Akilesh A Data Resume.pdf';
+const sdeSource = path.resolve(__dirname, '../../public/resumes/Akilesh_A_SDE_Resume.pdf');
+const dataSource = path.resolve(__dirname, '../../public/resumes/Akilesh_A_Data_Resume.pdf');
 
 function validatePdf(filePath) {
   if (!fs.existsSync(filePath)) {
