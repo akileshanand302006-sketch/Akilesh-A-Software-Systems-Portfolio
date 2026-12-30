@@ -11,11 +11,23 @@ import GlareHover from '../reactbits/GlareHover';
 import Magnet from '../reactbits/Magnet';
 import certificatesData from '../../data/achievements';
 import { analyticsService } from '../../services/analyticsService';
+import { usePortfolioActions } from '../../context/PortfolioActionContext';
 import { createGlassRipple } from '../../animations';
 import './Achievements.css';
 
 export default function Achievements() {
   const [selectedCert, setSelectedCert] = useState(null);
+  const portfolioActions = usePortfolioActions();
+
+  useEffect(() => {
+    if (!portfolioActions) return undefined;
+    return portfolioActions.registerHandlers({
+      openCertificateById: (id) => {
+        const cert = certificatesData.find((c) => c.id === id);
+        if (cert) setSelectedCert(cert);
+      },
+    });
+  }, [portfolioActions]);
 
   useEffect(() => {
     if (!selectedCert) return undefined;

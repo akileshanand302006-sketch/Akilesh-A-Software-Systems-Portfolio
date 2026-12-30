@@ -1,11 +1,13 @@
 import Galaxy from '../reactbits/Galaxy';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
-export default function ParticlesBackground({ active = true }) {
+export default function ParticlesBackground({ active = true, theme = 'dark' }) {
   const prefersReduced = useReducedMotion();
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
   if (!active || prefersReduced) return null;
+
+  const isLight = theme === 'light';
 
   return (
     <div
@@ -21,11 +23,15 @@ export default function ParticlesBackground({ active = true }) {
       aria-hidden="true"
     >
       <Galaxy
-        starColors={['#D6B779', '#E9D3A3', '#F1EEE7', '#6C9B83']}
+        starColors={
+          isLight
+            ? ['#8F6B36', '#A98555', '#4B7A63', '#3E4552']
+            : ['#D6B779', '#E9D3A3', '#F1EEE7', '#6C9B83']
+        }
         density={isMobile ? 0.75 : 0.95}
-        glowIntensity={0.28}
+        glowIntensity={isLight ? 0.16 : 0.28}
         starSize={1}
-        flareIntensity={0.85}
+        flareIntensity={isLight ? 0.45 : 0.85}
         twinkleIntensity={0.35}
         starSpeed={0.45}
         speed={0.95}
@@ -38,8 +44,8 @@ export default function ParticlesBackground({ active = true }) {
         clickWarp
         intro
         transparent
-        lightMode={false}
-        opacity={0.88}
+        lightMode={isLight}
+        opacity={isLight ? 0.55 : 0.88}
         dpr={isMobile ? 1.5 : 2}
       />
     </div>

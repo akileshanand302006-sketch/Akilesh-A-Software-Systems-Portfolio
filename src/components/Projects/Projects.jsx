@@ -8,12 +8,41 @@ import AnimatedContent from '../reactbits/AnimatedContent';
 import FadeContent from '../reactbits/FadeContent';
 import { portfolioService } from '../../services/portfolioService';
 import initialProjects from '../../data/projects';
+import { usePortfolioActions } from '../../context/PortfolioActionContext';
 import './Projects.css';
 
 export default function Projects() {
   const [projectsList, setProjectsList] = useState(initialProjects);
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
+  const portfolioActions = usePortfolioActions();
+
+  useEffect(() => {
+    if (!portfolioActions) return undefined;
+    return portfolioActions.registerHandlers({
+      setProjectFilter: (cat) => {
+        setActiveFilter(cat);
+        portfolioActions.setActiveProjectFilter?.(cat);
+      },
+      openProjectBySlug: (slug) => {
+        const match = projectsList.find(
+          (p) => p.slug === slug || p.shortTitle.toLowerCase() === String(slug).toLowerCase()
+        );
+        if (match) {
+          setSelectedProject(match);
+          portfolioActions.setSelectedProjectSlug?.(match.slug);
+        }
+      },
+    });
+  }, [portfolioActions, projectsList]);
+
+  useEffect(() => {
+    portfolioActions?.setActiveProjectFilter?.(activeFilter);
+  }, [activeFilter, portfolioActions]);
+
+  useEffect(() => {
+    portfolioActions?.setSelectedProjectSlug?.(selectedProject?.slug || null);
+  }, [selectedProject, portfolioActions]);
 
   useEffect(() => {
     let isMounted = true;

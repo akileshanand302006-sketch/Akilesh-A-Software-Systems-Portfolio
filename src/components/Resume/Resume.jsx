@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Download, Eye, Sparkles, Code2, Database } from 'lucide-react';
 import Magnet from '../reactbits/Magnet';
 import AnimatedContent from '../reactbits/AnimatedContent';
@@ -7,6 +8,7 @@ import StarBorder from '../reactbits/StarBorder';
 import GlareHover from '../reactbits/GlareHover';
 import TiltedCard, { TiltedCardLayer } from '../reactbits/TiltedCard';
 import { analyticsService } from '../../services/analyticsService';
+import { usePortfolioActions } from '../../context/PortfolioActionContext';
 import { createGlassRipple } from '../../animations';
 import './Resume.css';
 
@@ -51,6 +53,30 @@ const resumes = [
 ];
 
 export default function Resume() {
+  const portfolioActions = usePortfolioActions();
+
+  useEffect(() => {
+    if (!portfolioActions) return undefined;
+    return portfolioActions.registerHandlers({
+      triggerResumeAction: (track, action) => {
+        const target = resumes.find((r) => r.id === track);
+        if (!target) return;
+        if (action === 'preview') {
+          analyticsService.track('resume_view', `resume_${target.id}`);
+          window.open(target.pdfUrl, '_blank', 'noopener,noreferrer');
+        } else if (action === 'download') {
+          analyticsService.track('resume_download', `resume_${target.id}`);
+          const a = document.createElement('a');
+          a.href = target.pdfUrl;
+          a.download = target.downloadFilename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+      },
+    });
+  }, [portfolioActions]);
+
   const handleTrack = (type, id, e) => {
     if (e && e.currentTarget) {
       createGlassRipple(e.currentTarget, e);

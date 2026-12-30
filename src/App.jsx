@@ -20,6 +20,8 @@ import Resume from './components/Resume/Resume';
 import CTA from './components/CTA/CTA';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import { PortfolioActionProvider } from './context/PortfolioActionContext';
+import AkileshAI from './components/AkileshAI/AkileshAI';
 
 import './styles/variables.css';
 import './styles/animations.css';
@@ -37,7 +39,7 @@ if (typeof window !== 'undefined') {
 }
 
 export default function App() {
-  const { theme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { isMobile } = useDevicePerformance();
   const [introState, setIntroState] = useState(() => {
     const play = shouldPlayWelcomeIntro();
@@ -69,7 +71,7 @@ export default function App() {
       )}
 
       <BackgroundEffects theme={theme} />
-      <ParticlesBackground active={introRevealed} />
+      <ParticlesBackground active={introRevealed} theme={theme} />
 
       <SplashCursor
         colors={['#D6B779', '#A98555', '#6C9B83']}
@@ -92,32 +94,36 @@ export default function App() {
       />
       <ScrollProgress />
 
-      <ClickSpark
-        sparkColor={theme === 'dark' ? '#D6B779' : '#9E7840'}
-        shape="line"
-        sparkCount={8}
-        sparkSize={14}
-        sparkRadius={30}
-        duration={500}
-        buttonsOnly={true}
-      >
-        <Navbar theme={theme} introRevealed={introRevealed} />
+      <PortfolioActionProvider theme={theme} onSetTheme={setTheme}>
+        <ClickSpark
+          sparkColor={theme === 'dark' ? '#D6B779' : '#9E7840'}
+          shape="line"
+          sparkCount={8}
+          sparkSize={14}
+          sparkRadius={30}
+          duration={500}
+          buttonsOnly={true}
+        >
+          <Navbar theme={theme} introRevealed={introRevealed} />
 
-        <main id="main-content">
-          <Hero theme={theme} introRevealed={introRevealed} />
-          <About />
-          <Skills />
-          <Experience />
-          <Projects />
-          <Achievements />
-          <CodingProfiles theme={theme} />
-          <Resume />
-          <CTA />
-          <Contact />
-        </main>
+          <main id="main-content">
+            <Hero theme={theme} introRevealed={introRevealed} />
+            <About />
+            <Skills />
+            <Experience />
+            <Projects />
+            <Achievements />
+            <CodingProfiles theme={theme} />
+            <Resume />
+            <CTA />
+            <Contact />
+          </main>
 
-        <Footer />
-      </ClickSpark>
+          <Footer />
+        </ClickSpark>
+
+        <AkileshAI introRevealed={introRevealed} theme={theme} />
+      </PortfolioActionProvider>
     </div>
   );
 }

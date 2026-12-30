@@ -15,3 +15,11 @@ export const contactLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: 'Too many messages sent. Please wait before contacting again.' },
 });
+
+export const aiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 80, // Max 80 AI agent turns per 15 min per IP
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Akilesh AI rate limit reached. Please pause briefly before sending more requests.' },
+});

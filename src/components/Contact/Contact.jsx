@@ -7,6 +7,7 @@ import StarBorder from '../reactbits/StarBorder';
 import AnimatedContent from '../reactbits/AnimatedContent';
 import useDevicePerformance from '../../hooks/useDevicePerformance';
 import contactService from '../../services/contactService';
+import { usePortfolioActions } from '../../context/PortfolioActionContext';
 import { animateContactSuccess } from '../../animations';
 import ContactBackground from './ContactBackground';
 import ContactIntroduction from './ContactIntroduction';
@@ -32,6 +33,7 @@ export default function Contact() {
   const lastSubmitTime = useRef(0);
 
   const { isMobile, prefersReducedMotion } = useDevicePerformance();
+  const portfolioActions = usePortfolioActions();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -44,6 +46,25 @@ export default function Contact() {
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [isWakingUp, setIsWakingUp] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    if (!portfolioActions) return undefined;
+    return portfolioActions.registerHandlers({
+      prefillContact: (fields) => {
+        if (!fields || typeof fields !== 'object') return;
+        setStatus('idle');
+        setErrorMessage('');
+        setErrors({});
+        setFormData((prev) => ({
+          ...prev,
+          name: fields.name || prev.name,
+          email: fields.email || prev.email,
+          subject: fields.subject || prev.subject,
+          message: fields.message || prev.message,
+        }));
+      },
+    });
+  }, [portfolioActions]);
 
   // Coordinated GSAP subtle scroll choreography for the two-column entrance
   useEffect(() => {

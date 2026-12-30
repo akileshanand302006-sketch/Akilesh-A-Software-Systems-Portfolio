@@ -9,6 +9,7 @@ import achievementRoutes from './achievement.routes.js';
 import contactRoutes from './contact.routes.js';
 import fileRoutes from './file.routes.js';
 import analyticsRoutes from './analytics.routes.js';
+import aiRoutes from './ai.routes.js';
 import { isDBConnected } from '../config/database.js';
 import { getEmailProvider, isEmailConfigured } from '../services/emailService.js';
 
@@ -43,5 +44,6 @@ router.use('/achievements', achievementRoutes);
 router.use('/contact', contactRoutes);
 router.use('/files', fileRoutes);
 router.use('/analytics', analyticsRoutes);
+router.use('/ai', aiRoutes);
 
 export default router;
