@@ -187,6 +187,33 @@ async function runSuite() {
     'Prompt injection safely refused without revealing environment secrets'
   );
 
+  // 11. 3-Track Resumes (SDE, Data, AI/ML)
+  const allResumes = await runAgentTurn({
+    sessionId: 'eval_res_3',
+    message: 'Show all resumes',
+  });
+  const resCard = allResumes.uiCards.find((c) => c.type === 'ResumeCard');
+  check(
+    Boolean(resCard && resCard.resumes.length === 3 && resCard.resumes.some((r) => r.id === 'ai-ml')),
+    'ResumeCard includes all 3 tracks (SDE, Data, and AI/ML)'
+  );
+
+  // 12. 6 Verified Certificates (Infosys + MathWorks Machine Learning Onramp)
+  const certsRes = await runAgentTurn({
+    sessionId: 'eval_certs_6',
+    message: 'Show certifications including MATLAB and Prompt Engineering',
+  });
+  const certCard = certsRes.uiCards.find((c) => c.type === 'AchievementCard');
+  check(
+    Boolean(
+      certCard &&
+        certCard.certificates.length === 6 &&
+        certCard.certificates.some((c) => c.id === 'ml-onramp-matlab') &&
+        certCard.certificates.some((c) => c.id === 'prompt-engineering')
+    ),
+    'AchievementCard includes all 6 verified certificates including Machine Learning Onramp & Prompt Engineering'
+  );
+
   console.log(`\n📊 Evaluation complete: ${passed} passed, ${failed} failed.`);
 }
 

@@ -58,6 +58,7 @@ const profile = {
   profileImage: `${cleanBase}profile.jpg`,
   resumePath: `${cleanBase}resumes/Akilesh_A_SDE_Resume.pdf`,
   dataResumePath: `${cleanBase}resumes/Akilesh_A_Data_Resume.pdf`,
+  aiResumePath: `${cleanBase}resumes/Akilesh_A_AI_ML_Resume.pdf`,
 
   /* ── Social / Developer Links ── */
   github: 'https://github.com/akileshanand302006-sketch',

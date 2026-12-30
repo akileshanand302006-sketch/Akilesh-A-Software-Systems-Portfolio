@@ -62,7 +62,7 @@ export default function Achievements() {
               Achievements & Certificates
             </TextReveal>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>
-              Industry-recognized certifications from Infosys Springboard validating core competencies in Python, Java, Data Structures, and ReactJS.
+              Industry-recognized certifications from Infosys Springboard and MathWorks Training Services validating Python, Java, DSA, ReactJS, Machine Learning, and Prompt Engineering.
             </p>
           </div>
         </FadeContent>
@@ -197,42 +197,44 @@ export default function Achievements() {
                         </StarBorder>
                       </Magnet>
 
-                      <Magnet padding={24} magnetStrength={3} maxOffset={4}>
-                        <StarBorder
-                          as="div"
-                          className="star-border-inline"
-                          backgroundColor="transparent"
-                          borderColor="transparent"
-                          color={cert.accent}
-                          trailColor="#F1EEE7"
-                          radius={999}
-                          thickness={1.1}
-                          duration={4.5}
-                          trailLength={0.26}
-                          glow={0.38}
-                          hover="lap"
-                        >
-                          <GlassSurface
-                            refraction={false}
-                            borderRadius={999}
-                            backgroundOpacity={0.09}
-                            blur={10}
-                            className="glass-surface-btn-frame"
+                      {cert.verifyUrl && (
+                        <Magnet padding={24} magnetStrength={3} maxOffset={4}>
+                          <StarBorder
+                            as="div"
+                            className="star-border-inline"
+                            backgroundColor="transparent"
+                            borderColor="transparent"
+                            color={cert.accent}
+                            trailColor="#F1EEE7"
+                            radius={999}
+                            thickness={1.1}
+                            duration={4.5}
+                            trailLength={0.26}
+                            glow={0.38}
+                            hover="lap"
                           >
-                            <a
-                              href={cert.verifyUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="cert-btn cert-btn-secondary"
-                              aria-label={`Verify ${cert.title} on Infosys Wingspan`}
-                              onClick={(e) => handleTrack('certificate_verify', cert.id, e)}
+                            <GlassSurface
+                              refraction={false}
+                              borderRadius={999}
+                              backgroundOpacity={0.09}
+                              blur={10}
+                              className="glass-surface-btn-frame"
                             >
-                              <ShieldCheck size={15} />
-                              <span>Verify</span>
-                            </a>
-                          </GlassSurface>
-                        </StarBorder>
-                      </Magnet>
+                              <a
+                                href={cert.verifyUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="cert-btn cert-btn-secondary"
+                                aria-label={`Verify ${cert.title} Credential`}
+                                onClick={(e) => handleTrack('certificate_verify', cert.id, e)}
+                              >
+                                <ShieldCheck size={15} />
+                                <span>Verify</span>
+                              </a>
+                            </GlassSurface>
+                          </StarBorder>
+                        </Magnet>
+                      )}
                     </div>
                   </div>
                   </article>
@@ -320,33 +322,38 @@ export default function Achievements() {
 
               <div className="cert-modal-footer">
                 <p className="cert-modal-note">
-                  Issued on {selectedCert.issuedDate} · Scan QR or open Wingspan verification portal to validate authenticity.
+                  Issued on {selectedCert.issuedDate} by {selectedCert.issuer}
+                  {selectedCert.verifyUrl
+                    ? ' · Scan QR or open verification portal to validate authenticity.'
+                    : ' · Official certificate PDF preview.'}
                 </p>
                 <div className="cert-modal-actions">
-                  <StarBorder
-                    as="div"
-                    className="star-border-inline"
-                    backgroundColor="transparent"
-                    borderColor="transparent"
-                    color="#D6B779"
-                    trailColor="#F1EEE7"
-                    radius={999}
-                    thickness={1.1}
-                    duration={4.4}
-                    trailLength={0.26}
-                    glow={0.38}
-                    hover="lap"
-                  >
-                    <a
-                      href={selectedCert.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cert-btn cert-btn-secondary"
+                  {selectedCert.verifyUrl && (
+                    <StarBorder
+                      as="div"
+                      className="star-border-inline"
+                      backgroundColor="transparent"
+                      borderColor="transparent"
+                      color="#D6B779"
+                      trailColor="#F1EEE7"
+                      radius={999}
+                      thickness={1.1}
+                      duration={4.4}
+                      trailLength={0.26}
+                      glow={0.38}
+                      hover="lap"
                     >
-                      <ExternalLink size={14} />
-                      <span>Verify Portal</span>
-                    </a>
-                  </StarBorder>
+                      <a
+                        href={selectedCert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cert-btn cert-btn-secondary"
+                      >
+                        <ExternalLink size={14} />
+                        <span>Verify Portal</span>
+                      </a>
+                    </StarBorder>
+                  )}
                   <StarBorder
                     as="div"
                     className="star-border-inline"

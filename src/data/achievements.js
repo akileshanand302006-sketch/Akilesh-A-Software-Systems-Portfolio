@@ -1,6 +1,6 @@
 /* ============================================================
    ACHIEVEMENTS & CERTIFICATES DATA
-   Verified Infosys Springboard Course Completion Certificates
+   Verified Infosys Springboard & MathWorks Course Completion Certificates
    ============================================================ */
 
 const BASE = import.meta.env?.BASE_URL || '/';
@@ -69,6 +69,38 @@ const certificates = [
     highlights: ['Core Java Syntax', 'Exception Handling', 'Collections API'],
     coverImage: `${cleanBase}certificates/programming-java.png`,
     pdfUrl: `${cleanBase}certificates/programming-java.pdf`,
+    verifyUrl: 'https://verify.onwingspan.com',
+  },
+  {
+    id: 'ml-onramp-matlab',
+    number: '05',
+    title: 'Machine Learning Onramp',
+    issuer: 'MathWorks Training Services',
+    completedDate: 'December 19, 2026',
+    issuedDate: 'December 19, 2026',
+    category: 'MATLAB · ML',
+    accent: '#6C9B83',
+    description:
+      '100% completion of the self-paced MathWorks Training Services Machine Learning Onramp course (2 hours), covering supervised learning workflows, classification, regression, and clustering in MATLAB.',
+    highlights: ['Supervised Learning', 'MATLAB Workflows', 'Classification & Clustering'],
+    coverImage: `${cleanBase}certificates/ml-onramp-matlab.png`,
+    pdfUrl: `${cleanBase}certificates/ml-onramp-matlab.pdf`,
+    verifyUrl: '',
+  },
+  {
+    id: 'prompt-engineering',
+    number: '06',
+    title: 'Prompt Engineering for Developers',
+    issuer: 'Infosys Springboard',
+    completedDate: 'December 18, 2026',
+    issuedDate: 'December 18, 2026',
+    category: 'AI · Prompting',
+    accent: '#D6B779',
+    description:
+      'Course completion certification from Infosys Springboard focused on structured prompting patterns, iterative refinement, and applying prompt engineering in developer workflows.',
+    highlights: ['Structured Prompting', 'Developer Workflows', 'LLM Interaction'],
+    coverImage: `${cleanBase}certificates/prompt-engineering.png`,
+    pdfUrl: `${cleanBase}certificates/prompt-engineering.pdf`,
     verifyUrl: 'https://verify.onwingspan.com',
   },
 ];

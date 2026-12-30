@@ -26,6 +26,7 @@ const ProfileSchema = new mongoose.Schema(
     profileImageId: { type: mongoose.Schema.Types.ObjectId, ref: 'FileMeta', default: null },
     resumeFileId: { type: mongoose.Schema.Types.ObjectId, ref: 'FileMeta', default: null },
     dataResumeFileId: { type: mongoose.Schema.Types.ObjectId, ref: 'FileMeta', default: null },
+    aiResumeFileId: { type: mongoose.Schema.Types.ObjectId, ref: 'FileMeta', default: null },
     github: { type: String, default: '' },
     linkedin: { type: String, default: '' },
     leetcode: { type: String, default: '' },

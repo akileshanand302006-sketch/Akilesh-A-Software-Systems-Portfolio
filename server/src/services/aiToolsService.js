@@ -126,7 +126,7 @@ export const ToolSchemas = {
 
   manage_resume: z.object({
     action: z.enum(['list', 'view', 'download']).default('list'),
-    track: z.enum(['sde', 'data', 'both']).default('both'),
+    track: z.enum(['sde', 'data', 'ai-ml', 'all', 'both']).default('all'),
   }),
 
   update_ui_preferences: z.object({
@@ -235,7 +235,7 @@ export const TOOL_DEFINITIONS = [
       type: 'object',
       properties: {
         action: { type: 'string', enum: ['list', 'view', 'download'] },
-        track: { type: 'string', enum: ['sde', 'data', 'both'] },
+        track: { type: 'string', enum: ['sde', 'data', 'ai-ml', 'all', 'both'] },
       },
       required: ['action', 'track'],
     },
@@ -604,13 +604,13 @@ export async function executePortfolioTool(toolName, rawArgs, context = {}) {
     }
 
     case 'manage_resume': {
-      const selected =
-        args.track === 'both'
-          ? snapshot.resumes
-          : snapshot.resumes.filter((r) => r.id === args.track);
+      const showAll = args.track === 'all' || args.track === 'both';
+      const selected = showAll
+        ? snapshot.resumes
+        : snapshot.resumes.filter((r) => r.id === args.track);
 
       const uiActions = [{ type: 'navigate', sectionId: 'resume', highlight: true }];
-      if (args.track !== 'both' && (args.action === 'view' || args.action === 'download')) {
+      if (!showAll && (args.action === 'view' || args.action === 'download')) {
         uiActions.push({
           type: 'resume_action',
           track: args.track,

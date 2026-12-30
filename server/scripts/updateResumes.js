@@ -20,6 +20,7 @@ const __dirname = path.dirname(__filename);
 
 const sdeSource = path.resolve(__dirname, '../../public/resumes/Akilesh_A_SDE_Resume.pdf');
 const dataSource = path.resolve(__dirname, '../../public/resumes/Akilesh_A_Data_Resume.pdf');
+const aiSource = path.resolve(__dirname, '../../public/resumes/Akilesh_A_AI_ML_Resume.pdf');
 
 function validatePdf(filePath) {
   if (!fs.existsSync(filePath)) {
@@ -82,6 +83,9 @@ async function run() {
   const dataBuffer = validatePdf(dataSource);
   console.log(`✅ Data Resume valid PDF (${dataBuffer.length} bytes): ${dataSource}`);
 
+  const aiBuffer = validatePdf(aiSource);
+  console.log(`✅ AI/ML Resume valid PDF (${aiBuffer.length} bytes): ${aiSource}`);
+
   console.log('2. Connecting to MongoDB Atlas...');
   const conn = await connectDB();
   if (!conn) {
@@ -124,19 +128,31 @@ async function run() {
   });
   console.log(`✅ Data Resume uploaded: GridFS ID = ${dataUpload.gridFSId}, FileMeta ID = ${dataUpload.fileMeta._id}`);
 
+  // 5b. Upload AI/ML Resume PDF
+  console.log('5b. Uploading new AI/ML Resume PDF to GridFS...');
+  const aiUpload = await uploadPdfToGridFS({
+    bucket,
+    buffer: aiBuffer,
+    filename: 'Akilesh_A_AI_ML_Resume.pdf',
+    originalName: 'Akilesh A AI ML Resume.pdf',
+    resumeType: 'ai-ml',
+  });
+  console.log(`✅ AI/ML Resume uploaded: GridFS ID = ${aiUpload.gridFSId}, FileMeta ID = ${aiUpload.fileMeta._id}`);
+
   // 6. Update Profile
   console.log('6. Updating Profile in MongoDB Atlas...');
   await Profile.updateOne({}, {
     $set: {
       resumeFileId: sdeUpload.fileMeta._id,
       dataResumeFileId: dataUpload.fileMeta._id,
+      aiResumeFileId: aiUpload.fileMeta._id,
     }
   });
   console.log('✅ Profile document updated with new resume IDs');
 
   // 7. Verification of uploaded files in GridFS
   console.log('7. Verifying uploaded GridFS files...');
-  const verifyFiles = await bucket.find({ _id: { $in: [sdeUpload.gridFSId, dataUpload.gridFSId] } }).toArray();
+  const verifyFiles = await bucket.find({ _id: { $in: [sdeUpload.gridFSId, dataUpload.gridFSId, aiUpload.gridFSId] } }).toArray();
   for (const f of verifyFiles) {
     console.log(`   - Found GridFS file: ${f.filename} | ID: ${f._id} | Content-Type: ${f.contentType} | Length: ${f.length} bytes`);
     if (f.contentType !== 'application/pdf') {
@@ -144,10 +160,15 @@ async function run() {
     }
   }
 
-  // 8. Safely remove old SDE resume files if no longer needed
-  console.log('8. Cleaning up old superseded SDE resume in GridFS...');
+  // 8. Safely remove old superseded resume files if no longer needed
+  console.log('8. Cleaning up old superseded resumes in GridFS...');
   for (const oldMeta of existingResumeMetas) {
-    if (oldMeta.gridFSId && !oldMeta.gridFSId.equals(sdeUpload.gridFSId) && !oldMeta.gridFSId.equals(dataUpload.gridFSId)) {
+    if (
+      oldMeta.gridFSId &&
+      !oldMeta.gridFSId.equals(sdeUpload.gridFSId) &&
+      !oldMeta.gridFSId.equals(dataUpload.gridFSId) &&
+      !oldMeta.gridFSId.equals(aiUpload.gridFSId)
+    ) {
       try {
         await bucket.delete(oldMeta.gridFSId);
         console.log(`   - Deleted old GridFS file: ${oldMeta.gridFSId} (${oldMeta.filename})`);

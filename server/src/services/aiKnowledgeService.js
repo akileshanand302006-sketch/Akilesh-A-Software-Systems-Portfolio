@@ -551,6 +551,22 @@ const VERIFIED_KNOWLEDGE = {
       pdfUrl: '/certificates/programming-java.pdf',
       verifyUrl: 'https://verify.onwingspan.com',
     },
+    {
+      id: 'ml-onramp-matlab',
+      title: 'Machine Learning Onramp',
+      issuer: 'MathWorks Training Services',
+      date: 'December 19, 2026',
+      pdfUrl: '/certificates/ml-onramp-matlab.pdf',
+      verifyUrl: '',
+    },
+    {
+      id: 'prompt-engineering',
+      title: 'Prompt Engineering for Developers',
+      issuer: 'Infosys Springboard',
+      date: 'December 18, 2026',
+      pdfUrl: '/certificates/prompt-engineering.pdf',
+      verifyUrl: 'https://verify.onwingspan.com',
+    },
   ],
   resumes: [
     {
@@ -586,6 +602,23 @@ const VERIFIED_KNOWLEDGE = {
       downloadFilename: 'Akilesh-A-Data-Resume.pdf',
       apiViewUrl: '/api/resume?type=data&download=false',
       apiDownloadUrl: '/api/resume?type=data&download=true',
+    },
+    {
+      id: 'ai-ml',
+      title: 'AI & Machine Learning Engineer',
+      badge: 'Artificial Intelligence Track',
+      description:
+        'Tailored for AI/ML internships featuring OCR/NLP document intelligence (CRAFT, CRNN-BiLSTM-CTC), Scikit-learn model tuning, and Prompt Engineering.',
+      highlights: [
+        'ML & Document AI (Scikit-learn, OCR, NLP, TF-IDF, NER, Model Evaluation)',
+        'Model Pipelines (Logistic Regression, LinearSVC, MultinomialNB, GridSearchCV)',
+        'AI Systems (CertiNexus AI, Civiora, RouteVeda, FinvisIQ)',
+        'Verified Certifications (Prompt Engineering for Developers, Python OOP, DSA in Java)',
+      ],
+      pdfUrl: '/resumes/Akilesh_A_AI_ML_Resume.pdf',
+      downloadFilename: 'Akilesh-A-AI-ML-Resume.pdf',
+      apiViewUrl: '/api/resume?type=ai-ml&download=false',
+      apiDownloadUrl: '/api/resume?type=ai-ml&download=true',
     },
   ],
 };

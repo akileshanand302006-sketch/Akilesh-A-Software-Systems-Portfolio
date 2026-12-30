@@ -1,4 +1,4 @@
-﻿import dotenv from 'dotenv';
+import dotenv from 'dotenv';
 import dns from 'dns';
 try { dns.setServers(['8.8.8.8', '8.8.4.4']); } catch {}
 dotenv.config();
@@ -31,10 +31,10 @@ async function test() {
   console.log('Status:', metaRes.status);
   console.log('Response:', JSON.stringify(metaJson, null, 2));
 
-  if (!metaJson.success || !metaJson.data?.sde?.fileId || !metaJson.data?.data?.fileId) {
+  if (!metaJson.success || !metaJson.data?.sde?.fileId || !metaJson.data?.data?.fileId || !metaJson.data?.ai?.fileId) {
     throw new Error('Metadata test failed!');
   }
-  console.log('✅ Metadata endpoint returned active SDE and Data PDF references.');
+  console.log('✅ Metadata endpoint returned active SDE, Data, and AI/ML PDF references.');
 
   // 2. Test SDE View
   console.log('\n2. Testing GET /api/resume?type=sde (View)');
@@ -87,6 +87,22 @@ async function test() {
     throw new Error('Data Download disposition failed!');
   }
   console.log('✅ Data Download header verified!');
+
+  // 5b. Test AI/ML View & Download
+  console.log('\n5b. Testing GET /api/resume?type=ai-ml (View)');
+  const aiViewRes = await fetch(`${baseUrl}/resume?type=ai-ml`);
+  const aiViewBuf = await aiViewRes.arrayBuffer();
+  const aiHeader = Buffer.from(aiViewBuf.slice(0, 5)).toString('utf8');
+  if (aiViewRes.status !== 200 || aiViewRes.headers.get('content-type') !== 'application/pdf' || aiHeader !== '%PDF-') {
+    throw new Error('AI/ML View test failed!');
+  }
+  console.log('✅ AI/ML View returned valid PDF!');
+
+  const aiDlRes = await fetch(`${baseUrl}/resume?type=ai-ml&download=true`);
+  if (!aiDlRes.headers.get('content-disposition')?.includes('attachment')) {
+    throw new Error('AI/ML Download disposition failed!');
+  }
+  console.log('✅ AI/ML Download header verified!');
 
   // 6. Test direct GridFS streaming via /api/files/:id
   console.log('\n6. Testing GET /api/files/:id');

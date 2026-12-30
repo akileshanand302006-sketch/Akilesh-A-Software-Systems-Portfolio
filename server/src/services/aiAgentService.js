@@ -508,19 +508,28 @@ async function executeGroundedEngine({
   // Resume intent (can co-exist with theme change in Tier 4!)
   if (/\b(resumes?|cv|curriculum vitae|ரெஸ்யூம்)\b/i.test(combined)) {
     const mentionsSde = /\bsde\b|\bsoftware\b/i.test(combined);
-    const mentionsData = /\bdata\b|\banalytics\b|\bml\b/i.test(combined);
-    const track = mentionsSde && mentionsData ? 'both' : mentionsData ? 'data' : mentionsSde ? 'sde' : 'both';
+    const mentionsData = /\bdata\b|\banalytics\b/i.test(combined);
+    const mentionsAi = /\bai\b|\bml\b|\bai\/ml\b|\bmachine learning\b/i.test(combined);
+    const count = [mentionsSde, mentionsData, mentionsAi].filter(Boolean).length;
+    const track =
+      count === 1
+        ? mentionsAi
+          ? 'ai-ml'
+          : mentionsData
+          ? 'data'
+          : 'sde'
+        : 'all';
     const action = /\bdownload\b/i.test(combined) ? 'download' : /\bopen|view|show\b/i.test(combined) ? 'view' : 'list';
 
     await runToolWithTracking('manage_resume', { action, track }, ctx, emit, collectors);
     responseParts.push(
       pickLang(targetLanguage, {
-        en: `Opened **Resume Center** (${track.toUpperCase()}). Akilesh maintains verified **SDE** and **Data Science & Analytics** PDFs for 2026 internship opportunities.`,
-        ta: `**Resume Center** திறக்கப்பட்டது (${track.toUpperCase()}). 2026 internship வாய்ப்புகளுக்கான **SDE** மற்றும் **Data Science & Analytics** resumes கீழே உள்ளன.`,
-        tanglish: `**Resume Center** open panniten (${track.toUpperCase()}). 2026 internships-kaga **SDE** and **Data Science & Analytics** resumes rendum ready-aa irukku.`,
+        en: `Opened **Resume Center** (${track.toUpperCase()}). Akilesh maintains verified **SDE**, **Data Science & Analytics**, and **AI / Machine Learning** single-page ATS resumes.`,
+        ta: `**Resume Center** திறக்கப்பட்டது (${track.toUpperCase()}). **SDE**, **Data Science & Analytics**, மற்றும் **AI / Machine Learning** resumes கீழே உள்ளன.`,
+        tanglish: `**Resume Center** open panniten (${track.toUpperCase()}). **SDE**, **Data Science & Analytics**, and **AI / Machine Learning** resumes moonume ready-aa irukku.`,
       })
     );
-    suggestions = ['Explore AI / ML Projects', 'View Infosys Certifications', 'Contact Akilesh'];
+    suggestions = ['Explore AI / ML Projects', 'View Verified Certifications', 'Contact Akilesh'];
   }
 
   // If Tier 4 multi-intent already satisfied Theme + Resume cleanly, return combined result
@@ -702,8 +711,8 @@ async function executeGroundedEngine({
   }
 
   // Skills & Certificates & Profile Overview
-  if (/\b(skill|skills|tech|stack|language|certificates?|achievements?|infosys)\b/i.test(combined)) {
-    const isCert = /\b(cert|certificate|certifications|achievements?|infosys)\b/i.test(combined);
+  if (/\b(skill|skills|tech|stack|language|certificates?|achievements?|infosys|mathworks|matlab|prompt engineering)\b/i.test(combined)) {
+    const isCert = /\b(cert|certificate|certifications|achievements?|infosys|mathworks|matlab|prompt)\b/i.test(combined);
     const cat = isCert ? 'achievements' : 'skills';
     await runToolWithTracking('navigate_portfolio', { targetType: 'section', targetId: cat }, ctx, emit, collectors);
     await runToolWithTracking(
@@ -716,9 +725,9 @@ async function executeGroundedEngine({
     return {
       text: isCert
         ? pickLang(targetLanguage, {
-            en: 'Akilesh holds **4 verified Infosys Springboard certifications** in **Python OOP**, **DSA using Java**, **ReactJS**, and **Programming using Java**.',
-            ta: 'அகிலேஷ் **Infosys Springboard**-லிருந்து **Python OOP**, **DSA using Java**, **ReactJS**, மற்றும் **Programming using Java** ஆகிய 4 சான்றிதழ்களைப் பெற்றுள்ளார்.',
-            tanglish: 'Akilesh **Infosys Springboard**-la **Python OOP**, **DSA using Java**, **ReactJS**, and **Programming using Java** nu 4 verified certificates mudichirukaaru.',
+            en: 'Akilesh holds **6 verified certifications** across **Infosys Springboard** (**Python OOP**, **DSA using Java**, **ReactJS**, **Programming using Java**, **Prompt Engineering for Developers**) and **MathWorks Training Services** (**Machine Learning Onramp**).',
+            ta: 'அகிலேஷ் **Infosys Springboard** மற்றும் **MathWorks Training Services**-லிருந்து **6 சரிபார்க்கப்பட்ட சான்றிதழ்களை** (**Python OOP**, **DSA using Java**, **ReactJS**, **Programming using Java**, **Prompt Engineering for Developers**, **Machine Learning Onramp**) பெற்றுள்ளார்.',
+            tanglish: 'Akilesh **Infosys Springboard** and **MathWorks**-la **6 verified certificates** (**Python OOP**, **DSA using Java**, **ReactJS**, **Programming using Java**, **Prompt Engineering for Developers**, **Machine Learning Onramp**) mudichirukaaru.',
           })
         : pickLang(targetLanguage, {
             en: 'Akilesh’s technical stack spans **Python, Java 21, TypeScript, C/C++, 8086 Assembly**, **React 19, Angular, FastAPI, Spring Boot, Node.js**, **PostgreSQL/PostGIS, MongoDB Atlas, MySQL**, and **Scikit-learn, OpenCV, OCR (CRNN/BiLSTM)**.',

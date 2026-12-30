@@ -30,6 +30,11 @@ export async function getResume(req, res, next) {
         $or: [{ filename: /data/i }, { originalName: /data/i }]
       }).sort({ createdAt: -1 }).lean();
 
+      const aiMeta = await FileMeta.findOne({
+        category: 'RESUME',
+        $or: [{ filename: /ai.?ml/i }, { originalName: /ai.?ml/i }]
+      }).sort({ createdAt: -1 }).lean();
+
       return res.json({
         success: true,
         data: {
@@ -45,8 +50,30 @@ export async function getResume(req, res, next) {
             filename: dataMeta.filename,
             contentType: dataMeta.contentType || 'application/pdf',
           } : null,
+          ai: aiMeta ? {
+            fileId: aiMeta.gridFSId || aiMeta._id,
+            metaId: aiMeta._id,
+            filename: aiMeta.filename,
+            contentType: aiMeta.contentType || 'application/pdf',
+          } : null,
         }
       });
+    }
+
+    // Serve AI / ML Resume
+    if (type === 'ai' || type === 'aiml' || type === 'ai-ml' || type === 'ml') {
+      const profile = await Profile.findOne().lean();
+      if (profile && profile.aiResumeFileId) {
+        return await streamFileFromGridFS(profile.aiResumeFileId, res, download);
+      }
+      const aiMeta = await FileMeta.findOne({
+        category: 'RESUME',
+        $or: [{ filename: /ai.?ml/i }, { originalName: /ai.?ml/i }]
+      }).sort({ createdAt: -1 }).lean();
+
+      if (aiMeta) {
+        return await streamFileFromGridFS(aiMeta._id, res, download);
+      }
     }
 
     // Serve Data Resume
