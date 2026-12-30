@@ -72,15 +72,15 @@ const projects = [
     problem:
       'Students accumulate academic certificates, marksheets, resumes, and event records across scattered files, making skill attribution, categorization, and searchable portfolio creation tedious and manual.',
     solution:
-      'Combines OCR text recognition pipelines (CRAFT, CRNN, BiLSTM, CTC), TF-IDF feature engineering, and supervised ML classification (Logistic Regression, LinearSVC, MultinomialNB with GridSearchCV) inside a FastAPI + React 19 + MongoDB Atlas architecture.',
+      'Combines OCR text recognition pipelines (CRAFT, CRNN, BiLSTM, CTC), TF-IDF feature engineering, and supervised ML classification (Logistic Regression, LinearSVC, MultinomialNB with GridSearchCV) inside a FastAPI + React 19 + Supabase architecture.',
     architecture:
-      'React 19 + Vite frontend -> FastAPI REST & ML inference backend -> EasyOCR / OpenCV / CRAFT-CRNN-BiLSTM-CTC text extraction -> TF-IDF & Scikit-learn 11-class classifier -> MongoDB Atlas portfolio store.',
+      'React 19 + Vite frontend -> FastAPI REST & ML inference backend -> EasyOCR / OpenCV / CRAFT-CRNN-BiLSTM-CTC text extraction -> TF-IDF & Scikit-learn 11-class classifier -> Supabase portfolio store.',
     technologies: [
       'React 19',
       'Vite',
       'FastAPI',
       'Python',
-      'MongoDB Atlas',
+      'Supabase',
       'OCR',
       'CRAFT',
       'CRNN',
